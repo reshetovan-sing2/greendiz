@@ -1,0 +1,322 @@
+'use strict';
+
+(function () {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function pluralize(count, one, few, many) {
+    const n = Math.abs(count) % 100;
+    const n1 = n % 10;
+    let word = many;
+    if (n > 10 && n < 20) word = many;
+    else if (n1 > 1 && n1 < 5) word = few;
+    else if (n1 === 1) word = one;
+    return `${count} ${word}`;
+  }
+
+  // 1. Portfolio archive category filter
+  const portfolioFilters = document.getElementById('wp-portfolio-filters');
+  const portfolioGrid = document.getElementById('wp-portfolio-grid');
+  const portfolioCount = document.getElementById('wp-portfolio-count');
+  if (portfolioFilters && portfolioGrid) {
+    const buttons = [...portfolioFilters.querySelectorAll('[data-cat]')];
+    const cards = [...portfolioGrid.querySelectorAll('.portfolio-card')];
+
+    function applyPortfolioFilter(cat, updateUrl) {
+      let visible = 0;
+      cards.forEach((card) => {
+        const cats = (card.dataset.cats || '').split(/\s+/).filter(Boolean);
+        const show = cat === 'all' || cats.includes(cat);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      buttons.forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (portfolioCount) {
+        portfolioCount.textContent = pluralize(visible, 'проект', 'проекта', 'проектов');
+      }
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (cat === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        window.history.replaceState({}, '', url);
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyPortfolioFilter(btn.dataset.cat || 'all', true));
+    });
+
+    const initialBtn = buttons.find((b) => b.classList.contains('is-active'));
+    if (initialBtn && initialBtn.dataset.cat && initialBtn.dataset.cat !== 'all') {
+      applyPortfolioFilter(initialBtn.dataset.cat, false);
+    }
+  }
+
+  // 2. FAQ anchor navigation (scrollspy) + live search
+  const faqRoot = document.getElementById('wp-faq-sections');
+  if (faqRoot) {
+    const tocLinks = [...document.querySelectorAll('#wp-faq-toc a[href^="#"]')];
+    const groups = [...faqRoot.querySelectorAll('[data-faq-group]')];
+    const searchInput = document.getElementById('wp-faq-search');
+    const searchClear = document.getElementById('wp-faq-search-clear');
+    const resetBtn = document.getElementById('wp-faq-reset');
+    const emptyBox = document.getElementById('wp-faq-empty');
+    const emptyReset = document.getElementById('wp-faq-empty-reset');
+    const countEl = document.getElementById('wp-faq-count');
+
+    let query = '';
+
+    function setActiveToc(id) {
+      if (!tocLinks.length || !id) return;
+      tocLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+      });
+    }
+
+    function updateFaq() {
+      const q = query.trim().toLowerCase();
+      let visibleTotal = 0;
+
+      groups.forEach((group) => {
+        const items = [...group.querySelectorAll('[data-faq-item]')];
+        const groupCountEl = group.querySelector('.faq-group-count');
+        let visibleInGroup = 0;
+
+        items.forEach((item) => {
+          const text = (item.textContent || '').toLowerCase();
+          const show = !q || text.includes(q);
+          item.hidden = !show;
+          if (show) {
+            visibleInGroup += 1;
+            visibleTotal += 1;
+          }
+        });
+
+        group.hidden = visibleInGroup === 0;
+        if (groupCountEl) {
+          groupCountEl.textContent = pluralize(visibleInGroup, 'вопрос', 'вопроса', 'вопросов');
+        }
+      });
+
+      if (countEl) {
+        const label = pluralize(visibleTotal, 'вопрос', 'вопроса', 'вопросов');
+        countEl.textContent = q ? `Найдено: ${label}` : label;
+      }
+      if (emptyBox) {
+        emptyBox.hidden = visibleTotal > 0;
+      }
+      if (searchClear) {
+        searchClear.hidden = q.length === 0;
+      }
+      if (resetBtn) {
+        resetBtn.hidden = q.length === 0;
+      }
+    }
+
+    function resetFaq() {
+      query = '';
+      if (searchInput) searchInput.value = '';
+      updateFaq();
+    }
+
+    tocLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href') || '';
+        const targetId = href.startsWith('#') ? href.slice(1) : '';
+        if (!targetId) return;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        event.preventDefault();
+        if (query.trim().length > 0) {
+          resetFaq();
+        }
+        setActiveToc(targetId);
+        target.scrollIntoView({
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+          block: 'start',
+        });
+        window.history.replaceState(null, '', '#' + targetId);
+      });
+    });
+
+    if (tocLinks.length && groups.length && 'IntersectionObserver' in window) {
+      const faqObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting && !entry.target.hidden);
+          if (!visible) return;
+          setActiveToc(visible.target.id);
+        },
+        { rootMargin: '-12% 0px -68% 0px', threshold: 0 }
+      );
+      groups.forEach((group) => faqObserver.observe(group));
+    }
+
+    if (window.location.hash && window.location.hash.length > 1) {
+      const hashId = window.location.hash.slice(1);
+      if (document.getElementById(hashId)) {
+        setActiveToc(hashId);
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value || '';
+        updateFaq();
+      });
+    }
+    searchClear?.addEventListener('click', () => {
+      query = '';
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      updateFaq();
+    });
+    resetBtn?.addEventListener('click', resetFaq);
+    emptyReset?.addEventListener('click', resetFaq);
+  }
+
+  // 3. Contacts page copy email with toast
+  const toastEl = document.getElementById('contact-toast');
+  let toastTimer = 0;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    window.clearTimeout(toastTimer);
+    requestAnimationFrame(() => toastEl.classList.add('is-visible'));
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+      window.setTimeout(() => {
+        toastEl.hidden = true;
+      }, 240);
+    }, 2600);
+  }
+
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    const defaultLabel = (btn.textContent || '').trim() || 'Скопировать';
+    let resetTimer = 0;
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-copy-email') || '';
+      if (!email) return;
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        ta.remove();
+      }
+      if (copied) {
+        btn.textContent = 'Скопировано';
+        btn.classList.add('is-copied');
+        showToast('Почта скопирована: ' + email);
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = defaultLabel;
+          btn.classList.remove('is-copied');
+        }, 2200);
+      } else {
+        showToast('Почта: ' + email);
+      }
+    });
+  });
+
+  // 4. 404 Interactive Tuxedo Cat (cursor tracking + petting)
+  const catBtn = document.getElementById('cat-zero');
+  const pupils = document.getElementById('nf-pupils');
+  const heroDigits = document.getElementById('hero-digits');
+  const petHint = document.getElementById('pet-hint');
+  if (catBtn && pupils) {
+    let petTimer = 0;
+    let petCount = 0;
+    const phrases = [
+      'Мур! Кот доволен, но всё равно советует вернуться на главную',
+      'Ещё погладили — кажется, кот уже забыл, куда дел ту страницу',
+      'Мур-р-р… ну ладно, эта страница точно нашлась не зря',
+      'Кот мурчит на максимальной громкости. Можно идти смотреть проекты!',
+    ];
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType === 'touch' || reducedMotion.matches || catBtn.classList.contains('is-happy')) return;
+        const rect = catBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.min(1, Math.hypot(dx, dy) / 260);
+        const tx = Math.cos(angle) * 3.4 * dist;
+        const ty = Math.sin(angle) * 3.1 * dist;
+        pupils.setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)})`);
+      },
+      { passive: true }
+    );
+
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        pupils.setAttribute('transform', 'translate(0 0)');
+      }
+    });
+
+    catBtn.addEventListener('click', () => {
+      catBtn.classList.add('is-happy');
+      heroDigits?.classList.add('is-happy');
+      if (petHint) {
+        petHint.textContent = phrases[petCount % phrases.length];
+        petCount += 1;
+      }
+      window.clearTimeout(petTimer);
+      petTimer = window.setTimeout(() => {
+        catBtn.classList.remove('is-happy');
+        heroDigits?.classList.remove('is-happy');
+      }, 1700);
+    });
+  }
+
+  // 5. Article TOC active heading observer
+  const tocList = document.getElementById('wp-article-toc');
+  if (tocList && 'IntersectionObserver' in window) {
+    const tocLinks = [...tocList.querySelectorAll('a[href^="#"]')];
+    const sections = tocLinks
+      .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean);
+
+    if (sections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting);
+          if (!visible) return;
+          const id = visible.target.id;
+          tocLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+          });
+        },
+        { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+  }
+})();
