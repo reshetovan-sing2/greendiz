@@ -73,17 +73,8 @@ $current_year  = (string) gmdate( 'Y' );
       <button type="button" class="close circle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
       <h3 id="documents-title">Юридическая информация</h3>
       <div class="documents-list">
-       <?php if ( ! empty( $settings['legal_links'] ) ) : ?>
-        <?php foreach ( $settings['legal_links'] as $doc ) : ?>
-         <?php if ( ! empty( $doc['label'] ) && ! empty( $doc['page'] ) ) : ?>
-          <a href="<?php echo esc_url( (string) $doc['page'] ); ?>"><?php echo esc_html( (string) $doc['label'] ); ?></a>
-         <?php endif; ?>
-        <?php endforeach; ?>
-       <?php else : ?>
-        <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика обработки ПДн</a>
-        <a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие на аналитику</a>
-        <a href="<?php echo esc_url( $settings['data_consent_url'] ); ?>">Согласие на обработку персональных данных</a>
-       <?php endif; ?>
+       <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика обработки персональных данных</a>
+       <a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие на веб-аналитику</a>
       </div>
       <button type="button" class="pill" id="preferences" aria-haspopup="dialog" aria-controls="cookies">Настройки cookie</button>
      </div>
@@ -93,24 +84,29 @@ $current_year  = (string) gmdate( 'Y' );
  </div>
 </footer>
 
-<dialog id="cookies" aria-labelledby="cookie-title"<?php echo '' !== $settings['yandex_metrika_id'] ? ' data-ym-id="' . esc_attr( $settings['yandex_metrika_id'] ) . '"' : ''; ?>>
+<dialog id="cookies" aria-labelledby="cookie-title">
  <button type="button" class="close circle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
  <h2 id="cookie-title">Настройки cookie</h2>
- <p>Выберите, какие категории файлов cookie можно использовать на сайте. Аналитика включается только после вашего согласия.</p>
+ <p>Выберите, какие файлы cookie можно использовать. Выбор сохраняется на 6 месяцев. Его можно изменить в любое время.</p>
  <div class="cookie-row">
   <div><span id="essential-name">Необходимые cookie</span><p id="essential-info">Обеспечивают базовую работу интерфейса и сохранение вашего выбора.</p></div>
   <button type="button" role="switch" aria-checked="true" aria-labelledby="essential-name" aria-describedby="essential-info" disabled></button>
  </div>
  <div class="cookie-row">
-  <div><span id="analytics-name">Аналитические cookie (Яндекс.Метрика)</span><p id="analytics-info">Помогают понимать, какие разделы и кейсы наиболее полезны.</p></div>
+  <div><span id="analytics-name">Аналитические cookie</span><p id="analytics-info">Яндекс.Метрика и Вебвизор помогают анализировать посещаемость и записывают действия на страницах сайта.</p></div>
   <button type="button" id="analytics" role="switch" aria-checked="false" aria-labelledby="analytics-name" aria-describedby="analytics-info"></button>
  </div>
+ <p class="cookie-banner-links"><a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие на аналитику</a> · <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика обработки данных</a></p>
  <button type="button" class="pill" id="save-cookies">Сохранить настройки</button>
 </dialog>
 
-<aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Уведомление о cookie"<?php echo '' !== $settings['yandex_metrika_id'] ? ' data-ym-id="' . esc_attr( $settings['yandex_metrika_id'] ) . '"' : ''; ?> hidden>
- <p class="cookie-banner-text">Сайт использует cookie и Яндекс.Метрику</p>
- <p class="cookie-banner-links"><a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие</a> · <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика</a></p>
+<aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Уведомление о cookie"
+ data-ym-id="<?php echo esc_attr( $settings['yandex_metrika_id'] ); ?>"
+ data-endpoint="<?php echo esc_url( rest_url( 'greendiz/v1/consent' ) ); ?>"
+ data-version="<?php echo esc_attr( greendiz_consent_version() ); ?>" hidden>
+ <p class="cookie-banner-text">Сайт использует необходимые cookie. С вашего согласия Яндекс.Метрика и Вебвизор собирают статистику и записывают действия на сайте.</p>
+ <p class="cookie-banner-links"><a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие на аналитику</a> · <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика обработки данных</a></p>
+ <p id="cookie-notice" role="status" hidden></p>
  <div class="cookie-banner-actions">
   <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Принять</button>
   <button type="button" class="cookie-btn cookie-btn-decline" data-cookie-decline>Отказаться</button>
