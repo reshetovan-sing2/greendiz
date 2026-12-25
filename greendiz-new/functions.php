@@ -15,6 +15,7 @@ require_once GREENDIZ_DIR . '/inc/security.php';
 require_once GREENDIZ_DIR . '/inc/post-types.php';
 require_once GREENDIZ_DIR . '/inc/template-helpers.php';
 require_once GREENDIZ_DIR . '/inc/seo-geo.php';
+require_once GREENDIZ_DIR . '/inc/analytics.php';
 
 /**
  * Core theme supports and image sizes.
@@ -64,6 +65,14 @@ function greendiz_enqueue_assets(): void {
 			wp_dequeue_style( 'wp-block-library-theme' );
 		}
 	}
+
+	wp_enqueue_script(
+		'greendiz-consent',
+		GREENDIZ_URI . '/assets/js/consent.js',
+		array(),
+		(string) filemtime( GREENDIZ_DIR . '/assets/js/consent.js' ),
+		array( 'in_footer' => true, 'strategy' => 'defer' )
+	);
 
 	$main_js_path = GREENDIZ_DIR . '/assets/js/main.js';
 	$main_js_ver  = file_exists( $main_js_path ) ? (string) filemtime( $main_js_path ) : GREENDIZ_VERSION;

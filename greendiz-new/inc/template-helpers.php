@@ -197,15 +197,9 @@ function greendiz_get_settings(): array {
 		)
 	);
 
-	$legal = greendiz_field( 'gd_legal_links', 'option', array() );
-	if ( ! is_array( $legal ) ) {
-		$legal = array();
-	}
-
 	$privacy_default  = get_privacy_policy_url() ?: home_url( '/privacy-policy/' );
 	$privacy_url      = (string) greendiz_field( 'gd_privacy_policy_url', 'option', $privacy_default );
 	$analytics_url    = (string) greendiz_field( 'gd_analytics_consent_url', 'option', home_url( '/analytics-consent/' ) );
-	$data_consent_url = (string) greendiz_field( 'gd_data_consent_url', 'option', home_url( '/request-data-consent/' ) );
 	$ym_id            = preg_replace( '/\D+/', '', (string) greendiz_field( 'gd_yandex_metrika_id', 'option', '' ) ) ?? '';
 
 	$cache = array(
@@ -222,10 +216,8 @@ function greendiz_get_settings(): array {
 		'dribbble_url'          => $dribbble_url,
 		'vk_url'                => $vk_url,
 		'city_timezone'         => (string) greendiz_field( 'gd_city_timezone', 'option', 'Москва (UTC+3) · удалённо по всему миру' ),
-		'legal_links'           => $legal,
 		'privacy_policy_url'    => '' !== $privacy_url ? $privacy_url : $privacy_default,
 		'analytics_consent_url' => '' !== $analytics_url ? $analytics_url : home_url( '/analytics-consent/' ),
-		'data_consent_url'      => '' !== $data_consent_url ? $data_consent_url : home_url( '/request-data-consent/' ),
 		'yandex_metrika_id'     => $ym_id,
 		'operator_info'         => (string) greendiz_field( 'gd_operator_info', 'option', '' ),
 		'person_name'           => (string) greendiz_field( 'gd_person_name', 'option', 'Анастасия Гриндиз' ),
