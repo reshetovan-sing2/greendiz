@@ -54,39 +54,98 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let page = 0;
   let start;
-  let swiped = false;
+  let frame;
+  function turn(from, to, previous) {
+    const single = mobile.matches;
+    const direction = page > previous ? 1 : -1;
+    const front = from.querySelector('img');
+    const back = to.querySelector('img');
+    if (!front.naturalWidth || !back.naturalWidth) return;
 
-  // Only the two moving faces and the stationary half of the old spread are temporary.
-  function turn(from, to, forward) {
-    const left = 'inset(0 50% 0 0)';
-    const right = 'inset(0 0 0 50%)';
-    const angle = forward ? -180 : 180;
-    const timing = { duration: 620, easing: 'cubic-bezier(.45,0,.2,1)' };
-    function layer(source, clip, first, last) {
-      const face = document.createElement('div');
-      face.className = 'pm-leaf pm-spread';
-      face.setAttribute('aria-hidden', 'true');
-      face.style.clipPath = clip;
-      face.append(source.querySelector('img').cloneNode());
-      book.append(face);
-      face.animate([
-        { transform: `rotateY(${first}deg)` },
-        { transform: `rotateY(${last}deg)` }
-      ], timing).onfinish = () => face.remove();
+    const leaf = document.createElement('canvas');
+    const ctx = leaf.getContext('2d');
+    if (!ctx) return;
+    const width = Math.min(2000, Math.round(book.clientWidth * devicePixelRatio));
+    const span = single ? width : width / 2;
+    const height = span * front.naturalHeight / (front.naturalWidth / 2);
+    const spine = single ? (direction > 0 ? 0 : width) : span;
+    leaf.width = width;
+    leaf.height = Math.round(height * 1.3);
+    leaf.className = 'pm-leaf';
+    leaf.setAttribute('aria-hidden', 'true');
+    book.append(leaf);
+    ctx.translate(spine, leaf.height / 2);
+    const startTime = performance.now();
+    const strips = Math.ceil(span / 4);
+    const step = span / strips;
+    const source = front.naturalWidth / 2;
+
+    function draw(now) {
+      const t = Math.min(1, (now - startTime) / (single ? 650 : 960));
+      if (t >= 1 || reduced.matches) {
+        leaf.remove();
+        return;
+      }
+      const progress = (1 - Math.cos(Math.PI * t)) / 2;
+      const bend = Math.sin(Math.PI * progress);
+      ctx.clearRect(-spine, -leaf.height / 2, width, leaf.height);
+      if (!single) {
+        const left = direction > 0;
+        ctx.drawImage(front, left ? 0 : source, 0, source, front.naturalHeight,
+          left ? -span : 0, -height / 2, span, height);
+      }
+
+      const shadowWidth = span * (.05 + .45 * bend);
+      const center = direction * span * Math.cos(progress * Math.PI);
+      const shadow = ctx.createLinearGradient(center - shadowWidth, 0, center + shadowWidth, 0);
+      shadow.addColorStop(0, 'transparent');
+      shadow.addColorStop(.5, 'rgba(10, 19, 42, .36)');
+      shadow.addColorStop(1, 'transparent');
+      ctx.globalAlpha = bend;
+      ctx.fillStyle = shadow;
+      ctx.fillRect(-spine, -height / 2, width, height);
+      ctx.globalAlpha = 1;
+
+      // The free edge lifts first. Integrate the local angle along the sheet.
+      let x = 0;
+      let z = 0;
+      for (let i = 0; i < strips; i++) {
+        const u = (i + .5) / strips;
+        const angle = Math.PI * progress + (u - .5) * 1.65 * bend;
+        const nextX = x + direction * step * Math.cos(angle);
+        z += step * Math.sin(angle);
+        const rise = z / span;
+        const h = height * (1 + rise * .18);
+        const reverse = (nextX < x) !== (direction < 0);
+        const image = reverse ? back : front;
+        const side = single ? previous % 2 : Number(nextX > x);
+        const offset = side + (nextX > x ? i : strips - i - 1) / strips;
+        const edge = Math.min(x, nextX);
+        const w = Math.abs(nextX - x) + .7;
+        const y = -h / 2 - height * .035 * rise;
+        ctx.drawImage(image, offset * source, 0, source / strips, image.naturalHeight, edge, y, w, h);
+        ctx.globalAlpha = .32 * (1 - Math.abs(Math.cos(angle)));
+        ctx.fillStyle = '#13182c';
+        ctx.fillRect(edge, y, w, h);
+        ctx.globalAlpha = 1;
+        x = nextX;
+        if (single && reverse) break;
+      }
+      frame = requestAnimationFrame(draw);
     }
-    layer(from, forward ? left : right, 0, 0);
-    layer(from, forward ? right : left, 0, angle);
-    layer(to, forward ? left : right, -angle, 0);
+    draw(startTime);
   }
 
   function show(target, animate = true) {
     const step = mobile.matches ? 1 : 2;
     const limit = spreads.length * 2 - step;
     const old = spreads[Math.floor(page / 2)];
+    const previous = page;
     const forward = target > page;
     page = Math.max(0, Math.min(limit, target - target % step));
     const active = spreads[Math.floor(page / 2)];
-    book.querySelectorAll('.pm-leaf').forEach(face => face.remove());
+    cancelAnimationFrame(frame);
+    book.querySelector('.pm-leaf')?.remove();
     spreads.forEach(spread => { spread.hidden = spread !== active; });
     active.classList.toggle('pm-right', page % 2 === 1);
     const img = active.querySelector('img');
@@ -95,13 +154,7 @@
       const adjacent = spreads[Math.floor(page / 2) + (forward ? 1 : -1)];
       if (adjacent) adjacent.querySelector('img').loading = 'eager';
     }
-    if (animate && !reduced.matches && active.animate) {
-      if (mobile.matches) {
-        active.animate([{ opacity: .35, transform: `translateX(${forward ? 4 : -4}%)` }, { opacity: 1, transform: 'none' }], 240);
-      } else if (old !== active && img.complete) {
-        turn(old, active, forward);
-      }
-    }
+    if (animate && !reduced.matches && page !== previous) turn(old, active, previous);
     const number = step === 1 ? page + 2 : `${page + 2}–${page + 3}`;
     status.textContent = `${number} · ${img.alt}`;
     prev.setAttribute('aria-disabled', String(page === 0));
@@ -131,14 +184,11 @@
   reader.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    const focused = book.contains(document.activeElement);
     move(event.key === 'ArrowLeft' ? -1 : 1);
-    if (focused) spreads[Math.floor(page / 2)].focus({ preventScroll: true });
   });
   book.addEventListener('dragstart', event => event.preventDefault());
   book.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
-    swiped = false;
     start = event.clientX;
     event.target.setPointerCapture(event.pointerId);
   });
@@ -148,12 +198,7 @@
     const dx = event.clientX - start;
     start = null;
     if (Math.abs(dx) < 36) return;
-    swiped = true;
     move(-Math.sign(dx));
-  });
-
-  book.addEventListener('click', event => {
-    if (swiped && event.detail) event.preventDefault();
   });
 
   const receipt = root.querySelector('.pm-receipt');

@@ -94,6 +94,10 @@ body:has(> .paymo-case) { background: #fafafa }
   left: 25%;
   transform: rotate(12deg);
 }
+.paymo-case .case-summary {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(18px, 2vw, 26px);
+}
 .paymo-case .pm-identity { padding-block: var(--gap) }
 .paymo-case .pm-copy p { margin-top: 1.25em; max-width: 26em }
 .paymo-case .pm-letters {
@@ -118,7 +122,8 @@ body:has(> .paymo-case) { background: #fafafa }
 }
 .paymo-case .pm-pair figure { display: grid; grid-template-rows: 28cqw auto; gap: 1.4em }
 .paymo-case .pm-bank { height: 100%; object-fit: cover }
-.paymo-case .pm-pair h3 { font-size: clamp(28px, 2.65cqw, 46px); margin-bottom: .5em }
+.paymo-case .pm-pair h3 { font-size: clamp(25px, 2.35cqw, 38px); margin-bottom: .5em }
+.paymo-case .pm-pair figcaption { font-size: clamp(16px, 1.42cqw, 22px) }
 .paymo-case figcaption p { color: #cfd2df; max-width: 30em; text-wrap: pretty }
 .paymo-case .pm-demo {
   display: grid;
@@ -182,7 +187,6 @@ body:has(> .paymo-case) { background: #fafafa }
   padding-top: 1em;
   font-size: clamp(14px, 1.25cqw, 20px);
 }
-.paymo-case .pm-reader { perspective: 245cqw }
 .paymo-case .pm-book {
   position: relative;
   display: flex;
@@ -196,13 +200,11 @@ body:has(> .paymo-case) { background: #fafafa }
   display: block;
   flex: 0 0 100%;
   scroll-snap-align: start;
-  cursor: zoom-in;
+  user-select: none;
 }
-.paymo-case .pm-spread:focus-visible { outline-offset: -4px }
 .paymo-case .pm-reader.is-ready .pm-book {
   overflow: visible;
   touch-action: pan-y pinch-zoom;
-  transform-style: preserve-3d;
 }
 .paymo-case .pm-spread::after {
   content: "";
@@ -213,9 +215,11 @@ body:has(> .paymo-case) { background: #fafafa }
 }
 .paymo-case .pm-leaf {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: -15%;
+  width: 100%;
+  height: 130%;
   pointer-events: none;
-  backface-visibility: hidden;
 }
 .paymo-case .pm-tools {
   display: flex;
@@ -240,7 +244,6 @@ body:has(> .paymo-case) { background: #fafafa }
 
 .paymo-case .pm-expo { padding-block: var(--gap); background: #e3e7ee }
 .paymo-case .pm-display { margin-top: 4cqw; text-align: center }
-.paymo-case .pm-stand { display: block; cursor: zoom-in }
 .paymo-case .pm-detail {
   display: inline-flex;
   gap: .6em;
@@ -252,6 +255,22 @@ body:has(> .paymo-case) { background: #fafafa }
   margin-top: 1em;
 }
 .paymo-case .pm-receipt { width: min(92vw, 500px); background: #fff; border-radius: 0 }
+.paymo-case .pm-receipt {
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #25848e #e7f3f4;
+}
+@supports selector(::-webkit-scrollbar) {
+  .paymo-case .pm-receipt { scrollbar-width: auto; scrollbar-color: auto }
+  .paymo-case .pm-receipt::-webkit-scrollbar { width: 12px }
+  .paymo-case .pm-receipt::-webkit-scrollbar-track { background: #edf6f6 }
+  .paymo-case .pm-receipt::-webkit-scrollbar-thumb {
+    border: 3px solid #edf6f6;
+    border-radius: 12px;
+    background: #25848e;
+  }
+  .paymo-case .pm-receipt::-webkit-scrollbar-thumb:hover { background: var(--navy) }
+}
 .paymo-case .pm-receipt::backdrop { background: #131829cc }
 .paymo-case .pm-receipt form { position: sticky; top: 0; height: 0; text-align: right }
 .paymo-case .pm-receipt button { display: inline-grid; width: 44px; background: var(--navy); color: white; margin: 6px }
@@ -259,10 +278,25 @@ body:has(> .paymo-case) { background: #fafafa }
 .paymo-case .case-specialty .pill { background: #74e0e5; color: var(--navy) }
 .paymo-case .case-specialty .pill:hover { background: white }
 
+@media (min-width: 851px) {
+  .paymo-case .case-specialty {
+    grid-template-areas: "title copy" "title action";
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6cqw 5cqw;
+    align-items: center;
+    padding: 4.5cqw;
+  }
+  .paymo-case .case-specialty #specialty-title {
+    font: 600 4.4cqw/1.04 "Paymo Exo", Inter, sans-serif;
+    letter-spacing: -.045em;
+  }
+  .paymo-case .case-specialty .specialty-copy { max-width: 28em }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .paymo-case .pm-card.is-ready:not(.is-dragging),
-  .paymo-case .pm-card:not(.is-dragging) .pm-insert { transition: transform .58s cubic-bezier(.22,.75,.22,1) }
-  .paymo-case .pm-card:not(.is-dragging) .pm-graph { transition: clip-path .58s cubic-bezier(.22,.75,.22,1) }
+  .paymo-case .pm-card:not(.is-dragging) .pm-insert { transition: transform 1.35s cubic-bezier(.37,0,.25,1) }
+  .paymo-case .pm-card:not(.is-dragging) .pm-graph { transition: clip-path 1.35s cubic-bezier(.37,0,.25,1) }
 }
 @media (max-width: 740px) {
   .paymo-case .pm-cover, .paymo-case .pm-row, .paymo-case .pm-pair { grid-template-columns: 1fr; gap: 24px }

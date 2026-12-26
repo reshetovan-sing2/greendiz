@@ -35,8 +35,8 @@ $paymo_spreads = array(
   </dl>
   <section class="pm-identity pm-row" id="pm-identity">
    <div class="pm-copy">
-    <h2>Стрелка<br>в букве «А»</h2>
-    <p>В логотипе я выделила бирюзовым две буквы. В просвете «А» видна стрелка, а последняя «О» собрана из двух закрученных лент.</p>
+    <h2>Деньги<br>в движении</h2>
+    <p>Стрелка в букве «А» символизирует рост бизнеса, а кольцо «О» — непрерывный оборот денег.</p>
    </div>
    <div class="pm-letters" aria-hidden="true"><i></i><i></i></div>
   </section>
@@ -80,9 +80,9 @@ $paymo_spreads = array(
   <div class="pm-reader" role="group" aria-label="Развороты буклета PAYMO.Air">
    <div class="pm-book">
     <?php foreach ( $paymo_spreads as $pages => $title ) : ?>
-     <a class="pm-spread" href="<?php echo esc_url( $paymo_images . "air-{$pages}.webp" ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $title . ' — открыть крупно в новой вкладке' ); ?>">
+     <div class="pm-spread">
       <img src="<?php echo esc_url( $paymo_images . "air-{$pages}.webp" ); ?>" width="2480" height="874" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" decoding="async" draggable="false">
-     </a>
+     </div>
     <?php endforeach; ?>
    </div>
    <div class="pm-tools" hidden>
@@ -97,12 +97,11 @@ $paymo_spreads = array(
   <div class="wrap">
    <div class="pm-row">
     <h2 id="pm-expo-title">Чек во весь рост</h2>
-    <p>Для стенда на ECOM Expo я превратила список услуг в кассовый чек, а из объёмных букв PAYMO собрала стойку. На ролл-апах показала, как выглядит сервис.</p>
+    <p>Как привлечь внимание к платёжной системе в выставочном зале? Для ECOM Expo я сыграла на масштабе. Знакомый каждому кассовый чек вырос до высоты стенда, а вместо покупок в нём оказались услуги PAYMO.</p>
    </div>
    <div class="pm-display">
-    <a class="pm-stand" href="<?php echo esc_url( $paymo_images . 'expo.webp' ); ?>" target="_blank" rel="noopener" aria-label="Открыть макет стенда крупно в новой вкладке">
-     <img src="<?php echo esc_url( $paymo_images . 'expo.webp' ); ?>" alt="Стенд PAYMO с объёмным логотипом, тележкой и чеком слева, рядом ролл-ап о платформе" width="2400" height="1098" loading="lazy" decoding="async">
-    </a>
+    <img src="<?php echo esc_url( $paymo_images . 'expo.webp' ); ?>" alt="Стенд PAYMO с объёмным логотипом, тележкой и чеком слева, рядом ролл-ап о платформе" width="2400" height="1098" loading="lazy" decoding="async">
+
     <a class="pm-detail" href="<?php echo esc_url( $paymo_images . 'receipt.webp' ); ?>" target="_blank" rel="noopener">
      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M15.5 15.5 22 22M6 10h8M10 6v8"/></svg>
      Рассмотреть чек
@@ -118,7 +117,7 @@ $paymo_spreads = array(
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Фирменный стиль<br>для вашего проекта</h3></div>
    <div class="specialty-copy">
-    <p>Где ваши клиенты впервые увидят логотип? Обсудим, как будет выглядеть ваш бренд на сайте, в печати или на выставке. Вместе выберем, с каких носителей начать.</p>
+    <p>Расскажите, где вас встречают клиенты — на сайте, в магазине или на выставке. Я предложу, как сделать бренд узнаваемым в каждом из этих мест.</p>
    </div>
    <a class="pill" href="#contacts">Обсудить проект <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </article>

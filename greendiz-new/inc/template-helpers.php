@@ -489,6 +489,7 @@ function greendiz_get_case_cover( int $post_id ): array {
 		'vetreno'     => 'vetreno-cover.webp',
 		'alpuzunkol'  => 'alpuzunkol-cover.webp',
 		'uzunkol'     => 'alpuzunkol-cover.webp',
+		'paymo'       => 'paymo-cover.webp',
 	);
 	$bundled_image = $bundled_map[ $slug ] ?? 'vetreno-cover.webp';
 
