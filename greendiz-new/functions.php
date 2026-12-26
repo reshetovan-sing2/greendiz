@@ -14,6 +14,7 @@ define( 'GREENDIZ_URI', get_template_directory_uri() );
 require_once GREENDIZ_DIR . '/inc/security.php';
 require_once GREENDIZ_DIR . '/inc/post-types.php';
 require_once GREENDIZ_DIR . '/inc/template-helpers.php';
+require_once GREENDIZ_DIR . '/inc/tools-shortcodes.php';
 require_once GREENDIZ_DIR . '/inc/seo-geo.php';
 require_once GREENDIZ_DIR . '/inc/analytics.php';
 
@@ -66,13 +67,19 @@ function greendiz_enqueue_assets(): void {
 		}
 	}
 
-	wp_enqueue_script(
-		'greendiz-consent',
-		GREENDIZ_URI . '/assets/js/consent.js',
-		array(),
-		(string) filemtime( GREENDIZ_DIR . '/assets/js/consent.js' ),
-		array( 'in_footer' => true, 'strategy' => 'defer' )
-	);
+	$consent_js_path = GREENDIZ_DIR . '/assets/js/consent.js';
+	if ( file_exists( $consent_js_path ) ) {
+		wp_enqueue_script(
+			'greendiz-consent',
+			GREENDIZ_URI . '/assets/js/consent.js',
+			array(),
+			(string) filemtime( $consent_js_path ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
 
 	$main_js_path = GREENDIZ_DIR . '/assets/js/main.js';
 	$main_js_ver  = file_exists( $main_js_path ) ? (string) filemtime( $main_js_path ) : GREENDIZ_VERSION;

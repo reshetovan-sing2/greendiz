@@ -284,6 +284,48 @@ function greendiz_build_case_schema( int $post_id ): array {
 }
 
 /**
+ * Build valid WebApplication schema for posts/pages containing a Greendiz interactive tool shortcode.
+ * Strictly omits aggregateRating per SEO/GEO guidelines.
+ *
+ * @param int $post_id Post ID.
+ * @return array<string, mixed>|null
+ */
+function greendiz_build_tool_schema( int $post_id ): ?array {
+	if ( ! function_exists( 'greendiz_detect_post_tool' ) ) {
+		return null;
+	}
+	$tool = greendiz_detect_post_tool( $post_id );
+	if ( null === $tool ) {
+		return null;
+	}
+
+	$home = trailingslashit( home_url( '/' ) );
+	$url  = (string) get_permalink( $post_id );
+	$desc = (string) greendiz_field( 'post_lead', $post_id, '' );
+	if ( '' === trim( $desc ) ) {
+		$desc = $tool['description'];
+	}
+
+	return array(
+		'@type'               => 'WebApplication',
+		'@id'                 => trailingslashit( $url ) . '#webapp',
+		'name'                => $tool['name'],
+		'url'                 => $url,
+		'description'         => wp_strip_all_tags( $desc ),
+		'applicationCategory' => 'BusinessApplication',
+		'operatingSystem'     => 'All',
+		'inLanguage'          => 'ru-RU',
+		'isAccessibleForFree' => true,
+		'offers'              => array(
+			'@type'         => 'Offer',
+			'price'         => '0',
+			'priceCurrency' => 'RUB',
+		),
+		'creator'             => array( '@id' => $home . '#person' ),
+	);
+}
+
+/**
  * Inject Greendiz GEO/SEO entities directly into Rank Math's @graph when Rank Math is active.
  *
  * @param array<string, mixed> $data Rank Math JSON-LD graph.
@@ -304,6 +346,11 @@ function greendiz_extend_rank_math_schema( array $data ): array {
 
 	if ( is_singular( 'portfolio' ) ) {
 		$data['greendizCase'] = greendiz_build_case_schema( get_queried_object_id() );
+	} elseif ( is_singular( array( 'post', 'page' ) ) ) {
+		$tool_schema = greendiz_build_tool_schema( get_queried_object_id() );
+		if ( null !== $tool_schema ) {
+			$data['greendizTool'] = $tool_schema;
+		}
 	}
 
 	return $data;
@@ -336,6 +383,11 @@ function greendiz_output_standalone_schema(): void {
 
 	if ( is_singular( 'portfolio' ) ) {
 		$graph[] = greendiz_build_case_schema( get_queried_object_id() );
+	} elseif ( is_singular( array( 'post', 'page' ) ) ) {
+		$tool_schema = greendiz_build_tool_schema( get_queried_object_id() );
+		if ( null !== $tool_schema ) {
+			$graph[] = $tool_schema;
+		}
 	}
 
 	if ( empty( $graph ) ) {
@@ -428,6 +480,26 @@ function greendiz_serve_llms_txt(): void {
 				$lines[] = '- [' . get_the_title( $case_post->ID ) . '](' . get_permalink( $case_post->ID ) . ')' . $suffix;
 			}
 			$lines[] = '';
+		}
+
+		$tools_cat = get_term_by( 'slug', 'instrumenty', 'category' );
+		if ( $tools_cat instanceof WP_Term ) {
+			$tool_posts = get_posts(
+				array(
+					'post_type'      => 'post',
+					'post_status'    => 'publish',
+					'cat'            => (int) $tools_cat->term_id,
+					'posts_per_page' => 10,
+					'no_found_rows'  => true,
+				)
+			);
+			if ( ! empty( $tool_posts ) ) {
+				$lines[] = '## Интерактивные инструменты (локально в браузере)';
+				foreach ( $tool_posts as $tp ) {
+					$lines[] = '- [' . get_the_title( $tp->ID ) . '](' . get_permalink( $tp->ID ) . ')';
+				}
+				$lines[] = '';
+			}
 		}
 
 		$articles = get_posts(
