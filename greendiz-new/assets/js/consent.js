@@ -12,19 +12,19 @@ if(cookies){
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cookies.close();
  };
 }
-function showDocuments(open){
- if(!docs||!legalToggle)return;
- docs.hidden=!open;
- legalToggle.setAttribute('aria-expanded',String(open));
+function closeDocuments(){
+ if(legal)legal.open=false;
 }
 if(legal&&legalToggle&&docs){
- legalToggle.onclick=()=>showDocuments(docs.hidden);
  const closeDocs=$('.close',docs);
- if(closeDocs)closeDocs.onclick=()=>{showDocuments(false);legalToggle.focus({preventScroll:true});};
- document.addEventListener('click',e=>{if(!legal.contains(e.target))showDocuments(false)});
- legal.addEventListener('focusout',e=>{if(e.relatedTarget&&!legal.contains(e.relatedTarget))showDocuments(false)});
+ if(closeDocs){
+  closeDocs.hidden=false;
+  closeDocs.onclick=()=>{closeDocuments();legalToggle.focus({preventScroll:true});};
+ }
+ document.addEventListener('click',e=>{if(!legal.contains(e.target))closeDocuments()});
+ legal.addEventListener('focusout',e=>{if(e.relatedTarget&&!legal.contains(e.relatedTarget))closeDocuments()});
  document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!docs.hidden){showDocuments(false);legalToggle.focus({preventScroll:true})}
+  if(e.key==='Escape'&&legal.open){closeDocuments();legalToggle.focus({preventScroll:true})}
  });
 }
 
@@ -35,13 +35,14 @@ const accept = $('[data-cookie-accept]');
 const decline = $('[data-cookie-decline]');
 const notice = $('#cookie-notice');
 if (!banner || !cookies || !analytics || !preferences || !save || !accept || !decline) return;
+preferences.hidden = false;
 const {endpoint, version, ymId} = banner.dataset;
 const counter = Number(ymId);
 if (!counter || !endpoint || !version) {
  analytics.disabled = true;
  $('#analytics-info').textContent = 'Сбор статистики отключён.';
  save.onclick = () => cookies.close();
- preferences.onclick = () => { showDocuments(false); cookies.showModal(); };
+ preferences.onclick = () => { closeDocuments(); cookies.showModal(); };
  return;
 }
 const key = 'greendiz.analytics';
@@ -204,7 +205,7 @@ async function choose(allow) {
 }
 
 preferences.onclick = () => {
- showDocuments(false);
+ closeDocuments();
  legalToggle?.focus({preventScroll:true});
  analytics.setAttribute('aria-checked', String(!!read()?.receipt));
  cookies.showModal();

@@ -444,7 +444,7 @@ footer h2{font-size:10.05cqw}
 .channels{flex-wrap:wrap;gap:clamp(12px,1.3cqw,22px);margin:clamp(28px,3.6cqw,56px) 0 clamp(44px,5.8cqw,90px)}
 .channels .pill{background:var(--paper);color:var(--ink);font-size:clamp(1.125rem,1.72cqw,1.72rem);padding:.86em 1.48em;letter-spacing:-.035em;min-height:48px}
 .channels .pill svg{width:.92em;height:.92em;transition:transform .22s}
-#legal-toggle{text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.26em}
+#legal-toggle{cursor:pointer;text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.26em}
 .foot-links{border-top:1px solid rgba(255,255,255,.32);font-size:clamp(1.08rem,1.42cqw,1.42rem);letter-spacing:-.03em;padding-top:clamp(26px,2.8cqw,44px);gap:clamp(18px,2.3cqw,40px);flex-wrap:wrap}
 .fineprint{justify-content:space-between;font-size:clamp(.96rem,1.16cqw,1.18rem);letter-spacing:-.02em;margin-top:clamp(28px,3.2cqw,48px);color:rgba(255,255,255,.84)}
 .fineprint #legal-toggle{color:#fff}
@@ -482,7 +482,10 @@ footer :focus-visible,#contacts:focus-visible h2{outline-color:currentColor}
  .channels .pill{font-size:clamp(1.06rem,4.6vw,1.25rem);padding:.82em 1.35em}
  .foot-links{padding-top:30px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 16px;font-size:1.125rem}
  .fineprint{flex-direction:column-reverse;gap:22px;margin-top:42px;font-size:1rem}
- #documents{right:50%;transform:translateX(50%);padding:24px 22px 22px}
+ .legal{width:100%}
+ #legal-toggle{width:fit-content;margin-inline:auto}
+ .footer-inner #legal-toggle{margin-inline:0}
+ #documents{inset-inline:0;margin-inline:auto;width:min(410px,100%);padding:24px 22px 22px}
  #documents .close{top:12px;right:12px}
  #cookies{padding:54px 22px 28px}
  #cookies .close{top:10px;right:10px}
@@ -1888,7 +1891,7 @@ footer.footer-inner h2 span{
  font-size:clamp(.92rem,1.02vw,1.04rem);
  color:#6c6962;
 }
-.footer-inner .fineprint #legal-toggle,.footer-inner .fineprint .fineprint-policy{
+.footer-inner .fineprint #legal-toggle{
  color:#504e49;
 }
 @media(hover:hover){
@@ -1896,7 +1899,7 @@ footer.footer-inner h2 span{
   background:var(--rust);
   color:#fff;
  }
- .footer-inner .foot-links a:hover,.footer-inner .fineprint #legal-toggle:hover,.footer-inner .fineprint .fineprint-policy:hover{
+ .footer-inner .foot-links a:hover,.footer-inner .fineprint #legal-toggle:hover{
   color:var(--rust);
  }
 }
@@ -3364,34 +3367,6 @@ footer.footer-404{
  }
 }
 
-/* --- 152-FZ / RKN compliance: visible footer privacy link & opt-in cookie notice --- */
-.fineprint-legal{
- display:flex;
- align-items:center;
- flex-wrap:wrap;
- justify-content:flex-end;
- gap:10px 24px;
-}
-.fineprint-policy{
- color:currentColor;
- text-decoration:underline;
- text-decoration-thickness:.065em;
- text-underline-offset:.26em;
-}
-@media(hover:hover){
- .fineprint-policy:hover{
-  text-decoration-thickness:.09em;
- }
-}
-@media(max-width:700px){
- .fineprint-legal{
-  justify-content:center;
-  gap:10px 18px;
- }
- .footer-inner .fineprint-legal{
-  justify-content:flex-start;
- }
-}
 .cookie-banner{
  position:fixed;
  z-index:40;

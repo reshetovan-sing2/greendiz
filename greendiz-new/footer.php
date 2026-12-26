@@ -65,21 +65,18 @@ $current_year  = (string) gmdate( 'Y' );
 
   <div class="fineprint">
    <span>© 2013–<?php echo esc_html( $current_year ); ?> · <?php echo esc_html( wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ?: 'greendiz.ru' ); ?><?php echo '' !== $settings['operator_info'] ? ' · ' . esc_html( $settings['operator_info'] ) : ''; ?></span>
-   <div class="fineprint-legal">
-    <a class="fineprint-policy" href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика обработки ПДн</a>
-    <div class="legal">
-     <button type="button" id="legal-toggle" aria-expanded="false" aria-controls="documents">Юридическая информация</button>
-     <div id="documents" role="region" aria-labelledby="documents-title" hidden>
-      <button type="button" class="close circle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-      <h3 id="documents-title">Юридическая информация</h3>
-      <div class="documents-list">
-       <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика обработки персональных данных</a>
-       <a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие на веб-аналитику</a>
-      </div>
-      <button type="button" class="pill" id="preferences" aria-haspopup="dialog" aria-controls="cookies">Настройки cookie</button>
+   <details class="legal">
+    <summary id="legal-toggle" aria-controls="documents">Юридическая информация</summary>
+    <div id="documents" role="region" aria-labelledby="documents-title">
+     <button type="button" class="close circle" hidden aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+     <h3 id="documents-title">Юридическая информация</h3>
+     <div class="documents-list">
+      <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика обработки персональных данных</a>
+      <a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие на веб-аналитику</a>
      </div>
+     <button type="button" class="pill" id="preferences" hidden aria-haspopup="dialog" aria-controls="cookies">Настройки cookie</button>
     </div>
-   </div>
+   </details>
   </div>
  </div>
 </footer>
