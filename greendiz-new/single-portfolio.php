@@ -20,26 +20,24 @@ if ( '' === $selected_tpl ) {
 	}
 }
 
-$case_slug = get_post_field( 'post_name', $case_id );
-$bundled_cases = array( 'vdoh', 'vetreno' );
-if ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) {
-	$selected_tpl = $case_slug;
+if ( '' === $selected_tpl && 'vdoh' === get_post_field( 'post_name', $case_id ) ) {
+	$selected_tpl = 'vdoh';
 }
 
-if ( in_array( $selected_tpl, $bundled_cases, true ) ) {
+if ( 'vdoh' === $selected_tpl ) {
 	add_action(
 		'wp_enqueue_scripts',
-		static function () use ( $selected_tpl ): void {
-			$css = "/assets/css/cases/{$selected_tpl}.css";
-			$js  = "/assets/js/cases/{$selected_tpl}.js";
+		static function (): void {
+			$css = '/assets/css/cases/vdoh.css';
+			$js  = '/assets/js/cases/vdoh.js';
 			wp_enqueue_style(
-				'greendiz-' . $selected_tpl,
+				'greendiz-vdoh',
 				GREENDIZ_URI . $css,
 				array( 'greendiz-main' ),
 				(string) filemtime( GREENDIZ_DIR . $css )
 			);
 			wp_enqueue_script(
-				'greendiz-' . $selected_tpl,
+				'greendiz-vdoh',
 				GREENDIZ_URI . $js,
 				array( 'greendiz-main' ),
 				(string) filemtime( GREENDIZ_DIR . $js ),
