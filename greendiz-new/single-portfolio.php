@@ -22,7 +22,7 @@ if ( '' === $selected_tpl ) {
 
 $case_slug = get_post_field( 'post_name', $case_id );
 $bundled_cases = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo' );
-if ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) {
+if ( 'paymo' === $case_slug || ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) ) {
 	$selected_tpl = $case_slug;
 }
 
