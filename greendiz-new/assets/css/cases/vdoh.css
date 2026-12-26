@@ -405,6 +405,16 @@ li:nth-child(4) .pair{background:#d6def8}
 #viewer span{width:min(51vw,245px);text-align:center;font-size:15px}
 #viewer button{color:white;border:1px solid #ffffff80;background:none;width:42px;height:42px;border-radius:50%;font-size:23px;cursor:pointer}
 html:has(#viewer[open]){overflow:hidden}
+@media(min-width:801px){
+ .cover .case-hero-stage{
+  /* Keep 90–92% of the original 55 × 49 composition. */
+  width:clamp(90%,74svh,92%);height:auto;aspect-ratio:55/49;justify-self:center;
+ }
+ .cover .case-device.is-reel{width:36.36%}
+ .cover .second{width:34%}
+ .cover .case-hero-stage:before{width:90.91%}
+ .cover .case-hero-stage:after{width:118.18%}
+}
 @media(max-width:800px){
 .cover,.stories li,.stories li:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:24px}
 .stories li:nth-child(even) .pair{order:0}
