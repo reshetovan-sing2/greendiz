@@ -1004,26 +1004,25 @@ function buildFz152Text(state) {
  * ========================================================================== */
 
 const ROI_DISCLAIMER =
-  'Числа по умолчанию и пресеты — условный пример для расчёта, а не прайс-лист и не гарантия продаж. Подставьте собственные показатели воронки, среднего чека и маржинальности, чтобы получить ориентир для своего бизнеса.';
+  'Цифры в примерах условные. Прогноз зависит от трафика, конверсии и расходов.';
 
 const ROI_MODES = [
   {
     id: 'new',
-    label: 'Новый сайт с нуля',
-    hint: 'Считает, за сколько месяцев окупятся вложения в запуск сайта с учётом ежемесячных расходов на трафик и поддержку.',
+    label: 'Новый сайт',
+    hint: 'Укажите свои цифры или выберите пример. Расчёт обновится сразу.',
   },
   {
     id: 'redesign',
-    label: 'Редизайн (было / стало)',
-    hint: 'Сравнивает текущий и обновлённый сайт при том же трафике и считает окупаемость редизайна за счёт прироста конверсии.',
+    label: 'Редизайн',
+    hint: 'Считаем, когда прирост прибыли окупит редизайн. Трафик и ежемесячные расходы остаются прежними.',
   },
 ];
 
 const ROI_PRESETS = [
   {
     id: 'local_services',
-    label: 'Услуги / локальный бизнес',
-    note: 'Условный пример',
+    label: 'Местные услуги',
     values: {
       siteCost: 120000,
       monthlyCost: 35000,
@@ -1037,8 +1036,7 @@ const ROI_PRESETS = [
   },
   {
     id: 'b2b_services',
-    label: 'B2B и сложные услуги',
-    note: 'Условный пример',
+    label: 'Услуги B2B',
     values: {
       siteCost: 250000,
       monthlyCost: 50000,
@@ -1052,8 +1050,7 @@ const ROI_PRESETS = [
   },
   {
     id: 'catalog_retail',
-    label: 'Каталог / розница',
-    note: 'Условный пример',
+    label: 'Розничный магазин',
     values: {
       siteCost: 180000,
       monthlyCost: 45000,
@@ -1135,7 +1132,7 @@ function calcPaybackMetrics(siteCost, monthlyGain) {
   if (siteCost <= 0) {
     paybackMonths = 0;
   } else if (monthlyGain > 0) {
-    paybackMonths = Math.round((siteCost / monthlyGain) * 10) / 10;
+    paybackMonths = siteCost / monthlyGain;
   }
   const annualNetAfterSite = Math.round(monthlyGain * 12 - siteCost);
   const roi12m = siteCost > 0 ? Math.round(((monthlyGain * 12 - siteCost) / siteCost) * 100) : null;
@@ -1171,47 +1168,25 @@ function evaluateRoi(rawState) {
       : current.netMonthlyProfit;
 
   const { paybackMonths, annualNetAfterSite, roi12m } = calcPaybackMetrics(s.siteCost, monthlyGain);
-  const clientsToCoverSite =
-    projected.profitPerClient > 0 && s.siteCost > 0
-      ? Math.ceil(s.siteCost / projected.profitPerClient)
-      : 0;
 
-  let verdictLevel = 'healthy';
-  let verdictTitle = 'Рабочая экономика: сайт окупается в пределах года';
-  let verdictText =
-    'Вложения возвращаются в понятный срок, а дальше сайт работает на чистую прибыль. Перед запуском проверьте запас прочности по осторожному сценарию ниже.';
-
-  if (s.siteCost <= 0 && monthlyGain > 0) {
-    verdictLevel = 'fast';
-    verdictTitle = 'Положительная ежемесячная экономика без стартового бюджета';
-    verdictText = 'Укажите ориентировочный бюджет создания или обновления сайта, чтобы увидеть точный срок окупаемости.';
+  let verdictText;
+  if (s.siteCost === 0) {
+    verdictText = 'Укажите стоимость проекта, чтобы рассчитать срок окупаемости и ROI.';
   } else if (monthlyGain <= 0) {
-    verdictLevel = 'unprofitable';
-    verdictTitle =
-      s.mode === 'redesign'
-        ? 'При таких цифрах редизайн не даёт прироста прибыли'
-        : 'При текущих параметрах сайт не выходит в плюс';
-    verdictText =
-      s.mode === 'redesign'
-        ? 'Ожидаемая конверсия нового сайта не выше текущей (или трафик/чек равны нулю). Проверьте, какой рост конверсии реалистичен в вашей нише.'
-        : 'Ежемесячные расходы на рекламу и поддержку равны или выше валовой прибыли с сайта. Имеет смысл пересмотреть конверсию, средний чек, маржинальность или стоимость привлечения трафика.';
-  } else if (paybackMonths !== null && paybackMonths <= 4) {
-    verdictLevel = 'fast';
-    verdictTitle = 'Быстрая окупаемость (до 4 месяцев)';
-    verdictText =
-      'При такой воронке вложения возвращаются быстро. Проверьте осторожный сценарий (−25% к заявкам), чтобы убедиться, что модель устойчива даже при более дорогом трафике.';
-  } else if (paybackMonths !== null && paybackMonths > 12) {
-    verdictLevel = 'slow';
-    verdictTitle = 'Долгая окупаемость (больше 12 месяцев)';
-    verdictText =
-      'Вложения возвращаются медленно. Часто ситуацию меняют повторные покупки (LTV), рост конверсии сайта на 0,5–1 п.п. или сокращение потерь на этапе обработки заявок.';
+    verdictText = s.mode === 'redesign'
+      ? 'При такой конверсии редизайн не увеличивает прибыль.'
+      : 'Валовая прибыль не превышает расходы на рекламу и поддержку.';
+  } else {
+    verdictText = s.mode === 'redesign'
+      ? 'Срок рассчитан по дополнительной прибыли от редизайна.'
+      : 'Из прибыли вычтены расходы на рекламу и поддержку.';
   }
 
   let breakEvenMonth = null;
   const timeline = [];
   for (let m = 1; m <= 12; m += 1) {
     const cumulative = Math.round(monthlyGain * m - s.siteCost);
-    const isBreakEven = breakEvenMonth === null && cumulative >= 0 && monthlyGain > 0;
+    const isBreakEven = s.siteCost > 0 && breakEvenMonth === null && cumulative >= 0 && monthlyGain > 0;
     if (isBreakEven) breakEvenMonth = m;
     timeline.push({ month: m, cumulative, isBreakEven });
   }
@@ -1271,12 +1246,9 @@ function evaluateRoi(rawState) {
     paybackMonths,
     annualNetAfterSite,
     roi12m,
-    clientsToCoverSite,
     breakEvenMonth,
     timeline,
     scenarios,
-    verdictLevel,
-    verdictTitle,
     verdictText,
   };
 }
@@ -1296,7 +1268,8 @@ function formatRoiNum(val, decimals = 1) {
 
 function formatPaybackLabel(paybackMonths) {
   if (paybackMonths === null) return 'Не окупается';
-  if (paybackMonths === 0) return 'Сразу (0\u00A0мес.)';
+  if (paybackMonths === 0) return 'Нет вложений';
+  if (paybackMonths < 0.1) return '< 0,1\u00A0мес.';
   return `${formatRoiNum(paybackMonths, 1)}\u00A0мес.`;
 }
 
@@ -1329,7 +1302,7 @@ function buildRoiText(rawState) {
     `- Маржинальность: ${s.margin}%`,
     '',
     'Итоги расчёта:',
-    `- Вывод: ${res.verdictTitle}`,
+    `- Вывод: ${res.verdictText}`,
     `- Срок окупаемости: ${formatPaybackLabel(res.paybackMonths)}`,
     s.mode === 'redesign'
       ? `- Дополнительная прибыль от редизайна: ${formatRub(res.monthlyGain)} / мес.`
@@ -2576,191 +2549,162 @@ function mountFz152Tool(root) {
 function mountRoiTool(mount) {
   const urls = getToolUrls();
   let state = loadState(STORAGE_KEYS.roi, normalizeRoiState, createInitialRoiState);
-
-  const sheet = el('div', { className: 'gd-tool-sheet' });
-  const topbar = el('div', { className: 'gd-tool-topbar' });
-  const modeBar = el('div', { className: 'gd-segment-bar', role: 'radiogroup', 'aria-label': 'Режим расчёта окупаемости' });
-  const modeHint = el('p', { className: 'gd-roi-mode-hint' });
-  const presetsWrap = el('div', { className: 'gd-roi-presets' });
-  const grid = el('div', { className: 'gd-roi-grid' });
-  const inputsCol = el('div', { className: 'gd-roi-inputs' });
-  const resultsCol = el('div', { className: 'gd-roi-results' });
-  const detailsWrap = el('div', { className: 'gd-roi-details' });
-  const liveStatus = el('div', { className: 'gd-live-status', role: 'status', 'aria-live': 'polite' });
-
-  const softCta = el('div', { className: 'gd-soft-cta' }, [
-    el('p', {
-      text: 'Если экономика сходится и вы планируете запуск или редизайн, соберите короткий бриф за 5 минут или напишите — подскажу, на какой формат сайта имеет смысл опираться под вашу задачу.',
+  const inputRefs = new Map();
+  const modeHint = el('p', { className: 'gd-roi-hint' });
+  const modeButtons = ROI_MODES.map((mode) =>
+    el('button', {
+      type: 'button',
+      className: 'gd-segment-btn',
+      'data-roi-mode': mode.id,
+      text: mode.label,
+      onClick: () => {
+        if (state.mode === mode.id) return;
+        state.mode = mode.id;
+        saveState(STORAGE_KEYS.roi, state);
+        renderAll();
+      },
     }),
-    el('div', { className: 'gd-soft-links' }, [
-      el('a', { href: urls.briefUrl, text: 'Собрать бриф за 5 минут' }),
-      el('a', { href: urls.priceUrl, text: 'Как устроена стоимость работы' }),
-      el('a', { href: urls.contactsUrl, text: 'Обсудить задачу' }),
-    ]),
+  );
+  const presetSelect = el('select', {
+    className: 'gd-roi-select',
+    onChange: (e) => {
+      const preset = ROI_PRESETS.find((p) => p.id === e.target.value);
+      if (!preset) return;
+      state = normalizeRoiState({ ...state, ...preset.values, presetId: preset.id });
+      saveState(STORAGE_KEYS.roi, state);
+      syncControls();
+      renderResults();
+    },
+  }, [
+    el('option', { value: '', disabled: true, text: 'Свои данные' }),
+    ...ROI_PRESETS.map((p) => el('option', { value: p.id, text: p.label })),
   ]);
 
-  grid.append(inputsCol, resultsCol);
-  sheet.append(
-    topbar,
-    el('div', { className: 'gd-disclaimer', role: 'note' }, [
-      el('strong', { text: 'Условный пример для расчёта: ' }),
-      document.createTextNode(ROI_DISCLAIMER),
-    ]),
-    modeBar,
-    modeHint,
-    presetsWrap,
-    grid,
-    detailsWrap,
-    softCta,
-  );
-  mount.replaceChildren(sheet);
+  const inputsCol = el('div', { className: 'gd-roi-inputs' });
+  const payback = el('div', { className: 'gd-roi-payback' });
+  const summary = el('div', { className: 'gd-roi-summary' });
+  const liveStatus = el('div', { className: 'gd-live-status', role: 'status' });
+  const actions = el('div', { className: 'gd-actions' }, [
+    createCopyButton('Скопировать расчёт', () => buildRoiText(state), liveStatus),
+    el('button', {
+      type: 'button',
+      className: 'gd-btn gd-btn-secondary',
+      text: 'Скачать .txt',
+      onClick: () => downloadTextFile('raschet-okupaemosti-sajta.txt', buildRoiText(state)),
+    }),
+  ]);
+  const reset = el('button', {
+    type: 'button',
+    className: 'gd-roi-reset',
+    text: 'Сбросить',
+    onClick: () => {
+      clearState(STORAGE_KEYS.roi);
+      state = createInitialRoiState();
+      liveStatus.textContent = '';
+      renderAll();
+    },
+  });
 
-  const inputRefs = new Map();
-
-  function setFieldValue(key, rawValue) {
-    const num = Number(String(rawValue).replace(',', '.'));
-    if (!Number.isFinite(num)) return;
-    state = normalizeRoiState({ ...state, presetId: '', [key]: num });
-    saveState(STORAGE_KEYS.roi, state);
-    syncControlsFromState(key);
-    renderPresets();
-    renderResults();
-  }
-
-  function syncControlsFromState(skipNumberKey = '') {
-    inputRefs.forEach(({ numberEl, rangeEl, sliderMax }, key) => {
-      const val = state[key];
-      if (key !== skipNumberKey && numberEl) {
-        numberEl.value = String(val);
-      }
-      if (rangeEl) {
-        rangeEl.value = String(Math.min(sliderMax, val));
-      }
+  function disclosure(title, build) {
+    const content = el('div', { className: 'gd-roi-content' });
+    const section = el('details', {}, [el('summary', { text: title }), content]);
+    function update(res) {
+      if (section.open) content.replaceChildren(build(res));
+    }
+    section.addEventListener('toggle', () => {
+      if (section.open) update(evaluateRoi(state));
     });
+    return { section, update };
   }
 
-  function buildNumericField({ key, label, hint, unit, min, sliderMax, step, max }) {
+  const funnel = disclosure('Как складывается прибыль', buildFunnel);
+  const chart = disclosure('Баланс по месяцам', buildChart);
+  const scenarios = disclosure('Если заявок станет на 25% меньше или больше', buildScenarios);
+  const details = [funnel, chart, scenarios];
+
+  mount.replaceChildren(el('div', { className: 'gd-tool-sheet gd-roi' }, [
+    el('div', { className: 'gd-roi-toolbar' }, [
+      el('div', { className: 'gd-segment-bar', role: 'group', 'aria-label': 'Режим расчёта' }, modeButtons),
+      el('label', { className: 'gd-roi-example' }, [document.createTextNode('Пример'), presetSelect]),
+      reset,
+    ]),
+    modeHint,
+    el('div', { className: 'gd-roi-grid' }, [
+      inputsCol,
+      el('div', { className: 'gd-roi-results' }, [
+        el('div', { className: 'gd-roi-headline', role: 'status', 'aria-atomic': 'true' }, [
+          el('span', { text: 'Срок окупаемости' }), payback,
+        ]),
+        el('div', { className: 'gd-roi-report' }, [summary, actions, liveStatus]),
+      ]),
+    ]),
+    el('div', { className: 'gd-roi-details' }, details.map((d) => d.section)),
+    el('p', { className: 'gd-roi-note', text: ROI_DISCLAIMER + ' Данные остаются в вашем браузере.' }),
+    el('div', { className: 'gd-soft-links' }, [
+      el('a', { href: urls.briefUrl, text: 'Собрать бриф' }),
+      el('a', { href: urls.priceUrl, text: 'Стоимость работы' }),
+      el('a', { href: urls.contactsUrl, text: 'Обсудить проект' }),
+    ]),
+  ]));
+
+  function syncField(key, source) {
+    const { numberEl, rangeEl, sliderMax, step } = inputRefs.get(key);
+    const value = state[key];
+    if (source !== numberEl) numberEl.value = String(value);
+    if (source !== rangeEl) {
+      // Ручной ввод может выходить за обычную шкалу и шаг ползунка.
+      rangeEl.max = String(Math.max(sliderMax, value));
+      rangeEl.step = String(step > 1 && value % step ? 1 : step);
+      rangeEl.value = String(value);
+    }
+    const progress = (value - rangeEl.min) / (rangeEl.max - rangeEl.min);
+    rangeEl.style.setProperty('--progress', `${progress * 100}%`);
+  }
+
+  function syncControls() {
+    presetSelect.value = state.presetId;
+    inputRefs.forEach((_, key) => syncField(key));
+  }
+
+  function buildNumericField({ key, label, unit, min, sliderMax, step, max }) {
     const inputId = `gd-roi-${key}`;
-    const numInput = el('input', {
+    function onInput(e) {
+      const source = e.target;
+      if (source.value === '') return;
+      state = normalizeRoiState({ ...state, presetId: '', [key]: source.value });
+      presetSelect.value = '';
+      syncField(key, source);
+      saveState(STORAGE_KEYS.roi, state);
+      renderResults();
+    }
+    const numberEl = el('input', {
       id: inputId,
       type: 'number',
       'data-roi-key': key,
-      className: 'gd-input gd-roi-num-input',
-      min: String(min),
-      max: String(max),
-      step: String(step),
-      value: String(state[key]),
-      onInput: (e) => {
-        if (e.target.value === '') return;
-        setFieldValue(key, e.target.value);
-      },
-      onBlur: (e) => {
-        const cleaned = normalizeRoiState({ ...state, [key]: e.target.value });
-        state = { ...cleaned, presetId: state.presetId };
-        e.target.value = String(state[key]);
-        saveState(STORAGE_KEYS.roi, state);
-        syncControlsFromState();
-        renderResults();
-      },
+      'aria-label': `${label}, ${unit}`,
+      className: 'gd-roi-num-input',
+      inputmode: step < 1 ? 'decimal' : 'numeric',
+      min, max,
+      step: Math.min(step, 1),
+      onInput,
+      onBlur: () => syncField(key),
     });
-
-    const rangeInput = el('input', {
+    const rangeEl = el('input', {
       type: 'range',
       className: 'gd-roi-range',
-      min: String(min),
-      max: String(sliderMax),
-      step: String(step),
-      value: String(Math.min(sliderMax, state[key])),
-      'aria-label': `${label} (ползунок)`,
-      onInput: (e) => {
-        setFieldValue(key, e.target.value);
-      },
+      min,
+      'aria-label': `${label}, ${unit} (ползунок)`,
+      onInput,
     });
-
-    inputRefs.set(key, { numberEl: numInput, rangeEl: rangeInput, sliderMax });
-
+    inputRefs.set(key, { numberEl, rangeEl, sliderMax, step });
     return el('div', { className: 'gd-roi-field' }, [
-      el('div', { className: 'gd-roi-field-top' }, [
-        el('div', { className: 'gd-roi-field-copy' }, [
-          el('label', { className: 'gd-field-label', for: inputId, text: label }),
-          hint ? el('span', { className: 'gd-field-hint', text: hint }) : null,
-        ]),
-        el('div', { className: 'gd-roi-num-wrap' }, [
-          numInput,
-          el('span', { className: 'gd-roi-unit', text: unit }),
-        ]),
+      el('label', { for: inputId, text: label }),
+      el('div', { className: 'gd-roi-num-wrap' }, [
+        numberEl,
+        el('span', { className: 'gd-roi-unit', text: unit }),
       ]),
-      rangeInput,
+      rangeEl,
     ]);
-  }
-
-  function renderTopbar() {
-    const activeMode = ROI_MODES.find((m) => m.id === state.mode) || ROI_MODES[0];
-    topbar.replaceChildren(
-      el('div', { className: 'gd-tool-meta' }, [
-        el('strong', { text: activeMode.label }),
-        el('span', { className: 'gd-tool-meta-sep', text: '·' }),
-        el('span', { text: 'Расчёт локально в браузере' }),
-      ]),
-      el('div', { className: 'gd-tool-meta' }, [
-        el('span', { text: 'Без регистрации и передачи данных' }),
-      ]),
-    );
-  }
-
-  function renderModeBar() {
-    modeBar.replaceChildren();
-    ROI_MODES.forEach((mode) => {
-      const isActive = state.mode === mode.id;
-      modeBar.append(
-        el('button', {
-          type: 'button',
-          role: 'radio',
-          'data-roi-mode': mode.id,
-          'aria-checked': String(isActive),
-          className: `gd-segment-btn${isActive ? ' is-active' : ''}`,
-          text: mode.label,
-          onClick: () => {
-            if (state.mode === mode.id) return;
-            state = normalizeRoiState({ ...state, mode: mode.id });
-            saveState(STORAGE_KEYS.roi, state);
-            renderAll();
-          },
-        }),
-      );
-    });
-    const active = ROI_MODES.find((m) => m.id === state.mode) || ROI_MODES[0];
-    modeHint.textContent = active.hint;
-  }
-
-  function renderPresets() {
-    presetsWrap.replaceChildren(
-      el('span', { className: 'gd-roi-presets-label', text: 'Условные примеры для быстрого старта:' }),
-      el(
-        'div',
-        { className: 'gd-roi-preset-list' },
-        ROI_PRESETS.map((preset) => {
-          const isActive = state.presetId === preset.id;
-          return el('button', {
-            type: 'button',
-            className: `gd-roi-preset-btn${isActive ? ' is-active' : ''}`,
-            'aria-pressed': String(isActive),
-            text: preset.label,
-            onClick: () => {
-              state = normalizeRoiState({
-                ...state,
-                presetId: preset.id,
-                ...preset.values,
-              });
-              saveState(STORAGE_KEYS.roi, state);
-              syncControlsFromState();
-              renderPresets();
-              renderResults();
-            },
-          });
-        }),
-      ),
-    );
   }
 
   function renderInputs() {
@@ -2768,11 +2712,10 @@ function mountRoiTool(mount) {
     const isRedesign = state.mode === 'redesign';
 
     const group1 = el('section', { className: 'gd-roi-group' }, [
-      el('h3', { className: 'gd-block-title', text: '1. Инвестиции и ежемесячные расходы' }),
+      el('h3', { className: 'gd-block-title', text: 'Расходы' }),
       buildNumericField({
         key: 'siteCost',
-        label: isRedesign ? 'Бюджет на редизайн сайта' : 'Бюджет на создание сайта',
-        hint: 'Единовременные вложения (дизайн, разработка, запуск)',
+        label: isRedesign ? 'Редизайн сайта' : 'Создание сайта',
         unit: '₽',
         min: 0,
         sliderMax: 1000000,
@@ -2781,9 +2724,8 @@ function mountRoiTool(mount) {
       }),
       buildNumericField({
         key: 'monthlyCost',
-        label: 'Расходы на рекламу и поддержку',
-        hint: 'Рекламный бюджет, SEO, хостинг и сервис в месяц',
-        unit: '₽/мес',
+        label: 'Реклама и поддержка в месяц',
+        unit: '₽',
         min: 0,
         sliderMax: 300000,
         max: 20000000,
@@ -2794,8 +2736,7 @@ function mountRoiTool(mount) {
     const group2Fields = [
       buildNumericField({
         key: 'visitors',
-        label: 'Посетителей сайта в месяц',
-        hint: 'Целевой трафик из поиска, рекламы, карт или соцсетей',
+        label: 'Посетители в месяц',
         unit: 'чел.',
         min: 0,
         sliderMax: 15000,
@@ -2804,8 +2745,7 @@ function mountRoiTool(mount) {
       }),
       buildNumericField({
         key: 'siteCr',
-        label: isRedesign ? 'Текущая конверсия сайта в заявку' : 'Конверсия сайта в заявку или заказ',
-        hint: isRedesign ? 'Сколько процентов посетителей оставляют заявку сейчас' : 'Обычно 1–5% в услугах и каталогах',
+        label: isRedesign ? 'Конверсия в заявку сейчас' : 'Конверсия в заявку',
         unit: '%',
         min: 0,
         sliderMax: 15,
@@ -2818,8 +2758,7 @@ function mountRoiTool(mount) {
       group2Fields.push(
         buildNumericField({
           key: 'targetSiteCr',
-          label: 'Ожидаемая конверсия после редизайна',
-          hint: 'Реалистичный прирост — обычно +0,5…2 п.п. за счёт структуры и скорости',
+          label: 'Конверсия после редизайна',
           unit: '%',
           min: 0,
           sliderMax: 15,
@@ -2832,8 +2771,7 @@ function mountRoiTool(mount) {
     group2Fields.push(
       buildNumericField({
         key: 'salesCr',
-        label: 'Конверсия из заявки в оплату',
-        hint: 'Какая доля обращений доходит до сделки',
+        label: 'Доля заявок с оплатой',
         unit: '%',
         min: 0,
         sliderMax: 100,
@@ -2843,16 +2781,15 @@ function mountRoiTool(mount) {
     );
 
     const group2 = el('section', { className: 'gd-roi-group' }, [
-      el('h3', { className: 'gd-block-title', text: '2. Трафик и воронка продаж' }),
+      el('h3', { className: 'gd-block-title', text: 'Трафик и конверсия' }),
       ...group2Fields,
     ]);
 
     const group3 = el('section', { className: 'gd-roi-group' }, [
-      el('h3', { className: 'gd-block-title', text: '3. Средний чек и маржинальность' }),
+      el('h3', { className: 'gd-block-title', text: 'Экономика заказа' }),
       buildNumericField({
         key: 'avgCheck',
-        label: 'Средний чек одной сделки',
-        hint: 'Сумма выручки с одного клиента за первый заказ',
+        label: 'Средний чек',
         unit: '₽',
         min: 0,
         sliderMax: 300000,
@@ -2861,8 +2798,7 @@ function mountRoiTool(mount) {
       }),
       buildNumericField({
         key: 'margin',
-        label: 'Маржинальность бизнеса',
-        hint: 'Доля валовой прибыли после себестоимости (без учёта сайта и рекламы)',
+        label: 'Маржинальность',
         unit: '%',
         min: 1,
         sliderMax: 100,
@@ -2877,187 +2813,100 @@ function mountRoiTool(mount) {
   function renderResults() {
     const res = evaluateRoi(state);
     const isRedesign = res.mode === 'redesign';
-
-    const verdictToneClass =
-      res.verdictLevel === 'unprofitable'
-        ? ' is-low'
-        : res.verdictLevel === 'fast'
-          ? ' is-high'
-          : '';
-
-    const kpiItems = [
-      {
-        label: isRedesign ? 'Прирост прибыли / мес.' : 'Чистая прибыль / мес.',
-        value: formatRub(res.monthlyGain),
-        tone: res.monthlyGain > 0 ? 'good' : 'bad',
-        wide: false,
-      },
-      {
-        label: res.roi12m !== null ? 'ROI за 12 месяцев' : 'Сделок на бюджет сайта',
-        value:
-          res.roi12m !== null
-            ? `${res.roi12m > 0 ? '+' : ''}${res.roi12m}%`
-            : `${res.clientsToCoverSite}`,
-        tone: res.roi12m !== null ? (res.roi12m >= 0 ? 'good' : 'bad') : '',
-        wide: false,
-      },
-      {
-        label: 'Финансовый итог за 12 месяцев (с учётом бюджета сайта)',
-        value: formatRub(res.annualNetAfterSite),
-        tone: res.annualNetAfterSite >= 0 ? 'good' : 'bad',
-        wide: true,
-      },
+    const period = formatPaybackLabel(res.paybackMonths);
+    if (payback.textContent !== period) payback.textContent = period;
+    payback.classList.toggle('is-long', period.length > 10);
+    payback.classList.toggle('is-loss', res.paybackMonths === null);
+    const rows = [
+      [isRedesign ? 'Прирост прибыли в месяц' : 'Прибыль в месяц', formatRub(res.monthlyGain)],
+      ['Итог за год с учётом вложений', formatRub(res.annualNetAfterSite)],
     ];
-
-    const kpiStrip = el(
-      'div',
-      { className: 'gd-counters gd-roi-kpis' },
-      kpiItems.map((item) =>
-        el('div', { className: `gd-counter${item.wide ? ' gd-roi-kpi-wide' : ''}` }, [
-          el('span', {
-            className: `gd-counter-val gd-roi-kpi-val${item.tone === 'good' ? ' is-good' : item.tone === 'bad' ? ' is-bad' : ''}`,
-            text: item.value,
-          }),
-          el('span', { className: 'gd-counter-label', text: item.label }),
-        ]),
-      ),
+    if (res.roi12m !== null) {
+      rows.push(['ROI за год', `${res.roi12m > 0 ? '+' : ''}${res.roi12m.toLocaleString('ru-RU')}%`]);
+    }
+    summary.replaceChildren(
+      el('p', { text: res.verdictText }),
+      buildMetrics(rows),
     );
+    details.forEach((d) => d.update(res));
+  }
 
-    // Compact monthly funnel summary inside sticky panel
-    const funnelItems = isRedesign
-      ? [
-          {
-            label: 'Прирост заявок / мес.',
-            value: `${res.delta.leads >= 0 ? '+' : ''}${formatRoiNum(res.delta.leads)}`,
-          },
-          {
-            label: 'Прирост клиентов / мес.',
-            value: `${res.delta.clients >= 0 ? '+' : ''}${formatRoiNum(res.delta.clients)}`,
-          },
-          {
-            label: 'Выручка после редизайна',
-            value: formatRub(res.projected.revenue),
-          },
-          {
-            label: 'Новая цена заявки (CPL)',
-            value: res.projected.cpl !== null ? formatRub(res.projected.cpl) : '—',
-          },
-        ]
-      : [
-          { label: 'Заявок в месяц', value: formatRoiNum(res.projected.leads) },
-          { label: 'Клиентов в месяц', value: formatRoiNum(res.projected.clients) },
-          { label: 'Выручка в месяц', value: formatRub(res.projected.revenue) },
-          {
-            label: 'Цена заявки (CPL)',
-            value: res.projected.cpl !== null ? formatRub(res.projected.cpl) : '—',
-          },
-        ];
+  function buildMetrics(rows) {
+    return el('dl', { className: 'gd-roi-metrics' }, rows.map(([name, value]) =>
+      el('div', {}, [el('dt', { text: name }), el('dd', { text: value })]),
+    ));
+  }
 
-    const funnelBlock = el('div', { className: 'gd-roi-funnel' }, [
-      el('h4', {
-        className: 'gd-plan-heading',
-        text: isRedesign ? 'Эффект редизайна за 1 месяц' : 'Экономика воронки за 1 месяц',
-      }),
-      el(
-        'dl',
-        { className: 'gd-roi-funnel-grid' },
-        funnelItems.map((item) =>
-          el('div', { className: 'gd-roi-funnel-cell' }, [
-            el('dt', { text: item.label }),
-            el('dd', { text: item.value }),
-          ]),
-        ),
-      ),
-    ]);
-
-    // Full-width Было / Стало comparison table (shown below grid in redesign mode)
-    let compareBlock = null;
-    if (isRedesign) {
-      const rows = [
-        {
-          name: 'Заявки в месяц',
-          before: formatRoiNum(res.current.leads),
-          after: formatRoiNum(res.projected.leads),
-          diff: `${res.delta.leads >= 0 ? '+' : ''}${formatRoiNum(res.delta.leads)}`,
-        },
-        {
-          name: 'Клиенты в месяц',
-          before: formatRoiNum(res.current.clients),
-          after: formatRoiNum(res.projected.clients),
-          diff: `${res.delta.clients >= 0 ? '+' : ''}${formatRoiNum(res.delta.clients)}`,
-        },
-        {
-          name: 'Цена заявки (CPL)',
-          before: res.current.cpl !== null ? formatRub(res.current.cpl) : '—',
-          after: res.projected.cpl !== null ? formatRub(res.projected.cpl) : '—',
-          diff:
-            res.current.cpl !== null && res.projected.cpl !== null
-              ? formatRub(res.projected.cpl - res.current.cpl)
-              : '—',
-        },
-        {
-          name: 'Чистая прибыль / мес.',
-          before: formatRub(res.current.netMonthlyProfit),
-          after: formatRub(res.projected.netMonthlyProfit),
-          diff: `${res.delta.netMonthlyProfit >= 0 ? '+' : ''}${formatRub(res.delta.netMonthlyProfit)}`,
-        },
-      ];
-
-      compareBlock = el('div', { className: 'gd-roi-table-wrap' }, [
-        el('h4', { className: 'gd-plan-heading', text: 'Сравнение «Было / Стало» при том же трафике' }),
-        el('table', { className: 'gd-roi-table' }, [
-          el('thead', {}, [
-            el('tr', {}, [
-              el('th', { scope: 'col', text: 'Показатель' }),
-              el('th', { scope: 'col', text: 'Было' }),
-              el('th', { scope: 'col', text: 'Стало' }),
-              el('th', { scope: 'col', text: 'Разница' }),
-            ]),
-          ]),
-          el(
-            'tbody',
-            {},
-            rows.map((r) =>
-              el('tr', {}, [
-                el('th', { scope: 'row', text: r.name }),
-                el('td', { text: r.before }),
-                el('td', { text: r.after }),
-                el('td', { className: 'gd-roi-diff-cell', text: r.diff }),
-              ]),
-            ),
-          ),
-        ]),
+  function buildFunnel(res) {
+    const p = res.projected;
+    if (res.mode !== 'redesign') {
+      return buildMetrics([
+        ['Заявки', formatRoiNum(p.leads)],
+        ['Клиенты', formatRoiNum(p.clients)],
+        ['Стоимость заявки', p.cpl === null ? '—' : formatRub(p.cpl)],
+        ['Выручка', formatRub(p.revenue)],
+        ['Валовая прибыль', formatRub(p.grossProfit)],
+        ['Реклама и поддержка', formatRub(res.state.monthlyCost)],
+        ['Прибыль в месяц', formatRub(p.netMonthlyProfit)],
       ]);
     }
 
-    // 12-month cumulative payback bar chart (full width)
+    const before = res.current;
+    const signed = (value, format) => `${value > 0 ? '+' : ''}${format(value)}`;
+    const cpl = (value) => value === null ? '—' : formatRub(value);
+    const cplDiff = before.cpl === null || p.cpl === null ? '—' : signed(p.cpl - before.cpl, formatRub);
+    return buildTable('Показатели до и после редизайна', ['Показатель', 'Было', 'Стало', 'Разница'], [
+      ['Заявки', formatRoiNum(before.leads), formatRoiNum(p.leads), signed(res.delta.leads, formatRoiNum)],
+      ['Клиенты', formatRoiNum(before.clients), formatRoiNum(p.clients), signed(res.delta.clients, formatRoiNum)],
+      ['Стоимость заявки', cpl(before.cpl), cpl(p.cpl), cplDiff],
+      ['Выручка', formatRub(before.revenue), formatRub(p.revenue), signed(res.delta.revenue, formatRub)],
+      ['Прибыль', formatRub(before.netMonthlyProfit), formatRub(p.netMonthlyProfit), signed(res.delta.netMonthlyProfit, formatRub)],
+    ]);
+  }
+
+  function buildTable(label, headings, rows, highlight = -1) {
+    return el('div', { className: 'gd-roi-table-wrap' }, [
+      el('table', { className: 'gd-roi-table', 'aria-label': label }, [
+        el('thead', {}, [
+          el('tr', {}, headings.map((text) => el('th', { scope: 'col', text }))),
+        ]),
+        el('tbody', {}, rows.map(([name, ...cells], index) =>
+          el('tr', { className: index === highlight ? 'is-base-row' : '' }, [
+            el('th', { scope: 'row', text: name }),
+            ...cells.map((text, i) => el('td', { 'data-label': headings[i + 1], text })),
+          ]),
+        )),
+      ]),
+    ]);
+  }
+
+  function buildChart(res) {
     const maxAbs = Math.max(
       1,
       ...res.timeline.map((pt) => Math.abs(pt.cumulative)),
     );
-    const chartSummary =
-      res.breakEvenMonth !== null
-        ? `Выход в плюс на ${res.breakEvenMonth}-м месяце`
-        : res.monthlyGain > 0
-          ? 'Выход в плюс — позже 12-го месяца'
-          : 'При текущих цифрах баланс остаётся в минусе';
+    let chartSummary = 'Прибыль не покрывает затраты';
+    if (!res.state.siteCost) chartSummary = 'Без стартовых вложений';
+    else if (res.breakEvenMonth) chartSummary = `Окупаемость на ${res.breakEvenMonth}-м месяце`;
+    else if (res.monthlyGain > 0) chartSummary = 'Окупаемость позже 12-го месяца';
 
-    const chartBlock = el('div', { className: 'gd-roi-chart-block' }, [
+    return el('div', { className: 'gd-roi-chart-block' }, [
       el('div', { className: 'gd-roi-chart-head' }, [
-        el('h4', { className: 'gd-plan-heading', text: 'Накопительный баланс по месяцам (1–12)' }),
+        el('h4', { className: 'gd-plan-heading', text: 'Баланс с учётом вложений' }),
         el('span', { className: 'gd-roi-chart-note', text: chartSummary }),
       ]),
       el(
         'div',
         { className: 'gd-roi-bars', role: 'list', 'aria-label': 'Накопительный финансовый результат за 12 месяцев' },
         res.timeline.map((pt) => {
-          const pct = Math.max(6, Math.round((Math.abs(pt.cumulative) / maxAbs) * 100));
-          const isPos = pt.cumulative >= 0;
+          const pct = (Math.abs(pt.cumulative) / maxAbs) * 100;
+          const isPos = pt.cumulative > 0;
           return el(
             'div',
             {
               className: `gd-roi-bar-col${pt.isBreakEven ? ' is-breakeven' : ''}`,
               role: 'listitem',
+              'aria-label': `Месяц ${pt.month}: ${formatRub(pt.cumulative)}`,
               title: `Месяц ${pt.month}: ${formatRub(pt.cumulative)}`,
             },
             [
@@ -3071,7 +2920,7 @@ function mountRoiTool(mount) {
               ]),
               el('div', { className: 'gd-roi-bar-axis' }),
               el('div', { className: 'gd-roi-bar-neg-slot' }, [
-                !isPos
+                pt.cumulative < 0
                   ? el('div', {
                       className: 'gd-roi-bar-fill is-neg',
                       style: `height:${pct}%`,
@@ -3088,79 +2937,34 @@ function mountRoiTool(mount) {
         el('span', { text: `12-й месяц: ${formatRub(res.timeline[11].cumulative)}` }),
       ]),
     ]);
+  }
 
-    // 3 sensitivity scenarios table (full width)
-    const scenariosBlock = el('div', { className: 'gd-roi-table-wrap' }, [
-      el('h4', { className: 'gd-plan-heading', text: 'Проверка запаса прочности (3 сценария)' }),
-      el('table', { className: 'gd-roi-table' }, [
-        el('thead', {}, [
-          el('tr', {}, [
-            el('th', { scope: 'col', text: 'Сценарий' }),
-            el('th', { scope: 'col', text: 'Заявок / мес.' }),
-            el('th', { scope: 'col', text: 'Окупаемость' }),
-            el('th', { scope: 'col', text: 'Итог за 12 мес.' }),
-          ]),
-        ]),
-        el(
-          'tbody',
-          {},
-          res.scenarios.map((sc) =>
-            el('tr', { className: sc.id === 'base' ? 'is-base-row' : '' }, [
-              el('th', { scope: 'row', text: sc.label }),
-              el('td', { text: formatRoiNum(sc.leads) }),
-              el('td', { text: formatPaybackLabel(sc.paybackMonths) }),
-              el('td', { text: formatRub(sc.annualNetAfterSite) }),
-            ]),
-          ),
-        ),
+  function buildScenarios(res) {
+    return buildTable(
+      'Сценарии по числу заявок',
+      ['Сценарий', 'Заявок в месяц', 'Окупаемость', 'Итог за год'],
+      res.scenarios.map((sc) => [
+        sc.label,
+        formatRoiNum(sc.leads),
+        formatPaybackLabel(sc.paybackMonths),
+        formatRub(sc.annualNetAfterSite),
       ]),
-    ]);
-
-    const copyBtn = createCopyButton('Скопировать расчёт', () => buildRoiText(state), liveStatus);
-    const downloadBtn = el('button', {
-      type: 'button',
-      className: 'gd-btn gd-btn-secondary',
-      text: 'Скачать .txt',
-      onClick: () => downloadTextFile('raschet-okupaemosti-sajta.txt', buildRoiText(state)),
-    });
-    const resetBtn = el('button', {
-      type: 'button',
-      className: 'gd-btn gd-btn-ghost',
-      text: 'Сбросить пример',
-      onClick: () => {
-        clearState(STORAGE_KEYS.roi);
-        state = createInitialRoiState();
-        liveStatus.textContent = '';
-        renderAll();
-      },
-    });
-
-    const resultBox = el('div', { className: 'gd-result-box gd-roi-result-box' }, [
-      el('div', { className: 'gd-result-header' }, [
-        el('div', {}, [
-          el('span', { className: 'gd-roi-kicker', text: 'Срок окупаемости вложений' }),
-          el('div', { className: `gd-score-big${verdictToneClass}`, text: formatPaybackLabel(res.paybackMonths) }),
-        ]),
-      ]),
-      el('div', {}, [
-        el('h3', { className: `gd-verdict-title${verdictToneClass}`, text: res.verdictTitle }),
-        el('p', { className: 'gd-verdict-text', text: res.verdictText }),
-      ]),
-      kpiStrip,
-      funnelBlock,
-      el('div', { className: 'gd-actions' }, [copyBtn, downloadBtn, resetBtn]),
-      liveStatus,
-    ]);
-
-    resultsCol.replaceChildren(resultBox);
-    detailsWrap.replaceChildren(...[compareBlock, chartBlock, scenariosBlock].filter(Boolean));
+      res.scenarios.findIndex((sc) => sc.id === 'base'),
+    );
   }
 
   function renderAll() {
-    renderTopbar();
-    renderModeBar();
-    renderPresets();
+    const active = ROI_MODES.find((mode) => mode.id === state.mode);
+    modeButtons.forEach((button, i) => {
+      const selected = ROI_MODES[i] === active;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    modeHint.textContent = active.hint;
+    funnel.section.querySelector('summary').textContent =
+      state.mode === 'redesign' ? 'До и после редизайна за месяц' : 'Как складывается прибыль за месяц';
     renderInputs();
+    syncControls();
     renderResults();
   }
 
