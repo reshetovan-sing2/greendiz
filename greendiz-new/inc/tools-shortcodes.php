@@ -2,11 +2,12 @@
 /**
  * Modular Interactive Browser Tools Shortcodes (Zero-Backend, Zero-PII).
  *
- * Registers 4 shortcodes:
+ * Registers 5 shortcodes:
  *  - [gd_tool_brief]       — Генератор простого брифа на разработку сайта за 5 минут
  *  - [gd_tool_readiness]   — Диагностика готовности сайта к запуску или редизайну
  *  - [gd_tool_ai_checker]  — Чекер типичных проблем сайта из нейросети (Lovable, Bolt, v0)
  *  - [gd_tool_152fz]       — Чек-лист юридико-технической готовности сайта в РФ (152-ФЗ)
+ *  - [gd_tool_roi]         — Калькулятор окупаемости сайта (новый сайт и редизайн «было / стало»)
  *
  * Assets (assets/css/tools.css and assets/js/tools.js) are enqueued STRICTLY on pages
  * that contain one of these shortcodes so the rest of the site loads zero extra bytes.
@@ -17,7 +18,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registry of all 4 modular interactive tools.
+ * Registry of all 5 modular interactive tools.
  *
  * @return array<string, array{shortcode: string, data_attr: string, name: string, description: string, aria_label: string}>
  */
@@ -50,6 +51,13 @@ function greendiz_get_tools_registry(): array {
 			'name'        => 'Чек-лист юридико-технической готовности сайта в РФ (152-ФЗ, cookies, реквизиты)',
 			'description' => 'Отметьте, какие функции есть на вашем сайте, и получите персональный список технических проверок по 152-ФЗ, cookies, зарубежным скриптам и ст. 13.55 КоАП РФ. Без регистрации.',
 			'aria_label'  => 'Интерактивный чек-лист готовности сайта по 152-ФЗ',
+		),
+		'roi'        => array(
+			'shortcode'   => 'gd_tool_roi',
+			'data_attr'   => 'roi',
+			'name'        => 'Калькулятор окупаемости сайта: срок возврата инвестиций и прогноз на 12 месяцев',
+			'description' => 'Рассчитайте срок окупаемости нового сайта или редизайна в режиме «было / стало» по трафику, конверсии, среднему чеку, марже и расходам. Работает локально в браузере без регистрации.',
+			'aria_label'  => 'Интерактивный калькулятор окупаемости сайта',
 		),
 	);
 }
@@ -104,11 +112,15 @@ function greendiz_get_tools_runtime_config(): array {
 			'vajbkoding-vs-razrabotka-sajta-na-zakaz-v-2026',
 			'/blog/razrabotka/vajbkoding-vs-razrabotka-sajta-na-zakaz-v-2026/'
 		),
+		'briefUrl'         => greendiz_tool_resolve_post_url(
+			'brief-generator',
+			'/blog/instrumenty/brief-generator/'
+		),
 	);
 }
 
 /**
- * Detect whether a given post contains one of the 4 Greendiz tool shortcodes.
+ * Detect whether a given post contains one of the 5 Greendiz tool shortcodes.
  *
  * @param int $post_id Post ID.
  * @return array{key: string, shortcode: string, data_attr: string, name: string, description: string, aria_label: string}|null
@@ -196,7 +208,7 @@ function greendiz_enqueue_tools_assets(): void {
 /**
  * Render a tool mount container and enqueue assets strictly when the shortcode is rendered.
  *
- * @param string $tool_key Registry key: 'brief', 'readiness', 'ai-checker', or '152fz'.
+ * @param string $tool_key Registry key: 'brief', 'readiness', 'ai-checker', '152fz', or 'roi'.
  * @return string
  */
 function greendiz_render_tool_shortcode( string $tool_key ): string {
@@ -216,7 +228,7 @@ function greendiz_render_tool_shortcode( string $tool_key ): string {
 }
 
 /**
- * Register all 4 modular tool shortcodes on init.
+ * Register all 5 modular tool shortcodes on init.
  */
 function greendiz_register_tool_shortcodes(): void {
 	add_shortcode(
@@ -241,6 +253,12 @@ function greendiz_register_tool_shortcodes(): void {
 		'gd_tool_152fz',
 		static function (): string {
 			return greendiz_render_tool_shortcode( '152fz' );
+		}
+	);
+	add_shortcode(
+		'gd_tool_roi',
+		static function (): string {
+			return greendiz_render_tool_shortcode( 'roi' );
 		}
 	);
 }
