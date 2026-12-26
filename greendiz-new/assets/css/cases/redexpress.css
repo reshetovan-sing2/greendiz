@@ -112,7 +112,43 @@ body:has(> .redexpress-case) { background: #fff }
 .redexpress-case .rx-toc button:last-child { border-bottom: 1px solid #cdcdcf }
 .redexpress-case .rx-toc button[aria-pressed="true"] { color: var(--rx-ink); font-weight: 700 }
 .redexpress-case .rx-toc button[aria-pressed="true"]::after { content: "●"; margin-left: auto; font-size: .75em; color: var(--rx-red) }
-.redexpress-case .case-specialty { background: var(--rx-ink) }
+.redexpress-case .case-specialty {
+  background: var(--rx-ink);
+  grid-template-columns: 50% 50%;
+  grid-template-areas: "title photo" "copy photo" "action photo";
+  grid-template-rows: auto auto auto;
+  padding: 0;
+  gap: 2cqw 0;
+  overflow: hidden;
+}
+.redexpress-case .case-specialty > :not(.rx-cta-photo) { margin-left: 4.4cqw }
+.redexpress-case .case-specialty .specialty-heading { margin-top: 4.4cqw }
+.redexpress-case .case-specialty .specialty-copy { max-width: 32em; padding-right: 2cqw }
+.redexpress-case .case-specialty .pill { margin-bottom: 4.4cqw }
+.redexpress-case .rx-cta-photo {
+  grid-area: photo;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+}
+@media (max-width: 850px) {
+  .redexpress-case .case-specialty {
+    grid-template-columns: 100%;
+    grid-template-areas: "title" "copy" "action" "photo";
+    gap: 20px;
+    padding: 6cqw 6cqw 0;
+  }
+  .redexpress-case .case-specialty > :not(.rx-cta-photo) { margin: 0 }
+  .redexpress-case .rx-cta-photo {
+    width: calc(100% + 12cqw);
+    max-width: none;
+    height: 42cqw;
+    margin-inline: -6cqw;
+    clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
+  }
+}
 .redexpress-case .case-specialty .pill { background: white; color: var(--rx-ink) }
 .redexpress-case .case-specialty .pill:hover { background: #c32617; color: white }
 .redexpress-case .rx-viewer {

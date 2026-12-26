@@ -16,12 +16,7 @@ if(heroName){
  document.fonts?.ready.then(fitHeroName);
  window.addEventListener('resize',fitHeroName);
 }
-const projects=[
- {id:'vdoh',name:'Вдох',title:'Веб-приложение',type:'Веб-приложение',domain:'vdoh-s-kotom.ru',lead:'Практики саморегуляции и дневник настроения',description:'Практики саморегуляции: дыхательные упражнения, распознавание эмоций и дневник настроения.'},
- {id:'yves-rocher',name:'Yves Rocher',title:'Лендинг и рассылки',type:'Лендинг',domain:'yves-rocher.kz',lead:'Клуб привилегий Privée',description:'Клуб привилегий Privée: промо-лендинг, серия email-рассылок и переход от печатных каталогов к онлайну.'},
- {id:'vetreno',name:'Ветрено',title:'Многостраничный сайт',type:'Сайт',domain:'vetreno.ru',lead:'Глэмпинг на берегу Рыбинского моря',description:'Многостраничный сайт глэмпинга на берегу Рыбинского моря: выбор домиков, проверка свободных дат и обзор развлечений.'},
- {id:'alpuzunkol',name:'Узункол',title:'Брендинг и сайт',type:'Сайт',domain:'alpuzunkol.ru',lead:'Альплагерь в горах Кавказа',description:'Фирменный стиль и сайт альплагеря «Узункол» с маршрутами для туристов, учебными сменами для альпинистов и вариантами проживания.'}
-];
+const projects=$$('template[data-project]').map(template=>JSON.parse(template.dataset.project));
 document.addEventListener('click',event=>{
  if(event.target.closest('a[href="#"]'))event.preventDefault();
 });
@@ -241,6 +236,7 @@ for(const letter of letters)letter.onclick=e=>{
  for(const item of letters)item.setAttribute('aria-pressed',String(item===letter));
 };
 const scenes={
+ redexpress:{labels:['Лендинг','Телефон','Слайды'],slides:$$('.rx-preview img')},
  alpuzunkol:{labels:['Главная','Жильё','Услуги'],slides:$$('.alpine-slide')},
  'yves-rocher':{labels:['Лендинг','Письма','Каталог'],slides:$$('.rose-slide')},
  vetreno:{labels:['Главная','Жильё','Досуг'],slides:$$('.lake-slide')},

@@ -26,13 +26,7 @@ $hero_intro_strong = (string) greendiz_field( 'hero_intro_strong', $front_id, "�
 $hero_intro_text   = (string) greendiz_field( 'hero_intro_text', $front_id, "дизайн и разработка\nсайта в одних руках." );
 $portrait_url      = $img_uri . '/portrait.webp';
 
-// Case URLs for popup "Смотреть кейс" button (resolves real WordPress permalinks).
-$case_urls = array(
-	'vdoh'        => greendiz_get_case_url_by_slug( 'vdoh' ),
-	'yves-rocher' => greendiz_get_case_url_by_slug( 'yves-rocher' ),
-	'vetreno'     => greendiz_get_case_url_by_slug( 'vetreno' ),
-	'alpuzunkol'  => greendiz_get_case_url_by_slug( 'alpuzunkol' ),
-);
+$project_cards = greendiz_project_cards();
 
 // 2. Services accordion + Specialty.
 $services = greendiz_field( 'services_list', $front_id, array() );
@@ -429,6 +423,11 @@ if ( empty( $featured_article_ids ) ) {
    <a class="preview-link pill" href="<?php echo esc_url( $portfolio_url ); ?>">Смотреть кейс<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </div>
   <div class="preview-art">
+   <div class="rx-preview">
+    <img src="<?php echo esc_url( $img_uri . '/cases/redexpress/desktop.webp' ); ?>" width="1920" height="1340" alt="Первый экран лендинга RedExpress" data-caption="На первом экране магазин сразу видит предложение — первые 10 отправлений бесплатно." loading="lazy" decoding="async">
+    <img src="<?php echo esc_url( $img_uri . '/cases/redexpress/mobile.webp' ); ?>" width="780" height="2071" alt="Мобильная версия лендинга" data-caption="На телефоне под фотографией посылки собраны условия доставки." loading="lazy" decoding="async" hidden>
+    <img src="<?php echo esc_url( $img_uri . '/cases/redexpress/slide-4.webp' ); ?>" width="1600" height="900" alt="Слайд о примерке и частичном выкупе" data-caption="В презентации объясняем частичный выкуп. Покупатель примеряет две пары, оплачивает одну, а вторую курьер возвращает магазину." loading="lazy" decoding="async" hidden>
+   </div>
    <div class="lake-scene">
     <div class="lake-slide" data-caption="Гость сразу видит берег Рыбинского моря и может проверить свободные даты.">
      <img class="wave-lines" src="<?php echo esc_url( $img_uri . '/wave-lines.svg' ); ?>" alt="">
@@ -561,9 +560,11 @@ if ( empty( $featured_article_ids ) ) {
   </div>
  </div>
 </dialog>
-<template id="vetreno-cover" data-url="<?php echo esc_url( $case_urls['vetreno'] ); ?>"><img src="<?php echo esc_url( $img_uri . '/vetreno-cover.webp' ); ?>" alt="" width="775" height="558" draggable="false"></template>
-<template id="yves-rocher-cover" data-url="<?php echo esc_url( $case_urls['yves-rocher'] ); ?>"><img src="<?php echo esc_url( $img_uri . '/yves-rocher-cover.webp' ); ?>" alt="" width="775" height="558" draggable="false"></template>
-<template id="alpuzunkol-cover" data-url="<?php echo esc_url( $case_urls['alpuzunkol'] ); ?>"><img src="<?php echo esc_url( $img_uri . '/alpuzunkol-cover.webp' ); ?>" alt="" width="775" height="558" draggable="false"></template>
-<template id="vdoh-cover" data-url="<?php echo esc_url( $case_urls['vdoh'] ); ?>"><img src="<?php echo esc_url( $img_uri . '/vdoh-cover.webp' ); ?>" alt="" width="775" height="558" draggable="false"></template>
+<?php foreach ( $project_cards as $slug => $project_card ) : ?>
+ <?php if ( empty( $project_card['lead'] ) ) { continue; } ?>
+ <template id="<?php echo esc_attr( $slug ); ?>-cover" data-project="<?php echo esc_attr( wp_json_encode( $project_card, JSON_UNESCAPED_UNICODE ) ); ?>" data-url="<?php echo esc_url( greendiz_get_case_url_by_slug( $slug ) ); ?>">
+  <img src="<?php echo esc_url( greendiz_project_cover_url( $slug ) ); ?>" alt="" width="775" height="558" draggable="false">
+ </template>
+<?php endforeach; ?>
 <?php
 get_footer();

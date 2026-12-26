@@ -111,6 +111,7 @@ $rx_slides = array(
    <div class="specialty-heading"><h3 id="specialty-title">Лендинг для<br>вашей услуги</h3></div>
    <div class="specialty-copy"><p>Что чаще всего спрашивают клиенты перед заказом? Расскажите, как вы им отвечаете. Я помогу собрать из этих ответов страницу и презентацию для встреч.</p></div>
    <a class="pill" href="#contacts">Обсудить проект <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   <img class="rx-cta-photo" src="<?php echo esc_url( $rx_images . 'parcel-wrap.webp' ); ?>" alt="" width="892" height="546" loading="lazy">
   </article>
  </div>
  <?php get_template_part( 'template-parts/case-more' ); ?>

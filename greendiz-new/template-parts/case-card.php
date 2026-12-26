@@ -14,13 +14,14 @@ if ( $case_id <= 0 ) {
 	return;
 }
 
-$title       = get_the_title( $case_id );
+$card        = greendiz_project_card( $case_id );
+$title       = $card['name'] ?? get_the_title( $case_id );
 $permalink   = (string) get_permalink( $case_id );
-$case_type   = (string) greendiz_field( 'case_type', $case_id, '' );
-$description = greendiz_first_non_empty(
+$case_type   = $card['type'] ?? (string) greendiz_field( 'case_type', $case_id, '' );
+$description = $card['description'] ?? greendiz_first_non_empty(
 	array(
-		greendiz_field( 'opisanie', $case_id, '' ),
 		greendiz_field( 'case_card_description', $case_id, '' ),
+		greendiz_field( 'opisanie', $case_id, '' ),
 	),
 	''
 );

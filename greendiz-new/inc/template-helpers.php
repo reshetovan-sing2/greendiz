@@ -440,6 +440,73 @@ function greendiz_get_case_url_by_slug( string $slug ): string {
 	return home_url( '/portfolio/' . $slug . '/' );
 }
 
+function greendiz_project_cards(): array {
+	return array(
+		'redexpress' => array(
+			'id'          => 'redexpress',
+			'name'        => 'RedExpress',
+			'title'       => 'Лендинг и презентация',
+			'type'        => 'Лендинг',
+			'domain'      => 'redexpress.ru',
+			'lead'        => 'Доставка для интернет-магазинов',
+			'description' => 'Лендинг и презентация курьерской службы. На примере заказа двух пар кроссовок показываем, как работают примерка, оплата и возврат.',
+		),
+		'vdoh' => array(
+			'id'          => 'vdoh',
+			'name'        => 'Вдох',
+			'title'       => 'Веб-приложение',
+			'type'        => 'Веб-приложение',
+			'domain'      => 'vdoh-s-kotom.ru',
+			'lead'        => 'Практики саморегуляции и дневник настроения',
+			'description' => 'Практики саморегуляции: дыхательные упражнения, распознавание эмоций и дневник настроения.',
+		),
+		'yves-rocher' => array(
+			'id'          => 'yves-rocher',
+			'name'        => 'Yves Rocher',
+			'title'       => 'Лендинг и рассылки',
+			'type'        => 'Лендинг',
+			'domain'      => 'yves-rocher.kz',
+			'lead'        => 'Клуб привилегий Privée',
+			'description' => 'Клуб привилегий Privée: промо-лендинг, серия email-рассылок и переход от печатных каталогов к онлайну.',
+		),
+		'vetreno' => array(
+			'id'          => 'vetreno',
+			'name'        => 'Ветрено',
+			'title'       => 'Многостраничный сайт',
+			'type'        => 'Сайт',
+			'domain'      => 'vetreno.ru',
+			'lead'        => 'Глэмпинг на берегу Рыбинского моря',
+			'description' => 'Многостраничный сайт глэмпинга на берегу Рыбинского моря: выбор домиков, проверка свободных дат и обзор развлечений.',
+		),
+		'alpuzunkol' => array(
+			'id'          => 'alpuzunkol',
+			'name'        => 'Узункол',
+			'title'       => 'Брендинг и сайт',
+			'type'        => 'Сайт',
+			'domain'      => 'alpuzunkol.ru',
+			'lead'        => 'Альплагерь в горах Кавказа',
+			'description' => 'Фирменный стиль и сайт альплагеря «Узункол» с маршрутами для туристов, учебными сменами для альпинистов и вариантами проживания.',
+		),
+		'paymo' => array(
+			'id'          => 'paymo',
+			'name'        => 'PAYMO',
+			'type'        => 'Брендинг',
+			'description' => 'Фирменный стиль и презентация PAYMO для интернет-магазинов, которые подключают приём платежей на сайте.',
+		),
+	);
+}
+
+function greendiz_project_cover_url( string $slug ): string {
+	$path = '/assets/images/' . sanitize_key( $slug ) . '-cover.webp';
+	$url  = GREENDIZ_URI . $path;
+	return is_file( GREENDIZ_DIR . $path ) ? add_query_arg( 'ver', filemtime( GREENDIZ_DIR . $path ), $url ) : $url;
+}
+
+function greendiz_project_card( int $post_id ): array {
+	$slug = (string) get_post_field( 'post_name', $post_id );
+	return greendiz_project_cards()[ 'uzunkol' === $slug ? 'alpuzunkol' : $slug ] ?? array();
+}
+
 /**
  * Retrieve card cover URL & alt for a portfolio case ID, supporting original `card_img`,
  * `case_card_image`, featured image, and bundled theme covers.
@@ -448,6 +515,16 @@ function greendiz_get_case_url_by_slug( string $slug ): string {
  * @return array{url: string, alt: string, width: int, height: int}
  */
 function greendiz_get_case_cover( int $post_id ): array {
+	$card = greendiz_project_card( $post_id );
+	if ( $card ) {
+		return array(
+			'url'    => greendiz_project_cover_url( $card['id'] ),
+			'alt'    => $card['name'],
+			'width'  => 775,
+			'height' => 558,
+		);
+	}
+
 	// 1. Original ACF field `card_img` (return_format: url, array, or ID).
 	$raw_card = greendiz_field( 'card_img', $post_id, '' );
 	if ( ! empty( $raw_card ) ) {
@@ -481,21 +558,8 @@ function greendiz_get_case_cover( int $post_id ): array {
 		}
 	}
 
-	// 3. Bundled theme cover fallback.
-	$slug          = (string) get_post_field( 'post_name', $post_id );
-	$bundled_map   = array(
-		'vdoh'        => 'vdoh-cover.webp',
-		'yves-rocher' => 'yves-rocher-cover.webp',
-		'vetreno'     => 'vetreno-cover.webp',
-		'alpuzunkol'  => 'alpuzunkol-cover.webp',
-		'uzunkol'     => 'alpuzunkol-cover.webp',
-		'paymo'       => 'paymo-cover.webp',
-		'redexpress'  => 'redexpress-cover.webp',
-	);
-	$bundled_image = $bundled_map[ $slug ] ?? 'vetreno-cover.webp';
-
 	return array(
-		'url'    => GREENDIZ_URI . '/assets/images/' . $bundled_image,
+		'url'    => GREENDIZ_URI . '/assets/images/vetreno-cover.webp',
 		'alt'    => get_the_title( $post_id ),
 		'width'  => 775,
 		'height' => 558,
