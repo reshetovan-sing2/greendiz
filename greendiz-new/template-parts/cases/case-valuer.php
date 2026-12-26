@@ -12,17 +12,10 @@ if ( ! $review ) {
 	);
 }
 
-$mv_years = array(
-	2022 => array( '4', '2,7', '32,3' ),
-	2023 => array( '6,17', '3,68', '40,4' ),
-	2024 => array( '5,64', '4,95', '12,2' ),
-	2025 => array( '9,4', '8', '15,4' ),
-);
 $mv_steps = array(
-	array( 'Почему я переплачиваю?', 'Я начала с причин завышенной оценки. Например, при массовой оценке могут не учесть особенности конкретного участка.' ),
-	array( 'Сколько можно сэкономить?', 'Сначала я показала, как менялась стоимость объектов после пересмотра. Следом — как часто принимали положительные решения.' ),
-	array( 'Что потребуется от меня?', 'Я разбила работу на шесть шагов и указала сроки. Уже до звонка видно, когда понадобится участие собственника и что возьмёт на себя оценщик.' ),
-	array( 'Какие нужны документы?', 'Вопросы о документах, сроках и выборе оценщика я собрала в FAQ. Ответ можно найти по знакомой формулировке, даже если не знаешь юридических терминов.' ),
+	array( 'Почему оценка завышена?', 'Я показала, что при массовой оценке могут упустить особенности конкретного участка. На примерах с подъездными путями и инфраструктурой собственнику проще узнать свою ситуацию.', 'reasons', 280, 'Факторы, влияющие на кадастровую стоимость' ),
+	array( 'Как пройдёт пересмотр?', 'Я разложила работу на шесть шагов. Сразу видно, что начать можно с бесплатного анализа за один–три дня. Договор и предоплата появятся позже, когда станет понятна перспектива дела.', 'process', 374, 'Этапы работы от первой заявки до заседания' ),
+	array( 'Куда обращаться?', 'У частного собственника и компании могут быть разные вопросы. Я собрала ответы о порядке обращения, сроках и документах в одном месте. Посетитель раскрывает только нужный ему ответ.', 'questions', 482, 'Раздел вопросов и ответов с открытым пояснением для физических и юридических лиц' ),
 );
 ?>
 <main class="mv-case">
@@ -69,56 +62,76 @@ $mv_steps = array(
   </div>
  </section>
  <section class="mv-data mv-section">
-  <div class="wrap mv-split">
-   <div>
-    <h2>Что меняется после пересмотра?</h2>
-    <p>Я показала, как менялась общая кадастровая стоимость объектов до и после пересмотра. Выберите год, чтобы сравнить данные Росреестра по России.</p>
-    <p class="mv-note">Экономию по конкретному объекту оценщик рассчитывает отдельно.</p>
+  <div class="wrap">
+   <div class="mv-data-head">
+    <h2>Стоит ли оспаривать оценку?</h2>
+    <p>Я разделила статистику Росреестра на два графика. Один показывает масштаб снижения, второй — как часто решение принимали в пользу собственника.</p>
    </div>
-   <div class="mv-tablet">
-    <div class="mv-years" role="group" aria-label="Год пересмотра" hidden>
-     <?php foreach ( $mv_years as $year => $values ) : ?>
-      <button type="button" data-before="<?php echo esc_attr( $values[0] ); ?>" data-after="<?php echo esc_attr( $values[1] ); ?>" data-rate="<?php echo esc_attr( $values[2] ); ?>" aria-pressed="<?php echo 2023 === $year ? 'true' : 'false'; ?>"><?php echo esc_html( $year ); ?></button>
-     <?php endforeach; ?>
+   <div class="mv-evidence">
+    <div class="mv-choices" role="group" aria-label="Показатели по России за 2025 год">
+     <button type="button" aria-controls="mv-reduction" aria-pressed="true">
+      <span>На сколько снизилась стоимость?</span>
+      <strong>15,4%</strong>
+      <span>Если принять общую стоимость объектов до пересмотра за 100 ₽, после него осталось около 85 ₽.</span>
+     </button>
+     <button type="button" aria-controls="mv-decisions" aria-pressed="false">
+      <span>Как часто принимали решение в пользу собственника?</span>
+      <strong>58,1%</strong>
+      <span>Почти шесть из десяти решений были положительными.</span>
+     </button>
     </div>
-    <div class="mv-stat" aria-live="polite" aria-atomic="true">
-     <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="40.4 100"/></svg>
-     <div><small>Кадастровая стоимость за <span data-year>2023</span> год</small><strong>−40,4%</strong>
-     <small>До пересмотра — <span data-before>6,17</span> трлн ₽<br>После — <span data-after>3,68</span> трлн ₽</small></div>
+    <div class="mv-tablet">
+     <a class="mv-zoom" id="mv-reduction" href="<?php echo esc_url( $mv_dir . 'reduction.webp' ); ?>">
+      <img src="<?php echo esc_url( $mv_dir . 'reduction.webp' ); ?>" width="824" height="340" loading="lazy" alt="Снижение кадастровой стоимости по годам с 2022 по 2025">
+     </a>
+     <a class="mv-zoom" id="mv-decisions" href="<?php echo esc_url( $mv_dir . 'decisions.webp' ); ?>">
+      <img src="<?php echo esc_url( $mv_dir . 'decisions.webp' ); ?>" width="824" height="458" loading="lazy" alt="Статистика решений по России с 2022 по 2025 год">
+     </a>
     </div>
    </div>
+   <p class="mv-note">Показатели за 2025 год по России. Под графиками я разместила анкету для тех, кто хочет узнать возможную экономию по своему объекту.</p>
   </div>
  </section>
  <section class="wrap mv-section">
   <h2>От сомнения к заявке</h2>
-  <div class="mv-tour">
-   <div class="mv-preview">
-    <img loading="lazy" src="<?php echo esc_url( $mv_dir . 'main_desc.webp' ); ?>" width="937" height="3928" alt="Фрагмент главной страницы от причин завышенной оценки до ответов на вопросы">
-   </div>
-   <ol>
-    <?php foreach ( $mv_steps as $index => $step ) : ?>
-     <li>
-      <small>0<?php echo (int) $index + 1; ?> / 04</small>
+  <ol class="mv-tour">
+   <?php foreach ( $mv_steps as $index => $step ) : ?>
+    <li>
+     <div>
+      <small>0<?php echo (int) $index + 1; ?> / 03</small>
       <h3><?php echo esc_html( $step[0] ); ?></h3>
       <p><?php echo esc_html( $step[1] ); ?></p>
-     </li>
-    <?php endforeach; ?>
-   </ol>
-  </div>
+     </div>
+     <a class="mv-zoom" href="<?php echo esc_url( $mv_dir . $step[2] . '.webp' ); ?>">
+      <img loading="lazy" src="<?php echo esc_url( $mv_dir . $step[2] . '.webp' ); ?>" width="824" height="<?php echo (int) $step[3]; ?>" alt="<?php echo esc_attr( $step[4] ); ?>">
+     </a>
+    </li>
+   <?php endforeach; ?>
+  </ol>
  </section>
  <section class="wrap mv-section">
   <h2>Два способа начать разговор</h2>
   <div class="mv-forms">
    <div>
-    <div class="mv-window" style="--mv-top:88.2%"><img loading="lazy" src="<?php echo esc_url( $mv_dir . 'main_desc.webp' ); ?>" alt="Форма обратной связи с полем для вопроса"></div>
-    <h3>Задать вопрос</h3><p>Для первого знакомства я оставила короткую форму. Можно написать о своей ситуации, даже если документов под рукой нет.</p>
+    <h3>Задать вопрос</h3>
+    <p>Если документов под рукой нет, достаточно описать ситуацию и оставить контакты. Так можно начать разговор без поиска кадастрового номера.</p>
+    <a class="mv-zoom" href="<?php echo esc_url( $mv_dir . 'contact.webp' ); ?>">
+     <img loading="lazy" src="<?php echo esc_url( $mv_dir . 'contact.webp' ); ?>" width="526" height="288" alt="Короткая форма обратной связи">
+    </a>
    </div>
    <div>
-    <div class="mv-window" style="--mv-top:34.5%"><img loading="lazy" src="<?php echo esc_url( $mv_dir . 'main_desc.webp' ); ?>" alt="Анкета с кадастровым номером, стоимостью, площадью и контактами"></div>
-    <h3>Запросить расчёт</h3><p>Для тех, кто готов к расчёту, я собрала данные об объекте в одной анкете. Оценщик получает исходные сведения уже с заявкой.</p>
+    <h3>Запросить расчёт</h3>
+    <p>Для тех, кто готов к расчёту, я добавила анкету об объекте. Оценщик получает площадь, стоимость и другие исходные данные уже с первой заявкой.</p>
+    <a class="mv-zoom" href="<?php echo esc_url( $mv_dir . 'request.webp' ); ?>">
+     <img loading="lazy" src="<?php echo esc_url( $mv_dir . 'request.webp' ); ?>" width="744" height="369" alt="Подробная анкета для бесплатного расчёта">
+    </a>
    </div>
   </div>
  </section>
+ <dialog class="mv-view" aria-label="Увеличенный фрагмент сайта">
+  <button type="button" autofocus>Закрыть ×</button>
+  <div tabindex="0" role="region" aria-label="Просмотр фрагмента"></div>
+ </dialog>
  <section class="wrap mv-section">
   <div class="mv-mobile-head">
    <h2>На экране телефона</h2>
