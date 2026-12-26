@@ -14,20 +14,11 @@ if ( $case_id <= 0 ) {
 	return;
 }
 
-$card        = greendiz_project_card( $case_id );
-$title       = $card['name'] ?? get_the_title( $case_id );
+$card        = greendiz_card_data( $case_id );
+$title       = $card['name'];
 $permalink   = (string) get_permalink( $case_id );
-$case_type   = $card['type'] ?? (string) greendiz_field( 'case_type', $case_id, '' );
-$description = $card['description'] ?? greendiz_first_non_empty(
-	array(
-		greendiz_field( 'case_card_description', $case_id, '' ),
-		greendiz_field( 'opisanie', $case_id, '' ),
-	),
-	''
-);
-if ( '' === $description ) {
-	$description = wp_trim_words( wp_strip_all_tags( get_the_excerpt( $case_id ) ), 24, '…' );
-}
+$case_type   = $card['type'];
+$description = $card['description'];
 $tint  = greendiz_safe_hex( (string) greendiz_field( 'case_card_tint', $case_id, '#e7e2d8' ) );
 $cover = greendiz_get_case_cover( $case_id );
 
@@ -36,17 +27,16 @@ $terms      = get_the_terms( $case_id, 'portfolio_category' );
 if ( is_array( $terms ) ) {
 	foreach ( $terms as $term ) {
 		$term_slugs[] = sanitize_key( $term->slug );
-		if ( '' === $case_type ) {
-			$case_type = $term->name;
-		}
 	}
 }
 $is_hidden = ! empty( $args['hidden'] );
 ?>
 <article class="portfolio-card" data-cats="<?php echo esc_attr( implode( ' ', $term_slugs ) ); ?>"<?php echo $is_hidden ? ' hidden' : ''; ?>>
- <a class="card portfolio-card-btn" href="<?php echo esc_url( $permalink ); ?>">
+ <a class="card portfolio-card-btn"<?php if ( ! empty( $args['home'] ) ) : ?> data-project="<?php echo esc_attr( wp_json_encode( $card, JSON_UNESCAPED_UNICODE ) ); ?>"<?php endif; ?> href="<?php echo esc_url( $permalink ); ?>">
   <span class="poster" style="--tint:<?php echo esc_attr( $tint ); ?>">
+   <?php if ( $cover['url'] ) : ?>
    <img src="<?php echo esc_url( $cover['url'] ); ?>" width="<?php echo esc_attr( (string) $cover['width'] ); ?>" height="<?php echo esc_attr( (string) $cover['height'] ); ?>" alt="<?php echo esc_attr( $cover['alt'] ); ?>" loading="lazy" decoding="async">
+   <?php endif; ?>
   </span>
   <span class="caption portfolio-caption">
    <strong><?php echo esc_html( $title ); ?></strong>

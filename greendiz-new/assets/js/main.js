@@ -16,7 +16,7 @@ if(heroName){
  document.fonts?.ready.then(fitHeroName);
  window.addEventListener('resize',fitHeroName);
 }
-const projects=$$('template[data-project]').map(template=>JSON.parse(template.dataset.project));
+const projects=[];
 document.addEventListener('click',event=>{
  if(event.target.closest('a[href="#"]'))event.preventDefault();
 });
@@ -161,12 +161,14 @@ function setupCat() {
   }
   window.addEventListener('blur',()=>setPose(0));
   reducedMotion.addEventListener('change',reset);
-  const vdoh=projects.find(p=>p.id==='vdoh');
+
   for (const trigger of [cat,note]) {
     if (trigger.tagName !== 'A') {
       trigger.onclick=()=>{
         setPose(0);
-        showProject(vdoh,trigger);
+        const vdoh=projects.find(p=>p.id==='vdoh');
+        if(vdoh)showProject(vdoh,trigger);
+        else if(cat.dataset.url)location.assign(cat.dataset.url);
       };
     }
   }
@@ -200,32 +202,10 @@ if(reading){
  });
 }
 
-function coverContent(id){
- const tpl=document.getElementById(id+'-cover');
- return tpl?tpl.content.cloneNode(true):document.createDocumentFragment();
-}
-const cardTemplateEl=$('#project-card');
-const gallery=$('.gallery');
+const gallery=$('#work .gallery');
 const project=$('#case');
 let showProject=()=>{};
-if(cardTemplateEl&&gallery&&project){
-const cardTemplate=cardTemplateEl.content;
-function makeCard(p){
- const card=cardTemplate.querySelector('button').cloneNode(true);
- const poster=$('.poster',card);
- card.classList.add(p.id);
- poster.classList.add(p.id);
- poster.append(coverContent(p.id));
- $('strong',card).textContent=p.name;
- $('.case-type',card).textContent=p.type;
- $('.card-description',card).textContent=p.description;
- card.onclick=()=>showProject(p,card);
- card.addEventListener('pointerenter',()=>preloadProjectSlides(p.id),{once:true});
- card.addEventListener('focus',()=>preloadProjectSlides(p.id),{once:true});
- return card;
-}
-for(const p of projects)gallery.append(makeCard(p));
-
+if(gallery&&project){
 const closeCase=$('.case-close'),options=$('.screen-options'),art=$('.preview-art');
 const motion=()=>!reducedMotion.matches&&!!project.animate;
 let opener,activeProject,screenIndex=0,closing=false,syncVdohDemo=()=>{};
@@ -242,6 +222,22 @@ const scenes={
  vetreno:{labels:['Главная','Жильё','Досуг'],slides:$$('.lake-slide')},
  vdoh:{labels:['Дыхание','Практики','Зарядка','Дневник'],slides:$$('.app-scene .vdoh-slide')}
 };
+for(const card of $$('a[data-project]',gallery)){
+ const p=JSON.parse(card.dataset.project);
+ if(!Object.prototype.hasOwnProperty.call(scenes,p.id))continue;
+ p.url=card.href;
+ projects.push(p);
+ card.setAttribute('aria-haspopup','dialog');
+ card.setAttribute('aria-controls','case');
+ card.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
+  e.preventDefault();
+  showProject(p,card);
+ });
+ card.addEventListener('pointerenter',()=>preloadProjectSlides(p.id),{once:true});
+ card.addEventListener('focus',()=>preloadProjectSlides(p.id),{once:true});
+}
+$('.preview-next').hidden=projects.length<2;
 const preloadedPopupUrls=new Set();
 function preloadPopupImages(imgEls){
  for(const img of imgEls){
@@ -269,14 +265,14 @@ function preloadProjectSlides(id){
 function schedulePopupPreload(){
  const run=()=>{
   const firstSlides=[],restSlides=[];
-  for(const id of Object.keys(scenes)){
+  for(const {id} of projects){
    scenes[id].slides.forEach((slide,idx)=>{
     const list=slide.tagName==='IMG'?[slide]:$$('img',slide);
     (idx===0?firstSlides:restSlides).push(...list);
    });
   }
   preloadPopupImages(firstSlides);
-  setTimeout(()=>{preloadPopupImages(restSlides);preloadPopupImages($$('img',art));},250);
+  setTimeout(()=>{preloadPopupImages(restSlides);},250);
  };
  const start=()=>{
   if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:1500});
@@ -315,11 +311,9 @@ function renderProject(p){
  activeProject=p;
  project.className=p.id;
  $('#case-title').textContent=p.name;
- $('.preview-kicker').textContent=p.title+' · '+p.domain;
- $('.preview-lead').textContent=p.lead;
- const coverTpl=document.getElementById(p.id+'-cover');
- const previewLink=$('.preview-link');
- if(previewLink)previewLink.href=(coverTpl&&coverTpl.dataset.url)||('/portfolio/'+p.id+'/');
+ $('.preview-kicker').textContent=[p.title||p.type,p.domain].filter(Boolean).join(' · ');
+ $('.preview-lead').textContent=p.lead||p.description;
+ $('.preview-link').href=p.url;
  $('.preview-next')?.setAttribute('aria-label','Следующий проект — '+nextProject(p).name);
  options.replaceChildren();
  scenes[p.id].labels.forEach((label,i)=>{

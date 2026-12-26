@@ -160,11 +160,6 @@ h1{white-space:nowrap;font-size:11.6cqw;letter-spacing:-.078em;word-spacing:.025
 .section-head{justify-content:space-between;margin-bottom:3cqw}
 h2{font-size:clamp(2.8rem,5.45cqw,5.55rem)}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.3cqw 1.7cqw}
-@media(min-width:1000px){
- #work .gallery:has(> .redexpress:first-child:nth-last-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
- #work .gallery:has(> .redexpress:first-child:nth-last-child(5)) > .card{grid-column:span 2}
- #work .gallery:has(> .redexpress:first-child:nth-last-child(5)) > .card:nth-child(-n+2){grid-column:span 3}
-}
 .card{text-align:left;min-width:0;align-self:start}
 .card .poster{aspect-ratio:1.4;height:auto;border-radius:var(--card-radius)}
 .caption{margin-top:clamp(18px,2.2cqw,34px);gap:8px 14px;flex-wrap:wrap;justify-content:flex-start;align-items:center}

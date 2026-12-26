@@ -26,7 +26,7 @@ $hero_intro_strong = (string) greendiz_field( 'hero_intro_strong', $front_id, "�
 $hero_intro_text   = (string) greendiz_field( 'hero_intro_text', $front_id, "дизайн и разработка\nсайта в одних руках." );
 $portrait_url      = $img_uri . '/portrait.webp';
 
-$project_cards = greendiz_project_cards();
+$project_ids = greendiz_home_project_ids();
 
 // 2. Services accordion + Specialty.
 $services = greendiz_field( 'services_list', $front_id, array() );
@@ -172,7 +172,7 @@ if ( empty( $featured_article_ids ) ) {
       <path fill="#161515" d="M681 554Q702 473 803 460C903 446 936 548 859 617L850 700Z"/>
      </svg>
      <img src="<?php echo esc_url( $portrait_url ); ?>" width="976" height="979" alt="<?php echo esc_attr( $hero_heading ); ?>" fetchpriority="high">
-     <button type="button" class="cat" aria-label="Кот из кейса «Вдох». Открыть проект" aria-haspopup="dialog" aria-controls="case">
+     <button type="button" class="cat" data-url="<?php echo esc_url( greendiz_get_case_url_by_slug( 'vdoh' ) ); ?>" aria-label="Кот из кейса «Вдох». Открыть проект" aria-haspopup="dialog" aria-controls="case">
       <span class="cat-speech" aria-hidden="true">
        <span>Там можно<br>посмотреть кейс</span>
        <svg class="cat-speech-tail" viewBox="0 0 24 16" fill="none" aria-hidden="true">
@@ -229,14 +229,11 @@ if ( empty( $featured_article_ids ) ) {
   <div class="section-head">
    <h2>Последние проекты</h2>
   </div>
-  <div class="gallery"></div>
-  <template id="project-card">
-   <button type="button" class="card" aria-haspopup="dialog" aria-controls="case">
-    <span class="poster" aria-hidden="true"></span>
-    <span class="caption"><strong></strong><span class="case-type"></span></span>
-    <span class="card-description"></span>
-   </button>
-  </template>
+  <div class="gallery">
+   <?php foreach ( $project_ids as $project_id ) : ?>
+    <?php get_template_part( 'template-parts/case-card', null, array( 'post_id' => $project_id, 'home' => true ) ); ?>
+   <?php endforeach; ?>
+  </div>
   <a class="section-link" href="<?php echo esc_url( $portfolio_url ); ?>">Все проекты</a>
  </section>
 
@@ -560,11 +557,5 @@ if ( empty( $featured_article_ids ) ) {
   </div>
  </div>
 </dialog>
-<?php foreach ( $project_cards as $slug => $project_card ) : ?>
- <?php if ( empty( $project_card['lead'] ) ) { continue; } ?>
- <template id="<?php echo esc_attr( $slug ); ?>-cover" data-project="<?php echo esc_attr( wp_json_encode( $project_card, JSON_UNESCAPED_UNICODE ) ); ?>" data-url="<?php echo esc_url( greendiz_get_case_url_by_slug( $slug ) ); ?>">
-  <img src="<?php echo esc_url( greendiz_project_cover_url( $slug ) ); ?>" alt="" width="775" height="558" draggable="false">
- </template>
-<?php endforeach; ?>
 <?php
 get_footer();
