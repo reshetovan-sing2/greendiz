@@ -1,0 +1,168 @@
+body:has(> .redexpress-case) { background: #fff }
+.redexpress-case {
+  --rx-ink: #1c1c20;
+  --rx-red: #e92d1c;
+  --rx-gray: #f2f2f3;
+  --tag-bg: #ffe6e1;
+  --tag-ink: #972319;
+  --line: #d7d7da;
+  --summary-label: #63636b;
+  color: var(--rx-ink);
+}
+.redexpress-case :is(.rx-hero, .rx-stage, .rx-pages) img {
+  display: block; width: 100%; height: auto;
+}
+.redexpress-case .rx-hero {
+  display: grid; grid-template-columns: 43% 54%; align-items: center;
+  justify-content: space-between; padding-top: clamp(16px, 1.8vw, 34px);
+}
+.redexpress-case .case-heading h1 { width: 99%; margin: .45cqw 0 1cqw -5.2% }
+.redexpress-case .case-heading p {
+  margin: 1.1em 0 1.3em; max-width: 22em; text-wrap: pretty;
+  font-size: clamp(18px, 1.93cqw, 31px); line-height: 1.32; letter-spacing: -.04em;
+}
+.redexpress-case .case-heading .pill { align-items: center; background: var(--rx-ink) }
+.redexpress-case .case-heading .pill:hover { background: #c92515 }
+.redexpress-case .rx-parcel {
+  position: relative; aspect-ratio: 1.1; overflow: hidden;
+  border-radius: var(--card-radius); isolation: isolate;
+}
+.redexpress-case .rx-parcel img:first-child { position: absolute; bottom: 0 }
+.redexpress-case .rx-parcel img + img {
+  position: absolute; width: 46%; top: 27.95%; left: 9.7%;
+  mix-blend-mode: multiply; transform: rotate(7.55deg);
+}
+.redexpress-case .rx-block { margin-top: clamp(64px, 8cqw, 132px) }
+.redexpress-case .rx-intro {
+  display: grid; grid-template-columns: 49% 47%; justify-content: space-between;
+  align-items: center; gap: 20px 0; margin-bottom: clamp(26px, 3.6cqw, 62px);
+}
+.redexpress-case .rx-intro h2 {
+  font: 700 clamp(39px, 5.28cqw, 86px)/1.02 Inter, sans-serif;
+  letter-spacing: -.063em; margin-left: -.045em;
+}
+.redexpress-case .rx-intro em { color: var(--rx-red); font-style: normal }
+.redexpress-case :is(.rx-intro, .rx-steps) p {
+  font-size: clamp(17px, 1.58cqw, 25px); line-height: 1.46;
+  letter-spacing: -.03em; text-wrap: pretty;
+}
+.redexpress-case .rx-compare {
+  border-radius: var(--card-radius); padding: clamp(16px, 2.3cqw, 40px) 0 0;
+  background: var(--rx-gray); overflow: hidden;
+}
+.redexpress-case .rx-switch {
+  display: flex; width: fit-content; padding: 4px; border-radius: 50px;
+  background: #fff; margin: 0 auto;
+}
+.redexpress-case .rx-switch button {
+  padding: .68em 1.35em; min-height: 42px; border-radius: inherit;
+  font-size: clamp(15px, 1.32cqw, 21px);
+}
+.redexpress-case .rx-switch button[aria-pressed="true"] { background: var(--rx-ink); color: white }
+.redexpress-case .rx-stage {
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 100/64; overflow: hidden;
+}
+.redexpress-case .rx-stage::before {
+  content: ""; position: absolute; width: 120%; height: 18%; z-index: -1;
+  background: var(--rx-red); transform: rotate(-12deg); left: -10%; top: 40%;
+}
+.redexpress-case #rx-new { justify-content: flex-start; padding-left: 5% }
+.redexpress-case .rx-screen, .redexpress-case .rx-phone {
+  display: block; background: white; overflow: hidden; border-radius: 1cqw;
+  width: 72%; box-shadow: 0 1.6cqw 3.5cqw #22141324, 0 .18cqw .42cqw #2214130c;
+}
+.redexpress-case .rx-stage .rx-phone {
+  width: 19.7%; position: absolute; right: 5%; bottom: 6.1%;
+  border: max(3px, .47cqw) solid #202024; border-radius: 2.1cqw;
+}
+.redexpress-case [data-rx-zoom] { cursor: zoom-in }
+.redexpress-case .rx-route {
+  display: grid; grid-template-columns: 44% 51%; justify-content: space-between; align-items: center;
+}
+.redexpress-case .rx-steps { border-bottom: 1px solid var(--line) }
+.redexpress-case .rx-steps details { border-top: 1px solid var(--line) }
+.redexpress-case .rx-steps summary, .redexpress-case .rx-toc button {
+  display: flex; align-items: center; gap: 1em; text-align: left; list-style: none;
+  padding: 1em 0; font-size: clamp(18px, 1.92cqw, 30px); letter-spacing: -.042em; line-height: 1.22;
+}
+.redexpress-case .rx-steps summary::-webkit-details-marker { display: none }
+.redexpress-case :is(.rx-steps, .rx-toc) span {
+  font-variant-numeric: tabular-nums; font-size: .72em; color: #c62314; letter-spacing: -.02em;
+}
+.redexpress-case .rx-steps summary::after {
+  content: "+"; margin-left: auto; font-size: 1.2em; line-height: 1;
+}
+.redexpress-case .rx-steps [open] summary::after { content: "−"; color: var(--rx-red) }
+.redexpress-case .rx-steps details[open] summary { font-weight: 700 }
+.redexpress-case .rx-steps p { padding: 0 1em 1.5em 0; color: #535358; font-size: clamp(16px, 1.37cqw, 22px) }
+.redexpress-case .rx-scenes { position: relative; aspect-ratio: 1.32; overflow: hidden; border-radius: var(--card-radius); background: var(--rx-gray) }
+.redexpress-case .rx-scenes img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover }
+.redexpress-case .rx-gallery {
+  background: var(--rx-gray); padding: 4cqw; display: grid;
+  grid-template-columns: 63% 32.5%; justify-content: space-between; align-items: center;
+  border-radius: var(--card-radius);
+}
+.redexpress-case .rx-pages { min-width: 0; display: grid; gap: 20px }
+.redexpress-case .rx-pages a { display: block; box-shadow: 0 1.2cqw 2.7cqw #1414171a, 0 2px 6px #1414170a }
+.redexpress-case .rx-toc button {
+  width: 100%; padding-block: 1.15em; font-size: clamp(16px, 1.45cqw, 24px);
+  border-top: 1px solid #cdcdcf; color: #55555b;
+}
+.redexpress-case .rx-toc button:last-child { border-bottom: 1px solid #cdcdcf }
+.redexpress-case .rx-toc button[aria-pressed="true"] { color: var(--rx-ink); font-weight: 700 }
+.redexpress-case .rx-toc button[aria-pressed="true"]::after { content: "●"; margin-left: auto; font-size: .75em; color: var(--rx-red) }
+.redexpress-case .case-specialty { background: var(--rx-ink) }
+.redexpress-case .case-specialty .pill { background: white; color: var(--rx-ink) }
+.redexpress-case .case-specialty .pill:hover { background: #c32617; color: white }
+.redexpress-case .rx-viewer {
+  width: min(96vw, 1680px); height: 94vh; height: 94dvh; max-height: none; padding: 0;
+  background: transparent; color: #fff; border-radius: 0; overflow: visible; margin: auto;
+}
+.redexpress-case .rx-viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px }
+.redexpress-case .rx-viewer::backdrop { background: #141416ec }
+.redexpress-case .rx-canvas {
+  display: flex; overflow: auto; min-width: 0; overscroll-behavior: contain;
+}
+.redexpress-case .rx-canvas img { width: 100%; height: 100%; object-fit: contain; margin: auto; cursor: zoom-in }
+.redexpress-case .rx-canvas.rx-full img { width: auto; height: auto; max-width: none; flex: none; cursor: zoom-out }
+.redexpress-case .rx-tools { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 14px); font-size: 16px }
+.redexpress-case .rx-tools [data-rx-scale] { font-size: 24px }
+.redexpress-case .rx-tools span { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums }
+.redexpress-case .rx-tools button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #353539 }
+.redexpress-case [data-rx-prev] svg { transform: rotate(180deg) }
+.redexpress-case [data-rx-close] { margin-left: 12px; font-size: 28px }
+@media (hover: hover) {
+  .redexpress-case .rx-switch button[aria-pressed="false"]:hover,
+  .redexpress-case .rx-steps summary:hover,
+  .redexpress-case .rx-toc button:hover { color: #c62314 }
+  .redexpress-case .rx-tools button:hover { background: #c32617 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rx-reveal { from { opacity: .3; transform: translateY(7px) } }
+  .redexpress-case :is(.rx-scenes img, .rx-pages a, .rx-stage a) { animation: rx-reveal .32s ease-out }
+}
+@media (max-width: 850px) {
+  .redexpress-case .rx-hero { grid-template-columns: 48% 50% }
+  .redexpress-case .rx-intro { grid-template-columns: 44% 53% }
+  .redexpress-case .rx-route { grid-template-columns: 48% 48% }
+  .redexpress-case .rx-scenes { aspect-ratio: 1 }
+  .redexpress-case .rx-gallery { grid-template-columns: 100%; gap: 5cqw }
+  .redexpress-case .rx-toc button { padding: .88em 0 }
+}
+@media (max-width: 740px) {
+  .redexpress-case :is(.rx-hero, .rx-intro, .rx-route) { grid-template-columns: 100% }
+  .redexpress-case .case-heading h1 { width: min(94%, 420px); margin: 0 0 4cqw max(-5%, -22px) }
+  .redexpress-case .case-heading p { max-width: 30em }
+  .redexpress-case .rx-parcel { width: 96%; margin: 6cqw 0 0 auto }
+  .redexpress-case .rx-intro h2 { font-size: clamp(34px, 10.4cqw, 58px) }
+  .redexpress-case .rx-switch button { padding: .65em 1.15em }
+  .redexpress-case .rx-stage { aspect-ratio: 100/83 }
+  .redexpress-case .rx-screen { width: 91%; border-radius: 1.5cqw }
+  .redexpress-case #rx-new { padding-left: 3%; align-items: flex-start; padding-top: 8% }
+  .redexpress-case .rx-stage .rx-phone { width: 26%; right: 3%; bottom: 5%; border-radius: 3cqw }
+  .redexpress-case .rx-route { gap: 6cqw }
+  .redexpress-case .rx-scenes { grid-row: 1; aspect-ratio: 1.45 }
+  .redexpress-case .rx-gallery { padding: 4cqw 4cqw 6cqw }
+  .redexpress-case .rx-toc { padding-inline: 2cqw }
+}

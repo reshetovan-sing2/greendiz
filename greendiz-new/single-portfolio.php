@@ -21,8 +21,8 @@ if ( '' === $selected_tpl ) {
 }
 
 $case_slug = get_post_field( 'post_name', $case_id );
-$bundled_cases = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo' );
-if ( 'paymo' === $case_slug || ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) ) {
+$bundled_cases = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress' );
+if ( in_array( $case_slug, array( 'paymo', 'redexpress' ), true ) || ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) ) {
 	$selected_tpl = $case_slug;
 }
 
