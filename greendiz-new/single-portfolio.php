@@ -11,20 +11,48 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$case_id = get_queried_object_id();
+$selected_tpl = sanitize_key( (string) greendiz_field( 'shablon_stranicy', $case_id, '' ) );
+if ( '' === $selected_tpl ) {
+	$selected_tpl = sanitize_key( (string) greendiz_field( 'case_template', $case_id, '' ) );
+	if ( 'custom' === $selected_tpl ) {
+		$selected_tpl = sanitize_key( (string) greendiz_field( 'case_custom_slug', $case_id, '' ) );
+	}
+}
+
+if ( '' === $selected_tpl && 'vdoh' === get_post_field( 'post_name', $case_id ) ) {
+	$selected_tpl = 'vdoh';
+}
+
+if ( 'vdoh' === $selected_tpl ) {
+	add_action(
+		'wp_enqueue_scripts',
+		static function (): void {
+			$css = '/assets/css/cases/vdoh.css';
+			$js  = '/assets/js/cases/vdoh.js';
+			wp_enqueue_style(
+				'greendiz-vdoh',
+				GREENDIZ_URI . $css,
+				array( 'greendiz-main' ),
+				(string) filemtime( GREENDIZ_DIR . $css )
+			);
+			wp_enqueue_script(
+				'greendiz-vdoh',
+				GREENDIZ_URI . $js,
+				array( 'greendiz-main' ),
+				(string) filemtime( GREENDIZ_DIR . $js ),
+				array( 'in_footer' => true, 'strategy' => 'defer' )
+			);
+		}
+	);
+}
+
 get_header();
 
 while ( have_posts() ) :
 	the_post();
 	$case_id = get_the_ID();
 
-	// 1. Optional bespoke case template loader (reads original `shablon_stranicy`, safe path confinement).
-	$selected_tpl = sanitize_key( (string) greendiz_field( 'shablon_stranicy', $case_id, '' ) );
-	if ( '' === $selected_tpl ) {
-		$selected_tpl = sanitize_key( (string) greendiz_field( 'case_template', $case_id, 'default' ) );
-		if ( 'custom' === $selected_tpl ) {
-			$selected_tpl = sanitize_key( (string) greendiz_field( 'case_custom_slug', $case_id, '' ) );
-		}
-	}
 	if ( '' !== $selected_tpl && 'default' !== $selected_tpl ) {
 		$cases_dir = realpath( GREENDIZ_DIR . '/template-parts/cases' );
 		$candidate = $cases_dir ? realpath( $cases_dir . '/case-' . $selected_tpl . '.php' ) : false;
