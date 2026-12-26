@@ -3,7 +3,8 @@ defined( 'ABSPATH' ) || exit;
 
 $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
 ?>
-<main class="uz-case">
+<main class="uz-page">
+<div class="uz-case">
 <section class="wrap">
 <div class="uz-cover">
 <div>
@@ -31,25 +32,35 @@ $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
 <button type="button" aria-label="Следующие фотографии" data-dir="1"><svg viewBox="0 0 88 28" aria-hidden="true"><path d="M1 14H85M72 1l13 13-13 13"/></svg></button></div></div>
 <div class="uz-copy"><p>Для кого-то Узункол начинается со скальных занятий, для кого-то — с горсти черники на тропе. Я сама альпинистка. Мне хотелось показать и горы, и жизнь между восхождениями, поэтому для сайта я взяла свои фотографии вершин и лагеря.</p><p>С командой лагеря мы обсудили, какие вопросы возникают у гостей перед первой поездкой. Эти вопросы помогли мне продумать структуру сайта и написать тексты.</p></div></div>
 <div class="uz-photos" tabindex="0" role="region" aria-label="Фотографии из Узункола. Листайте по горизонтали">
-<figure aria-label="Скалистые вершины" role="img" style="--ratio:253/153;--sz:395.25691699604744% 3949.0196078431372%;--at:41.09772423025435% 20.071319409067755%"><span class="uz-crop"></span>
+<figure style="--ratio:253/153">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'peaks.webp' ); ?>" width="1040" height="692" loading="lazy" decoding="async" alt="Скалистые вершины">
 </figure>
-<figure aria-label="Записка на вершине" role="img" style="--ratio:134/188;--sz:746.2686567164179% 3213.8297872340427%;--at:8.891454965357967% 10.351896139391869%"><span class="uz-crop"></span>
+<figure style="--ratio:134/188">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'summit-note.webp' ); ?>" width="757" height="1050" loading="lazy" decoding="async" alt="Записка на вершине">
 </figure>
-<figure aria-label="Альпинисты на занятии" role="img" style="--ratio:248/165;--sz:403.2258064516129% 3661.818181818182%;--at:89.36170212765957% 23.05598094265782%"><span class="uz-crop"></span>
+<figure style="--ratio:248/165">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'lesson.webp' ); ?>" width="1040" height="692" loading="lazy" decoding="async" alt="Альпинисты на занятии">
 </figure>
-<figure aria-label="Горсть черники" role="img" style="--ratio:110/131;--sz:909.0909090909091% 4612.213740458015%;--at:90.89887640449439% 31.365251226526816%"><span class="uz-crop"></span>
+<figure style="--ratio:110/131">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'blueberries.webp' ); ?>" width="930" height="1050" loading="lazy" decoding="async" alt="Горсть черники">
 </figure>
-<figure aria-label="Лагерь и собака на поляне" role="img" style="--ratio:394/249;--sz:253.80710659898477% 2426.5060240963853%;--at:86.63366336633663% 12.497842223373036%"><span class="uz-crop"></span>
+<figure style="--ratio:394/249">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'camp-dog.webp' ); ?>" width="1040" height="681" loading="lazy" decoding="async" alt="Лагерь и собака на поляне">
 </figure>
-<figure aria-label="Тур над облаками" role="img" style="--ratio:192/173;--sz:520.8333333333334% 3492.485549132948%;--at:25.61881188118812% 78.9231555631283%"><span class="uz-crop"></span>
+<figure style="--ratio:192/173">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'ibex.webp' ); ?>" width="1040" height="691" loading="lazy" decoding="async" alt="Тур над облаками">
 </figure>
-<figure aria-label="На скалах" role="img" style="--ratio:134/165;--sz:746.2686567164179% 3661.818181818182%;--at:9.122401847575057% 23.05598094265782%"><span class="uz-crop"></span>
+<figure style="--ratio:134/165">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'climber.webp' ); ?>" width="588" height="1040" loading="lazy" decoding="async" alt="На скалах">
 </figure>
-<figure aria-label="Тропа по долине" role="img" style="--ratio:270/143;--sz:370.3703703703704% 4225.174825174825%;--at:49.863013698630134% 28.547211391761316%"><span class="uz-crop"></span>
+<figure style="--ratio:270/143">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'trail.webp' ); ?>" width="1040" height="691" loading="lazy" decoding="async" alt="Тропа по долине">
 </figure>
-<figure aria-label="Туман в лагере" role="img" style="--ratio:191/171;--sz:523.5602094240837% 3533.3333333333335%;--at:75.52533992583436% 72.74740248679953%"><span class="uz-crop"></span>
+<figure style="--ratio:191/171">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'mist.webp' ); ?>" width="1040" height="469" loading="lazy" decoding="async" alt="Туман в лагере">
 </figure>
-<figure aria-label="Свет в палатке под ночным небом" role="img" style="--ratio:187/171;--sz:534.75935828877% 3533.3333333333335%;--at:100% 72.74740248679953%"><span class="uz-crop"></span>
+<figure style="--ratio:187/171">
+ <img class="uz-crop" src="<?php echo esc_url( $uz_images . 'tent.webp' ); ?>" width="1280" height="577" loading="lazy" decoding="async" alt="Свет в палатке под ночным небом">
 </figure></div>
 </section>
 <div class="wrap">
@@ -117,9 +128,9 @@ $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
       <li><strong>На скалах</strong>Учимся лазать и страховать напарника.</li>
       <li><strong>В связке</strong>Движемся вместе и по очереди.</li>
     </ol>
-    <figure class="uz-snapshot uz-rock"><span class="uz-crop" aria-label="На скалах" role="img" style="--ratio:134/165;--sz:746.2686567164179% 3661.818181818182%;--at:9.122401847575057% 23.05598094265782%"></span>
+    <figure class="uz-snapshot uz-rock"><img class="uz-crop" src="<?php echo esc_url( $uz_images . 'climber.webp' ); ?>" width="588" height="1040" loading="lazy" decoding="async" alt="На скалах" style="--ratio:134/165">
 </figure>
-    <figure class="uz-snapshot uz-lesson"><span class="uz-crop" aria-label="Альпинисты на занятии" role="img" style="--ratio:248/165;--sz:403.2258064516129% 3661.818181818182%;--at:89.36170212765957% 23.05598094265782%"></span><figcaption class="uz-pencil">На скалах</figcaption>
+    <figure class="uz-snapshot uz-lesson"><img class="uz-crop" src="<?php echo esc_url( $uz_images . 'lesson.webp' ); ?>" width="1040" height="692" loading="lazy" decoding="async" alt="Альпинисты на занятии" style="--ratio:248/165"><figcaption class="uz-pencil">На скалах</figcaption>
 </figure>
   </article>
   <article class="uz-focuscard uz-trail" id="display-3" aria-labelledby="trail-title" hidden>
@@ -147,7 +158,7 @@ $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
       <div><dt>Конец августа</dt><dd>Брусника</dd></div>
     </dl>
     <p>А на лугах и опушках пахнет чабрецом.</p>
-    <figure class="uz-snapshot uz-harvest"><span class="uz-crop" aria-label="Горсть черники" role="img" style="--ratio:110/131;--sz:909.0909090909091% 4612.213740458015%;--at:90.89887640449439% 31.365251226526816%"></span><figcaption class="uz-pencil">С тропы!</figcaption>
+    <figure class="uz-snapshot uz-harvest"><img class="uz-crop" src="<?php echo esc_url( $uz_images . 'blueberries.webp' ); ?>" width="930" height="1050" loading="lazy" decoding="async" alt="Горсть черники" style="--ratio:110/131"><figcaption class="uz-pencil">С тропы!</figcaption>
 </figure>
     <svg viewBox="0 0 210 150" aria-hidden="true">
       <g stroke="#4b603a" stroke-width="3" fill="none" stroke-linecap="round">
@@ -272,4 +283,7 @@ $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
 <blockquote>«Старый сайт морально устарел, но не было четкого понимания, каким должен быть новый. Настя полностью взяла на себя инициативу, задала много вопросов, сама сформировала структуру, написала тексты и даже сама фотографировала горы и территорию альплагеря. Все технические моменты решались без моего участия, а там, где оно требовалось, помогала и подсказывала. Результатом доволен!»</blockquote>
 </section>
 <div class="uz-cta"><h2>Такая же проработка<br>для вашего сайта</h2><a class="uz-go" href="#contacts">Обсудить проект ↗</a></div>
-</div></main>
+</div>
+</div>
+<?php get_template_part( 'template-parts/case-more' ); ?>
+</main>
