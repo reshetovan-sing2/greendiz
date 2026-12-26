@@ -3,16 +3,6 @@ defined( 'ABSPATH' ) || exit;
 
 $vdoh_images = GREENDIZ_URI . '/assets/images/cases/vdoh/';
 $vdoh_url    = 'https://vdoh-s-kotom.ru';
-$related_ids = get_posts(
-	array(
-		'post_type'      => 'portfolio',
-		'post_status'    => 'publish',
-		'posts_per_page' => 3,
-		'post__not_in'   => array( $case_id ),
-		'fields'         => 'ids',
-		'no_found_rows'  => true,
-	)
-);
 ?>
 <main class="vdoh-case">
  <section class="wrap case-hero" aria-labelledby="case-title">
@@ -500,19 +490,7 @@ $related_ids = get_posts(
    <a class="pill" href="#contacts">Обсудить задачу <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </article>
  </section>
- <?php if ( $related_ids ) : ?>
-  <section class="section wrap" id="more" aria-labelledby="more-title">
-   <div class="section-head">
-    <h2 id="more-title">Другие проекты</h2>
-    <a class="section-link" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>">Все проекты</a>
-   </div>
-   <div class="case-more-grid">
-    <?php foreach ( $related_ids as $rel_id ) : ?>
-     <?php get_template_part( 'template-parts/case-card', null, array( 'post_id' => (int) $rel_id ) ); ?>
-    <?php endforeach; ?>
-   </div>
-  </section>
- <?php endif; ?>
+ <?php get_template_part( 'template-parts/case-more' ); ?>
 </main>
 <dialog id="viewer" aria-label="Просмотр экранов">
 <img alt="">

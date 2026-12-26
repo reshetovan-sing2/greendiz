@@ -126,16 +126,6 @@ while ( have_posts() ) :
 	$review     = greendiz_get_case_review( $case_id );
 	$has_review = null !== $review;
 
-	$related_ids = get_posts(
-		array(
-			'post_type'      => 'portfolio',
-			'post_status'    => 'publish',
-			'posts_per_page' => 2,
-			'post__not_in'   => array( $case_id ),
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-		)
-	);
 	?>
 <main id="case-page" class="wrap">
  <?php
@@ -313,21 +303,7 @@ while ( have_posts() ) :
  );
  ?>
 
- <?php if ( ! empty( $related_ids ) ) : ?>
-  <section class="case-more" aria-labelledby="case-more-title">
-   <div class="section-head">
-    <h2 id="case-more-title">Другие проекты</h2>
-    <a class="section-link" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>">Все проекты</a>
-   </div>
-   <div class="portfolio-grid">
-    <?php
-    foreach ( $related_ids as $rel_id ) {
-    	get_template_part( 'template-parts/case-card', null, array( 'post_id' => (int) $rel_id ) );
-    }
-    ?>
-   </div>
-  </section>
- <?php endif; ?>
+ <?php get_template_part( 'template-parts/case-more' ); ?>
 </main>
 	<?php
 endwhile;
