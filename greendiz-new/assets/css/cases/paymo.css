@@ -1,0 +1,284 @@
+@font-face {
+  font-family: "Paymo Exo";
+  src: url("../../fonts/paymo/exo2-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+body:has(> .paymo-case) { background: #fafafa }
+.paymo-case {
+  --navy: #282e46;
+  --aqua: #4ac0cc;
+  --tag-bg: #ddf3f4;
+  --tag-ink: #17485a;
+  --summary-label: #575f74;
+  --gap: clamp(62px, 7.5vw, 134px);
+  color: var(--navy);
+}
+.paymo-case :is(img, figure) { display: block; margin: 0; width: 100%; height: auto }
+.paymo-case :is(.pm-row, .pm-pair) {
+  font-size: clamp(17px, 1.62cqw, 25px);
+  line-height: 1.44;
+  letter-spacing: -.03em;
+}
+.paymo-case :is(.pm-row h2, .pm-pair h3) {
+  font: 600 clamp(42px, 5.5cqw, 88px)/1 "Paymo Exo", Inter, sans-serif;
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+.paymo-case .pm-row {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.paymo-case .pm-row p { max-width: 34em; text-wrap: pretty }
+.paymo-case .pm-cover {
+  display: grid;
+  grid-template-columns: 40% 56%;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(18px, 2vw, 36px);
+}
+.paymo-case .case-heading h1 { width: 93%; margin-block: 1.3cqw 2.5cqw }
+.paymo-case .case-heading p {
+  font-size: clamp(18px, 2cqw, 32px);
+  line-height: 1.3;
+  letter-spacing: -.04em;
+  margin: 1.1em 0 1.3em;
+  max-width: 21em;
+  text-wrap: pretty;
+}
+.paymo-case .case-heading .pill { align-items: center; background: var(--navy) }
+.paymo-case .case-heading .pill:hover { background: #136772 }
+.paymo-case .pm-still {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.2;
+  background: var(--aqua);
+  border-radius: var(--card-radius);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.paymo-case .pm-slip {
+  position: absolute;
+  width: 34%;
+  right: 7%;
+  top: -11%;
+  transform: rotate(14deg);
+  box-shadow: .3cqw .5cqw 1cqw #17283f40, 2cqw 2cqw 5cqw #17314545;
+}
+.paymo-case .pm-stack {
+  position: absolute;
+  width: 59%;
+  aspect-ratio: 1.8;
+  display: grid;
+  place-items: center;
+  background: var(--stock);
+  box-shadow: 0 .2cqw .25cqw #10162e45, 0 .5cqw var(--edge), 0 .6cqw #16223e55,
+              0 1cqw var(--edge), 0 1.1cqw #16223e55, 0 1.65cqw var(--edge),
+              0 2cqw 1cqw #14254250, 1.5cqw 4cqw 4cqw #0c1f3c55;
+}
+.paymo-case .pm-stack img { width: 61% }
+.paymo-case .pm-light {
+  --stock: white;
+  --edge: #ccced5;
+  top: 11%;
+  left: 9%;
+  transform: rotate(-13deg);
+}
+.paymo-case .pm-dark {
+  --stock: var(--navy);
+  --edge: #181c30;
+  top: 48%;
+  left: 25%;
+  transform: rotate(12deg);
+}
+.paymo-case .pm-identity { padding-block: var(--gap) }
+.paymo-case .pm-copy p { margin-top: 1.25em; max-width: 26em }
+.paymo-case .pm-letters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+}
+.paymo-case .pm-letters i {
+  width: 37%;
+  aspect-ratio: 764/664;
+  background: url("../../images/cases/paymo/logo.webp") 19.56% center / auto 100% no-repeat;
+}
+.paymo-case .pm-letters i + i { width: 32.16%; aspect-ratio: 1; background-position: right center }
+
+.paymo-case .pm-cards { background: #1a1e30; color: white; padding-block: var(--gap) }
+.paymo-case .pm-pair {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 5%;
+  margin-top: 4cqw;
+}
+.paymo-case .pm-pair figure { display: grid; grid-template-rows: 28cqw auto; gap: 1.4em }
+.paymo-case .pm-bank { height: 100%; object-fit: cover }
+.paymo-case .pm-pair h3 { font-size: clamp(28px, 2.65cqw, 46px); margin-bottom: .5em }
+.paymo-case figcaption p { color: #cfd2df; max-width: 30em; text-wrap: pretty }
+.paymo-case .pm-demo {
+  display: grid;
+  place-items: center;
+  background: #535b76;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.paymo-case .pm-card {
+  --pull: 1;
+  position: relative;
+  width: 90%;
+  aspect-ratio: 1160/432;
+  -webkit-user-drag: none;
+  filter: drop-shadow(.3cqw .9cqw 1.1cqw #11142966);
+}
+.paymo-case .pm-card img { pointer-events: none }
+.paymo-case .pm-card.is-ready { cursor: grab; transform: translateX(calc((1 - var(--pull)) * 16%)) }
+.paymo-case .pm-card.is-dragging { cursor: grabbing }
+.paymo-case .pm-sleeve, .paymo-case .pm-graph {
+  position: absolute;
+  inset: 0;
+  width: 67.24%;
+  height: 100%;
+}
+.paymo-case .pm-graph {
+  background: var(--aqua);
+  left: 6%;
+  top: 20%;
+  width: 29%;
+  height: 64%;
+  clip-path: inset(0 calc((1 - var(--pull)) * 100%) 0 0);
+}
+.paymo-case .pm-insert {
+  position: absolute;
+  top: .93%;
+  left: .78%;
+  width: 66.46%;
+  transform: translateX(calc(var(--pull) * 49.28%));
+}
+.paymo-case .pm-pull {
+  display: inline-flex;
+  gap: .65em;
+  align-items: center;
+  color: #6de2e9;
+  min-height: 48px;
+  margin-top: .4em;
+}
+.paymo-case .pm-pull::after { content: "⟶"; font-size: 1.5em }
+.paymo-case .pm-pull[aria-expanded="true"]::after { transform: rotate(180deg) }
+.paymo-case .pm-pull:focus-visible { outline-color: white }
+
+.paymo-case .pm-air { padding-block: var(--gap) }
+.paymo-case .pm-edition {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .4em;
+  margin: 3.6cqw 0 2.2cqw;
+  border-top: 1px solid #ccd1dd;
+  padding-top: 1em;
+  font-size: clamp(14px, 1.25cqw, 20px);
+}
+.paymo-case .pm-reader { perspective: 245cqw }
+.paymo-case .pm-book {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  box-shadow: 0 2px #c7cbd2, 0 4px white, 0 6px #bbc1cb, 0 8px white, 0 9px #b9bec9,
+              0 1.3cqw 1.4cqw -.65cqw #20233855;
+}
+.paymo-case .pm-spread {
+  position: relative;
+  display: block;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.paymo-case .pm-spread:focus-visible { outline-offset: -4px }
+.paymo-case .pm-reader.is-ready .pm-book {
+  overflow: visible;
+  touch-action: pan-y pinch-zoom;
+  transform-style: preserve-3d;
+}
+.paymo-case .pm-spread::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 43%, #10112319 48%, #10112355 49.9%, #fff2 50.1%, #1011231c 52%, transparent 57%);
+}
+.paymo-case .pm-leaf {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.paymo-case .pm-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  margin-top: clamp(32px, 3.5cqw, 60px);
+}
+.paymo-case .pm-tools span { width: 23em; text-align: center; text-wrap: balance }
+.paymo-case .pm-tools button, .paymo-case .pm-receipt button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid;
+  width: clamp(46px, 4cqw, 64px);
+  aspect-ratio: 1;
+  flex: none;
+}
+.paymo-case .pm-tools button:first-child svg { transform: rotate(180deg) }
+.paymo-case .pm-tools button[aria-disabled="true"] { opacity: .35; cursor: default }
+.paymo-case .pm-tools button[aria-disabled="false"]:hover, .paymo-case .pm-detail:hover { background: var(--navy); color: white }
+
+.paymo-case .pm-expo { padding-block: var(--gap); background: #e3e7ee }
+.paymo-case .pm-display { margin-top: 4cqw; text-align: center }
+.paymo-case .pm-stand { display: block; cursor: zoom-in }
+.paymo-case .pm-detail {
+  display: inline-flex;
+  gap: .6em;
+  align-items: center;
+  border-radius: 4em;
+  border: 1px solid;
+  min-height: 46px;
+  padding: .8em 1.4em;
+  margin-top: 1em;
+}
+.paymo-case .pm-receipt { width: min(92vw, 500px); background: #fff; border-radius: 0 }
+.paymo-case .pm-receipt::backdrop { background: #131829cc }
+.paymo-case .pm-receipt form { position: sticky; top: 0; height: 0; text-align: right }
+.paymo-case .pm-receipt button { display: inline-grid; width: 44px; background: var(--navy); color: white; margin: 6px }
+.paymo-case .case-specialty { background: var(--navy) }
+.paymo-case .case-specialty .pill { background: #74e0e5; color: var(--navy) }
+.paymo-case .case-specialty .pill:hover { background: white }
+
+@media (prefers-reduced-motion: no-preference) {
+  .paymo-case .pm-card.is-ready:not(.is-dragging),
+  .paymo-case .pm-card:not(.is-dragging) .pm-insert { transition: transform .58s cubic-bezier(.22,.75,.22,1) }
+  .paymo-case .pm-card:not(.is-dragging) .pm-graph { transition: clip-path .58s cubic-bezier(.22,.75,.22,1) }
+}
+@media (max-width: 740px) {
+  .paymo-case .pm-cover, .paymo-case .pm-row, .paymo-case .pm-pair { grid-template-columns: 1fr; gap: 24px }
+  .paymo-case .pm-cover { margin-top: 6px }
+  .paymo-case .case-heading h1 { width: min(93%, 420px); margin: 12px 0 22px }
+  .paymo-case .case-heading p { max-width: 30em }
+  .paymo-case .pm-still { aspect-ratio: 1.22 }
+  .paymo-case .pm-letters { margin-top: 18px }
+  .paymo-case .pm-pair { gap: 46px; margin-top: 30px }
+  .paymo-case .pm-pair figure { grid-template-rows: 56cqw auto; gap: 22px }
+  .paymo-case .pm-card { width: 95% }
+  .paymo-case .pm-edition { margin: 30px 0 18px }
+  .paymo-case .pm-tools { gap: .6em; min-height: 4.2em; font-size: 15px }
+  .paymo-case .pm-reader.is-ready .pm-spread { overflow: hidden }
+  .paymo-case .pm-reader.is-ready .pm-spread img { width: 200%; max-width: none }
+  .paymo-case .pm-reader.is-ready .pm-right img { transform: translateX(-50%) }
+  .paymo-case .pm-spread::after { display: none }
+  .paymo-case .pm-display { margin-top: 34px }
+}
