@@ -24,10 +24,19 @@ $related_ids = get_posts(
 ?>
 <main class="vetreno-case">
 <div class="wrap vt">
-<div class="crumb"><a href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>">‹ Все проекты</a><small>Многостраничный сайт　 /　 Бронирование</small></div>
 <div class="vt-intro">
 <div>
-<h1>Ветрено</h1>
+<div class="case-heading">
+ <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>">
+  <svg aria-hidden="true"><use href="#chevron"/></svg>
+  <span>Все проекты</span>
+ </a>
+ <h1>Ветрено</h1>
+ <div class="case-tags">
+  <span>Многостраничный сайт</span>
+  <span>Бронирование</span>
+ </div>
+</div>
 <p>Сайт глэмпинга на Рыбинском море. Здесь можно выбрать домик, спланировать отдых и забронировать проживание.</p>
 <div class="facts">
 <div><strong>23 га</strong>территория комплекса</div>
@@ -36,7 +45,20 @@ $related_ids = get_posts(
 <div class="vt-stage">
 <img decoding="async" fetchpriority="high" src="<?php echo esc_url( $vt_images . '/vetreno-booking.webp' ); ?>" alt="Главная с формой подбора номеров">
 <img decoding="async" src="<?php echo esc_url( $vt_images . '/vetreno-sphere.webp' ); ?>" alt="Мобильная карточка сферы"></div></div>
-<div class="line"><small>Структура, прототипы, тексты, дизайн и разработка</small><small>WordPress　 /　 Bnovo</small></div>
+<dl class="case-summary">
+ <div>
+  <dt>Что сделано</dt>
+  <dd>Структура, прототипы, тексты, дизайн и разработка</dd>
+ </div>
+ <div>
+  <dt>Формат</dt>
+  <dd>Многостраничный сайт на WordPress с онлайн-бронированием через Bnovo</dd>
+ </div>
+ <div>
+  <dt>Особенность</dt>
+  <dd>Команда глэмпинга сама меняет фотографии, афишу и спецпредложения к каждому сезону</dd>
+ </div>
+</dl>
 <section id="vt-story">
 <div>
 <h2>От лендинга<br>до сервиса</h2>
@@ -174,7 +196,7 @@ $related_ids = get_posts(
 <?php endif; ?>
 </div>
  <section class="wrap" aria-label="Подход к работе">
-  <article class="specialty" aria-labelledby="specialty-title">
+  <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Такая же проработка<br>для вашего сайта</h3>
    </div>
    <div class="specialty-copy">

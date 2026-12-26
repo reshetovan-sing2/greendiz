@@ -16,20 +16,19 @@ $related_ids = get_posts(
 ?>
 <main class="vdoh-case">
  <section class="wrap case-hero" aria-labelledby="case-title">
-  <div class="case-crumb">
-   <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg aria-hidden="true"><use href="#chevron"/></svg>
-    <span>Все проекты</span></a>
-   <div class="case-crumb-meta">
-    <span class="case-type">Веб-приложение</span>
-    <span class="case-type">2026</span>
-   </div>
-  </div>
-
   <div class="cover">
    <div class="case-hero-head">
-    <div>
+    <div class="case-heading">
+     <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>">
+      <svg aria-hidden="true"><use href="#chevron"/></svg>
+      <span>Все проекты</span>
+     </a>
      <h1 id="case-title">Вдох</h1>
      <span class="case-hero-note">здесь можно не торопиться</span>
+     <div class="case-tags">
+      <span>Веб-приложение</span>
+      <span>2026</span>
+     </div>
     </div>
     <p class="case-hero-lead">Сервис для спокойной самопомощи, который открывается прямо в браузере телефона: дыхание, короткие практики, тесты в формате диалога и зарядка с котом — без скачивания и регистрации.</p>
     <div class="case-hero-actions">
@@ -121,7 +120,8 @@ $related_ids = get_posts(
      <button type="button" id="reel-toggle" class="case-reel-btn" aria-pressed="false">Пауза</button>
     </div>
    </div>
-  </div><dl class="vdoh-facts">
+  </div>
+  <dl class="case-summary">
    <div>
     <dt>Что сделано</dt>
     <dd>Идея, структура, тексты, иллюстрации, дизайн и сборка</dd>
@@ -133,10 +133,6 @@ $related_ids = get_posts(
    <div>
     <dt>Особенность</dt>
     <dd>Работает без регистрации, можно сохранить на экран телефона</dd>
-   </div>
-   <div>
-    <dt>Проект в сети</dt>
-    <dd><a class="case-ext-link" href="<?php echo esc_url( $vdoh_url ); ?>" target="_blank" rel="noopener noreferrer">vdoh-s-kotom.ru<svg aria-hidden="true"><use href="#diagonal"/></svg></a></dd>
    </div>
   </dl>
 
@@ -491,7 +487,7 @@ $related_ids = get_posts(
  </section>
 
  <section class="wrap" aria-label="Подход к работе">
-  <article class="specialty" aria-labelledby="specialty-title">
+  <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Такая же проработка<br>для вашего сайта</h3>
    </div>
    <div class="specialty-copy">

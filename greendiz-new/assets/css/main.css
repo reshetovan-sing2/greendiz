@@ -3084,6 +3084,48 @@ footer.footer-404{
  }
 }
 
+/* Shared navigation and project details for custom case covers */
+.case-heading .case-back{
+ display:inline-flex;align-items:center;gap:.45em;min-height:36px;
+ margin-bottom:clamp(8px,1.25cqw,20px);
+ font-size:clamp(.96rem,1.15vw,1.15rem);letter-spacing:-.03em;color:inherit;
+}
+.case-heading .case-back svg{width:1.05em;height:1.05em;transform:rotate(180deg);transition:transform .2s}
+@media(hover:hover){
+ .case-heading .case-back:hover{color:var(--rust)}
+ .case-heading .case-back:hover svg{transform:rotate(180deg) translateX(3px)}
+}
+.case-heading .case-tags{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:clamp(14px,1.6cqw,24px)}
+.case-heading .case-tags span{
+ padding:.5em .95em;border-radius:99em;background:var(--tag-bg,#e7e2d8);color:var(--tag-ink,#504e49);
+ font-size:clamp(.8rem,1cqw,.96rem);line-height:1.2;letter-spacing:-.02em;
+}
+.case-summary{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px);
+ margin:clamp(28px,3.4vw,52px) 0 0;padding-top:clamp(18px,2vw,26px);
+ border-top:1px solid var(--line);
+}
+.case-summary dt{font-size:clamp(.82rem,.96cqw,.96rem);letter-spacing:-.015em;color:var(--summary-label,#6c6962);margin-bottom:.38em}
+.case-summary dd{margin:0;font-size:clamp(.96rem,1.16cqw,1.16rem);line-height:1.36;letter-spacing:-.025em}
+@media(max-width:740px){
+ .case-summary{grid-template-columns:1fr}
+}
+
+.specialty.case-specialty{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+ padding:4.4cqw;gap:3cqw 5cqw;
+}
+.case-specialty .specialty-heading,.case-specialty .pill{margin:0}
+.case-specialty #specialty-title{max-width:none;font-size:4.08cqw;line-height:1.05;letter-spacing:-.061em;text-wrap:initial}
+.case-specialty .specialty-copy{padding:0;align-self:start;font-size:clamp(16px,1.46cqw,24px);line-height:1.42}
+.case-specialty .specialty-copy ul{margin-top:1.15em;gap:.65em;font-size:.95em}
+.case-specialty .pill{align-items:center}
+@media(max-width:850px){
+ .specialty.case-specialty{grid-template-columns:1fr;grid-template-areas:"title" "copy" "action";grid-template-rows:auto;gap:22px;padding:6cqw}
+ .case-specialty #specialty-title{font-size:8.2cqw}
+ .case-specialty .pill{min-height:46px}
+}
+
 /* Universal case study template (case.html) */
 #case-page{
  padding-bottom:clamp(76px,7.5vw,130px);

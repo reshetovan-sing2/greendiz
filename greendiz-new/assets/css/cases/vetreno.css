@@ -1,6 +1,7 @@
-.vetreno-case{background:#f7f9fa;--navy:#153457;--sky:#d5edf5;--orange:#f57e14}
+body:has(> .vetreno-case){background:#f7f9fa}
+.vetreno-case{background:#f7f9fa;--tag-bg:var(--sky);--tag-ink:var(--navy);--summary-label:#405d71;--navy:#153457;--sky:#d5edf5;--orange:#f57e14}
 .vt{color:#152e46;font-size:clamp(16px,1.48vw,23px);line-height:1.44;letter-spacing:-.028em;--rule:1px solid #152e4638}
-.vt .line,.vt .who{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.vt .who{display:flex;align-items:center;justify-content:space-between;gap:1em}
 .vt small{font-size:clamp(13px,1.12vw,18px);letter-spacing:-.01em}
 .vt .vt-stage{overflow:visible;position:relative;aspect-ratio:1.48}
 .vt .vt-stage img:first-child{width:86%;left:1%;top:7%;border-radius:.7vw}
@@ -39,7 +40,6 @@
 .vt i{font:inherit;color:inherit;letter-spacing:inherit}
 .vt h3{font-size:clamp(23px,2.4vw,40px);line-height:1.14;letter-spacing:-.045em}
 .vt .season-intro{display:grid;grid-template-columns:1.12fr 1fr;align-items:end;gap:5%}
-.vt .line{padding:1.5em 0;flex-wrap:wrap}
 .vt img{display:block;width:100%}
 .vt section,.vt aside{margin:clamp(65px,8vw,135px) 0}
 .vt .season-intro{align-items:start}
@@ -51,22 +51,20 @@
 .vt .blue{overflow:hidden;padding-bottom:0}
 .vt .blue .phone{margin-bottom:-29%;align-self:start}
 .vt .blue .copy{padding-bottom:15%}
-.vt blockquote{font-size:clamp(26px,3.2vw,52px);letter-spacing:-.04em;line-height:1.23;max-width:29em}
-.vt .who{margin-top:2em;justify-content:flex-start}
+.vt blockquote{font-size:clamp(20px,1.85vw,30px);letter-spacing:-.03em;line-height:1.36;max-width:34em}
+.vt .who{margin-top:1.35em;justify-content:flex-start}
 .vt .who img{width:3.2em;border-radius:50%}
-.vt aside{padding-left:9%;position:relative}
-.vt aside>i{font-size:9vw;position:absolute;left:0;top:-.4em}
-.vt .crumb,.vt .links{display:flex;justify-content:space-between;align-items:center;gap:1em}
-.vt .crumb{padding:1.4em 0;font-size:.86em}
-.vt .crumb small{font-size:.93em}
-.vt .crumb a,.vt .links a{text-decoration:none}
-.vt .vt-intro{display:grid;grid-template-columns:36% 60%;gap:4%;align-items:center}
-.vt .vt-intro h1{font-size:min(7.3vw,115px);margin-bottom:.3em}
+.vt aside{max-width:1120px;margin-inline:auto;padding-left:clamp(60px,6vw,90px);position:relative}
+.vt aside>i{font-size:clamp(76px,7vw,108px);position:absolute;left:0;top:-.34em}
+.vt .links{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.vt .links a{text-decoration:none}
+.vt .vt-intro{padding-top:clamp(10px,1.5vw,24px);display:grid;grid-template-columns:36% 60%;gap:4%;align-items:center}
+.vt .vt-intro h1{font-size:min(7.3vw,115px);margin-bottom:0}
+.vt .case-heading{margin-bottom:clamp(16px,1.8cqw,28px)}
 .vt .vt-intro p{font-size:clamp(16px,1.42vw,23px)}
 .vt .links{justify-content:start;font-size:.83em;margin-top:2em;flex-wrap:wrap}
 .vt .links a:first-child{background:#153457;color:white;padding:.8em 1.2em;border-radius:3em}
 .vt .vt-stage img{position:absolute;box-shadow:0 12px 26px #15345738}
-.vt .line{margin-top:1.5em;border-block:var(--rule)}
 .vt .facts{display:flex;gap:2em;font-size:clamp(12px,1vw,16px);margin-top:1.7em}
 .vt .facts strong{display:block;font-size:2.4em;font-weight:400;letter-spacing:-.065em}
 .vt #vt-story{display:grid;grid-template-columns:1fr 1.12fr;gap:8%;align-items:center;background:#153457;color:#ffffff;border-radius:2.3vw;padding:5%;margin-top:4vw}
@@ -146,7 +144,6 @@
 
 @media (max-width:740px){
 .vt .season-intro,.vt .show{grid-template-columns:1fr;gap:1.5em}
-.vt .line{gap:.6em}
 .vt .show{padding:8%;border-radius:5vw}
 .vt .show .copy{grid-row:1}
 .vt .phone{width:78%;max-width:290px}
@@ -158,14 +155,12 @@
 .vt .vt-intro h1{font-size:14vw}
 .vt .vt-intro p{font-size:16px}
 .vt .links{margin:1em 0}
-.vt .crumb{font-size:12px}
 .vt .seasonbody{border-radius:5vw}
 .vt .vt-stage img+img{border-width:3px}
 .vt .rooms h2{font-size:40px}
 .vt .carousel{margin-top:1.4em}
 .vt .questions{margin-top:1em}
 .vt .leisure .track{width:min(52%,26svh)}
-.vt .line{margin-top:1em}
 .vt .vt-intro .links{font-size:14px}
 .vt .calendar{font-size:14px}
 .vt .calendar label{gap:.25em}
