@@ -406,6 +406,7 @@ li:nth-child(4) .pair{background:#d6def8}
 #viewer button{color:white;border:1px solid #ffffff80;background:none;width:42px;height:42px;border-radius:50%;font-size:23px;cursor:pointer}
 html:has(#viewer[open]){overflow:hidden}
 @media(min-width:801px){
+ #approach .stories .pair{grid-template-columns:repeat(2,clamp(36.9%,30.9svh,37.72%))}
  .cover .case-hero-stage{
   /* Keep 90–92% of the original 55 × 49 composition. */
   width:clamp(90%,74svh,92%);height:auto;aspect-ratio:55/49;justify-self:center;
