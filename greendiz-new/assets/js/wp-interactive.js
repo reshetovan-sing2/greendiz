@@ -3,6 +3,33 @@
 (function () {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const contact = document.getElementById('project-contact');
+  if (contact && contact.showModal) {
+    const contactsUrl = new URL(contact.dataset.contactUrl, document.baseURI);
+    const isContactLink = (link) => {
+      if (link.origin !== location.origin || link.hasAttribute('download')) return false;
+      if (link.hash === '#contacts') return true;
+      return link.pathname.replace(/\/$/, '') === contactsUrl.pathname.replace(/\/$/, '')
+        && link.search === contactsUrl.search && !link.hash;
+    };
+
+    document.querySelectorAll('a[href]').forEach((link) => {
+      if (!isContactLink(link)) return;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', contact.id);
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        contact.showModal();
+        contact.scrollTop = 0;
+      });
+    });
+    contact.querySelector('button').addEventListener('click', () => contact.close());
+    contact.addEventListener('click', (event) => {
+      if (event.target === contact) contact.close();
+    });
+  }
+
   function pluralize(count, one, few, many) {
     const n = Math.abs(count) % 100;
     const n1 = n % 10;

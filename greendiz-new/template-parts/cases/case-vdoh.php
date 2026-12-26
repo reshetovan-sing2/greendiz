@@ -31,7 +31,11 @@ $related_ids = get_posts(
      <h1 id="case-title">Вдох</h1>
      <span class="case-hero-note">здесь можно не торопиться</span>
     </div>
-    <p class="case-hero-lead">Сервис для спокойной самопомощи, который открывается прямо в браузере телефона: дыхание, короткие практики, тесты в формате диалога и зарядка с котом — без скачивания и регистрации.</p><a class="try" href="<?php echo esc_url( $vdoh_url ); ?>" target="_blank" rel="noopener noreferrer">Открыть «Вдох» ↗</a>
+    <p class="case-hero-lead">Сервис для спокойной самопомощи, который открывается прямо в браузере телефона: дыхание, короткие практики, тесты в формате диалога и зарядка с котом — без скачивания и регистрации.</p>
+    <div class="case-hero-actions">
+     <a class="try" href="#task">Смотреть подробности</a>
+     <a class="case-ext-link" href="<?php echo esc_url( $vdoh_url ); ?>" target="_blank" rel="noopener noreferrer">Открыть «Вдох»<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </div>
    </div>
 
    <div class="case-hero-stage" aria-label="Визуальная презентация экранов приложения Вдох">

@@ -365,6 +365,8 @@
 .cover .case-hero-head{display:flex;flex-direction:column;align-items:start;gap:2.7cqw}
 .cover h1{font-size:11.5cqw}
 .cover .case-hero-note{font-size:3.25cqw;transform:rotate(-3deg)}
+.case-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 1.25em}
+.case-hero-actions .case-ext-link{font-size:.92em;min-height:44px}
 .try{background:var(--blue);color:white;padding:.9em 1.5em;border-radius:99px}
 .try:hover{background:var(--ink)}
 .cover .case-hero-stage{margin:0;background:#c5d2fc;isolation:isolate;padding:0;height:49cqw}
@@ -447,10 +449,7 @@ html:has(#viewer[open]){overflow:hidden}
 .specialty-heading,.specialty .pill{margin:0}
 .specialty #specialty-title{max-width:none;font-size:4.08cqw;line-height:1.05;letter-spacing:-.061em;text-wrap:initial}
 .specialty-copy{padding:0;align-self:start;font-size:clamp(16px,1.46cqw,24px);line-height:1.42}
-.specialty-copy ul{margin-top:1.15em;gap:0;font-size:.9em}
-.specialty-copy li{border-top:1px solid #ffffff50;padding:.65em 0}
-.specialty-copy li:last-child{padding-bottom:0}
-.specialty-copy li:before{display:none}
+.specialty-copy ul{margin-top:1.15em;gap:.65em;font-size:.95em}
 .specialty .pill{align-items:center}
 @media(max-width:850px){
 .case-dark-reel{grid-template-columns:1fr;gap:20px;padding:clamp(18px,5cqw,34px)}

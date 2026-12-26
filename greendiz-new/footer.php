@@ -81,6 +81,33 @@ $current_year  = (string) gmdate( 'Y' );
  </div>
 </footer>
 
+<?php $prompts = greendiz_contact_prompts( greendiz_get_page_id_by_template( 'page-contact.php' ) ); ?>
+<dialog id="project-contact" aria-labelledby="project-contact-title" data-contact-url="<?php echo esc_url( $contacts_url ); ?>">
+ <div class="project-contact-body">
+  <button type="button" class="circle" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="project-contact-title">Обсудить проект</h2>
+  <div class="project-channels">
+   <?php if ( ! empty( $settings['telegram_url'] ) ) : ?>
+    <a class="pill" href="<?php echo $telegram_href; ?>" target="_blank" rel="noopener noreferrer">Telegram<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   <?php endif; ?>
+   <?php if ( ! empty( $settings['max_url'] ) ) : ?>
+    <a class="pill" href="<?php echo $max_href; ?>" target="_blank" rel="noopener noreferrer">MAX<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   <?php endif; ?>
+   <?php if ( ! empty( $settings['email'] ) ) : ?>
+    <a class="project-email" href="<?php echo $email_href; ?>"><?php echo esc_html( $settings['email'] ); ?></a>
+   <?php endif; ?>
+  </div>
+  <?php if ( $prompts ) : ?>
+   <h3>Что написать в первом сообщении</h3>
+   <ul>
+    <?php foreach ( $prompts as $prompt ) : ?>
+     <li><?php echo esc_html( $prompt ); ?></li>
+    <?php endforeach; ?>
+   </ul>
+  <?php endif; ?>
+ </div>
+</dialog>
+
 <dialog id="cookies" aria-labelledby="cookie-title">
  <button type="button" class="close circle" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
  <h2 id="cookie-title">Настройки cookie</h2>

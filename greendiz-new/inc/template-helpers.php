@@ -1098,3 +1098,16 @@ function greendiz_get_price_faq( int $page_id ): array {
 	return $items;
 }
 
+
+function greendiz_contact_prompts( int $page_id ): array {
+	$what_raw = (string) greendiz_field(
+		'contact_what_to_write',
+		$page_id,
+		"Чем вы занимаетесь и кто ваши клиенты\nКакую задачу должен решать сайт — запись, заказы, заявки или презентация\nСсылку на текущий сайт или примеры, если они есть"
+	);
+	return array_values(
+		array_filter(
+			array_map( 'trim', preg_split( '/\r\n|\r|\n/', $what_raw ) ?: array() )
+		)
+	);
+}

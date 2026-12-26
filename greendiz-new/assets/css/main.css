@@ -3821,3 +3821,19 @@ footer.footer-404{
 /* WordPress-specific utilities */
 .availability.is-busy:before{background:#b86b24}
 .case-narrative-block p+p{margin-top:.85em}
+
+#project-contact{width:min(36rem,92vw);overflow-wrap:anywhere}
+.project-contact-body{padding:clamp(22px,5vw,44px)}
+#project-contact .circle{position:absolute;right:16px;top:16px;width:44px}
+#project-contact h2{margin:0 44px 24px 0;font-size:clamp(2rem,7vw,2.75rem);letter-spacing:-.06em}
+.project-channels{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:32px}
+.project-channels .pill{flex:1;background:var(--blue);padding:.85em 1em}
+.project-channels svg{width:1em;height:1em}
+.project-email{flex-basis:100%;text-align:center;padding:8px 0;text-decoration:underline;text-underline-offset:.24em}
+#project-contact h3{font-size:1.18em;line-height:1.2;letter-spacing:-.04em}
+#project-contact ul{margin:14px 0 0;padding-left:1.15em;display:grid;gap:.55em;line-height:1.35}
+#project-contact li::marker{color:var(--blue)}
+@media(hover:hover){
+ .project-channels .pill:hover{background:var(--ink)}
+ .project-email:hover{color:var(--rust)}
+}

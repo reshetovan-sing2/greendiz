@@ -19,16 +19,7 @@ $lead          = (string) greendiz_field( 'contact_lead', $page_id, 'Напиш�
 $schedule      = (string) greendiz_field( 'contact_schedule', $page_id, 'Пн–Пт, 10:00–19:00 МСК' );
 $geography     = (string) greendiz_field( 'contact_geography', $page_id, 'Удалённо по всему миру' );
 $author_role   = (string) greendiz_field( 'contact_author_role', $page_id, 'Веб-дизайнер и разработчик · с 2013 года' );
-$what_raw      = (string) greendiz_field(
-	'contact_what_to_write',
-	$page_id,
-	"Чем вы занимаетесь и кто ваши клиенты\nКакую задачу должен решать сайт — запись, заказы, заявки или презентация\nСсылку на текущий сайт или примеры, если они есть"
-);
-$what_items    = array_values(
-	array_filter(
-		array_map( 'trim', preg_split( '/\r\n|\r|\n/', $what_raw ) ?: array() )
-	)
-);
+$what_items    = greendiz_contact_prompts( $page_id );
 $author_note   = (string) greendiz_field( 'contact_author_note', $page_id, 'Идеальное ТЗ не нужно — достаточно пары абзацев своими словами.' );
 $steps_heading = (string) greendiz_field( 'contact_steps_heading', $page_id, 'Как проходит первый шаг' );
 $steps_note    = (string) greendiz_field( 'contact_steps_note', $page_id, 'спокойно и по делу' );
