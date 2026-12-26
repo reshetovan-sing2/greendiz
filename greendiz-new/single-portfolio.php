@@ -21,9 +21,13 @@ if ( '' === $selected_tpl ) {
 }
 
 $case_slug = get_post_field( 'post_name', $case_id );
-$bundled_cases = array( 'vdoh', 'vetreno' );
+$bundled_cases = array( 'vdoh', 'vetreno', 'valuer' );
 if ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) {
 	$selected_tpl = $case_slug;
+}
+
+if ( 'my-valuer-ru' === $selected_tpl || ( '' === $selected_tpl && 'my-valuer-ru' === $case_slug ) ) {
+	$selected_tpl = 'valuer';
 }
 
 if ( in_array( $selected_tpl, $bundled_cases, true ) ) {
