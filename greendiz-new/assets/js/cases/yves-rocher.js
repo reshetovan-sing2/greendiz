@@ -221,6 +221,7 @@
   if (!dialog.showModal) return;
   const links = [...root.querySelectorAll('.yr-mail')];
   const read = root.querySelector('.yr-read');
+  const message = dialog.querySelector('.yr-message');
   let selected;
   function select(link) {
    selected?.removeAttribute('aria-current');
@@ -232,9 +233,9 @@
    const img = selected.querySelector('img').cloneNode();
    img.loading = 'eager';
    dialog.querySelector('strong').textContent = img.alt;
-   dialog.querySelector('div').replaceChildren(img);
+   message.replaceChildren(img);
    dialog.showModal();
-   dialog.scrollTop = 0;
+   message.scrollTop = 0;
   }
   links.forEach(link => {
    link.addEventListener('click', event => {

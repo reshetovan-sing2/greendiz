@@ -9,7 +9,7 @@ $yr_pages = array(
 	'summary-4'  => 'Две линии ухода за лицом',
 	'cat-7-7'    => 'Уход за телом и макияж',
 	'kaz-1-2'    => 'Очищение и увлажнение',
-	'kaz-3-4'    => 'Уход за кожей лица',
+	'kaz-4-3'    => 'Уход за кожей лица',
 	'kaz-5-6'    => 'Коллекция ароматов',
 	'cat-7-8'    => 'Наборы и новогодние подарки',
 	'r-brn1ac-4' => 'Акционные предложения',
@@ -69,7 +69,7 @@ if ( ! $yr_review ) {
    <div class="yr-print" role="group" aria-label="Избранные развороты каталогов Yves Rocher">
     <div class="yr-desk">
      <div class="yr-stack" aria-hidden="true">
-      <?php foreach ( array( 'spring', 'sky', '01' ) as $yr_cover ) : ?>
+      <?php foreach ( array( 'privee-cover', 'sky', '01' ) as $yr_cover ) : ?>
        <img loading="lazy" src="<?php echo esc_url( $yr_base . $yr_cover . '.webp' ); ?>" alt="">
       <?php endforeach; ?>
      </div>
@@ -99,7 +99,7 @@ if ( ! $yr_review ) {
    </div>
    <div class="yr-bridge">
     <img class="yr-web" loading="lazy" width="1418" height="1226" src="<?php echo esc_url( $yr_base . 'club.webp' ); ?>" alt="Лендинг Privée с промокодом, навигацией по акциям и ссылкой на электронный каталог">
-    <img class="yr-paper" loading="lazy" width="740" height="945" src="<?php echo esc_url( $yr_base . 'spring.webp' ); ?>" alt="Обложка весеннего каталога с тем же портретом">
+    <img class="yr-paper" loading="lazy" width="960" height="1227" src="<?php echo esc_url( $yr_base . 'privee-cover.webp' ); ?>" alt="Обложка весеннего каталога с тем же портретом">
    </div>
    <div class="yr-gifts">
     <div class="yr-copy">
@@ -123,12 +123,12 @@ if ( ! $yr_review ) {
    <div class="yr-adapt">
     <div class="yr-heading">
      <h3>Клуб в телефоне</h3>
-     <p>По данным аналитики, около 80% просмотров приходилось на телефоны. В мобильной версии я вынесла навигацию по акциям в начало страницы, показала, как растёт скидка, и разместила кнопку копирования рядом с промокодом.</p>
+     <p>По данным аналитики, около 80% просмотров приходилось на телефоны. На первом экране я разместила промокод, а для каждой акции показала, как получить скидку или товар в подарок.</p>
     </div>
     <div class="yr-screens" role="group" aria-label="Экраны мобильной версии" tabindex="0">
-     <img loading="lazy" src="<?php echo esc_url( $yr_base . 'phone-menu.webp' ); ?>" width="542" height="1090" alt="Меню акций и ссылка на электронный каталог">
+     <img loading="lazy" src="<?php echo esc_url( $yr_base . 'phone-privee.webp' ); ?>" width="542" height="1090" alt="Первый экран клуба Privée со скидкой 30% по промокоду">
      <img loading="lazy" src="<?php echo esc_url( $yr_base . 'phone-offer.webp' ); ?>" width="542" height="1090" alt="Как меняется скидка с каждым товаром">
-     <img loading="lazy" src="<?php echo esc_url( $yr_base . 'phone-code.webp' ); ?>" width="542" height="1090" alt="Условия получения подарка и кнопка копирования промокода">
+     <img loading="lazy" src="<?php echo esc_url( $yr_base . 'phone-summer.webp' ); ?>" width="542" height="1090" alt="Акция «Хиты лета» — третий товар в подарок">
     </div>
    </div>
   </section>
@@ -153,7 +153,7 @@ if ( ! $yr_review ) {
      <strong id="yr-subject"></strong>
      <button type="submit" class="circle" aria-label="Закрыть письмо" autofocus>×</button>
     </form>
-    <div></div>
+    <div class="yr-message" tabindex="0" role="region" aria-label="Содержимое письма"></div>
    </dialog>
   </section>
 
