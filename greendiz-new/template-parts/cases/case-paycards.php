@@ -31,7 +31,7 @@ $pc_slides = array(
     <a class="pill" href="#pc-web">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
    </div>
    <div class="pc-photo">
-    <img src="<?php echo esc_url( $pc_base . 'cover.webp' ); ?>" alt="Оранжевая карта с изображением бегущей лошади в руке" width="1402" height="1122" fetchpriority="high">
+    <img src="<?php echo esc_url( $pc_base . 'cover.webp' ); ?>" alt="Оранжевая карта с изображением бегущей лошади в рамке сканера" width="1250" height="795" fetchpriority="high">
     <div class="pc-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
     <div class="pc-result" id="pc-result" hidden>
      <span>Номер карты<strong>•••• &nbsp;•••• &nbsp;•••• &nbsp;3772</strong></span>
@@ -51,8 +51,8 @@ $pc_slides = array(
   </dl>
   <section id="pc-web" class="pc-section" aria-labelledby="pc-web-title">
    <div class="pc-intro">
-    <h2 id="pc-web-title">От логотипа<br>к сканеру</h2>
-    <p>Я разработала логотип Pay.Cards. В нём слово Cards обведено контуром банковской карты. На первом экране лендинга этот контур стал рамкой сканера, а в приложении подсказывает, как расположить карту перед камерой.</p>
+    <h2 id="pc-web-title">16 цифр или<br>один клик?</h2>
+    <p>Сколько времени займёт оплата, если убрать ручной ввод? На первом экране лендинга я предложила посетителям проверить это самим — отсканировать тестовую карту и пройти весь путь до оплаты. Основой для рамки сканера стал контур карты из логотипа, который я разработала для Pay.Cards. На сайте рамка привлекает внимание к демоверсии, а в приложении подсказывает, куда навести камеру.</p>
    </div>
    <div class="pc-devices" data-pc-gallery="Лендинг">
     <a href="<?php echo esc_url( $pc_base . 'desktop.webp' ); ?>"><img src="<?php echo esc_url( $pc_base . 'desktop.webp' ); ?>" alt="Лендинг Pay.Cards на компьютере" width="1920" height="1080" loading="lazy"></a>

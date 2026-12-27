@@ -43,15 +43,30 @@ body:has(> .paycards-case) { background: #f6f5f1 }
   container-type: inline-size;
   border-radius: var(--card-radius);
   overflow: hidden;
-  background: #858583;
+  background: #141415;
+  aspect-ratio: 1.2;
   isolation: isolate;
 }
 .paycards-case .pc-photo img {
-  transform: scale(1.21);
-  transform-origin: 45% 36%;
+  position: absolute;
+  width: 67.2%;
+  left: 16.4%;
+  top: 42%;
+  transform: translateY(-50%) perspective(96cqw) rotateZ(-13deg) rotateY(-13deg) rotateX(9deg);
+  filter: drop-shadow(0 2.4cqw 2.4cqw #0007);
 }
+.paycards-case .pc-photo.is-scanned img { opacity: 0 }
 .paycards-case .pc-frame,
-.paycards-case .pc-result { position: absolute; inset: 12% 28% 40% 18% }
+.paycards-case .pc-result { position: absolute; inset: 8.5% 10% 24.5% }
+.paycards-case .pc-frame::before {
+  content: "";
+  position: absolute;
+  inset: 18% 0;
+  opacity: .32;
+  background:
+    repeating-linear-gradient(white 0 1px, transparent 1px 6.25%) left / 1.1% 100% no-repeat,
+    repeating-linear-gradient(white 0 1px, transparent 1px 6.25%) right / 1.1% 100% no-repeat;
+}
 .paycards-case .pc-frame i {
   position: absolute;
   width: 8%;
@@ -66,10 +81,12 @@ body:has(> .paycards-case) { background: #f6f5f1 }
 .paycards-case .pc-scan {
   display: flex;
   position: absolute;
-  bottom: 6%;
-  left: 5%;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   gap: .67em;
-  padding: .93em 1.28em;
+  padding: .72em 1.18em;
   border-radius: 4em;
   align-items: center;
   font-size: clamp(14px, 2.52cqw, 21px);
@@ -80,12 +97,12 @@ body:has(> .paycards-case) { background: #f6f5f1 }
 .paycards-case .pc-frame b {
   position: absolute;
   inset-inline: -3%;
-  top: 1%;
+  top: 59%;
   height: 2px;
-  background: white;
-  box-shadow: 0 0 10px 3px #ff6633;
-  opacity: 0;
+  background: linear-gradient(90deg, transparent, #ff683b 12%, #fff4b6 32%, #ffd6a1 68%, #ff6c3e 85%, transparent);
+  filter: drop-shadow(0 0 5px #fa4411);
 }
+.paycards-case .is-scanned .pc-frame b { opacity: 0 }
 .paycards-case .pc-result {
   display: grid;
   align-content: center;
@@ -273,9 +290,12 @@ html:has(.paycards-case .pc-viewer[open]) { overflow: hidden }
   .paycards-case .pc-jumps button:hover { border-bottom-color: #0007 }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .paycards-case .pc-photo.is-scanned img { transition: opacity .25s .69s }
+  .paycards-case .pc-photo:not(.is-scanned) .pc-frame b { animation: pc-sweep 4.8s ease-in-out }
+  @keyframes pc-sweep { 0%, 100% { top: 59% } 50% { top: 30% } }
   .paycards-case .is-scanned .pc-frame b { animation: pc-read .85s ease both }
   .paycards-case .is-scanned .pc-result { animation: pc-details .28s .72s both }
-  @keyframes pc-read { 0% { opacity: 0 } 15%,80% { opacity: 1 } 100% { top: 98%; opacity: 0 } }
+  @keyframes pc-read { 0% { top: 1%; opacity: 0 } 15%,80% { opacity: 1 } 100% { top: 98%; opacity: 0 } }
   @keyframes pc-details { from { opacity: 0; transform: translateY(5%) } to { opacity: 1; transform: none } }
 }
 @media (min-width: 1150px) {
@@ -286,7 +306,6 @@ html:has(.paycards-case .pc-viewer[open]) { overflow: hidden }
   .paycards-case .pc-jumps { font-size: 15px }
 }
 @media (max-width: 740px) {
-  .paycards-case .pc-photo.is-scanned :is(.pc-frame, .pc-result) { inset: 8% 18% 32% 12% }
   .paycards-case .pc-cover, .paycards-case .pc-intro, .paycards-case .pc-slides { grid-template-columns: 1fr; gap: 22px }
   .paycards-case .pc-cover { margin-top: 6px }
   .paycards-case .case-heading h1 { font-size: min(19cqw, 102px) }
