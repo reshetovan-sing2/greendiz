@@ -6,89 +6,167 @@
  const mobile = matchMedia('(max-width:740px)');
  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 
+ // Project a curved sheet in strips. Only the two adjacent spreads participate.
+ function curl(canvas, current, target, direction, single) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.round(canvas.parentElement.clientWidth * ratio / (single ? 1 : 2));
+  if (!width) return;
+  const height = Math.round(width * 1226 / 960);
+  const pad = Math.round(height * .07);
+  canvas.width = width * (single ? 1 : 2);
+  canvas.height = height + pad * 2;
+
+  function half(view, side) {
+   const img = view.img;
+   const full = view.position === 'spread';
+   const right = single ? view.right : side > 0;
+   const w = full ? img.naturalWidth / 2 : img.naturalWidth;
+   return { img, w, x: full && right ? w : 0 };
+  }
+  function origin(view) {
+   if (single) return direction > 0 ? 0 : width;
+   if (view.position === 'front') return width / 2;
+   if (view.position === 'back') return width * 1.5;
+   return width;
+  }
+  function flat(view, side, spine) {
+   if (!single && view.position !== 'spread') return;
+   const {img, x, w} = half(view, side);
+   ctx.drawImage(img, x, 0, w, img.naturalHeight, spine + (side < 0 ? -width : 0), pad, width, height);
+  }
+  const face = half(current, direction);
+  const reverse = half(target, -direction);
+  const steps = Math.min(160, Math.ceil(width / 4));
+
+  function draw(t) {
+   const spine = origin(current) * (1 - t) + origin(target) * t;
+   ctx.clearRect(0, 0, canvas.width, canvas.height);
+   if (!single) flat(current, -direction, spine);
+   flat(target, direction, spine);
+   const bend = Math.sin(Math.PI * t);
+   const shadow = ctx.createLinearGradient(spine - width * .5, 0, spine + width * .5, 0);
+   shadow.addColorStop(0, 'transparent');
+   shadow.addColorStop(.5, 'rgba(44,26,19,' + (.12 + bend * .23) + ')');
+   shadow.addColorStop(1, 'transparent');
+   const covers = [current.position, target.position];
+   const left = single ? 0 : spine - (covers.includes('front') ? 0 : width);
+   const right = single ? width : spine + (covers.includes('back') ? 0 : width);
+   ctx.fillStyle = shadow;
+   ctx.fillRect(left, pad, right - left, height);
+
+   let x = spine;
+   let lift = 0;
+   for (let i = 0; i < steps; i++) {
+    const u = (i + .5) / steps;
+    const angle = Math.PI * t + 2.25 * (u - .5) * bend;
+    const slope = Math.cos(angle);
+    const end = x + direction * width * slope / steps;
+    lift += Math.sin(angle) / steps;
+    const back = slope < 0;
+    const surface = back && !single ? reverse : face;
+    const part = (back ? -direction : direction) > 0 ? i : steps - 1 - i;
+    const dst = Math.round(Math.min(x, end));
+    const span = Math.abs(Math.round(end) - Math.round(x));
+    x = end;
+    if (!span) continue;
+    const raised = lift * pad;
+    ctx.drawImage(surface.img, surface.x + surface.w * part / steps, 0,
+     surface.w / steps, surface.img.naturalHeight, dst, pad - raised, span, height + raised * 1.6);
+    const light = Math.sin(angle);
+    ctx.fillStyle = back && single ? 'rgba(255,253,244,.91)' :
+     'rgba(42,28,18,' + (light * light * .26) + ')';
+    ctx.fillRect(dst, pad - raised, span, height + raised * 1.6);
+   }
+  }
+
+  const book = current.img.parentElement;
+  return new Promise(resolve => {
+   const start = performance.now();
+   function frame(now) {
+    const t = Math.max(0, (now - start) / (single ? 510 : 780));
+    if (t >= 1 || reduced.matches || single !== mobile.matches) return resolve();
+    draw(.5 - .5 * Math.cos(t * Math.PI));
+    if (canvas.hidden) {
+     canvas.hidden = false;
+     book.hidden = true;
+    }
+    requestAnimationFrame(frame);
+   }
+   requestAnimationFrame(frame);
+  });
+ }
+
  function initBook(print) {
   const desk = print.querySelector('.yr-desk');
   const book = desk.querySelector('.yr-book');
-  const sheets = [...book.children];
-  const pages = [...book.querySelectorAll('.yr-face')];
+  const canvas = desk.querySelector('canvas');
+  const links = [...print.querySelectorAll('.yr-index a')];
   const controls = print.querySelector('.yr-controls');
   const prev = controls.querySelector('[data-prev]');
   const next = controls.querySelector('[data-next]');
   const turn = controls.querySelector('.yr-turn');
-  const last = pages.length - 1;
+  const error = print.querySelector('.yr-error');
+  const last = 2 * links.length - 3;
   let index = 0;
   let busy = false;
   let start = null;
 
-  function load(i) {
-   const img = pages[i].querySelector('img');
-   if (img.dataset.src) {
-    img.src = img.dataset.src;
-    delete img.dataset.src;
-   }
-   img.loading = 'eager';
-   return img;
+  function view(page, img) {
+   return {
+    img,
+    position: !page ? 'front' : page === last ? 'back' : 'spread',
+    right: page > 0 && page % 2 === 0
+   };
   }
 
-  function render(from) {
-   const single = mobile.matches;
-   const spread = Math.ceil(index / 2);
-   const back = index === last;
-   const open = index > 0 && !back;
-   const animate = from !== index && !reduced.matches;
-   book.dataset.position = open ? 'spread' : back ? 'back' : 'front';
+  function render(img) {
+   const state = view(index, img);
+   book.dataset.position = state.position;
+   book.classList.toggle('is-right', state.right);
+   book.replaceChildren(img);
    print.classList.toggle('is-open', index > 0);
-   sheets.forEach((sheet, i) => {
-    const turned = i < spread;
-    sheet.style.setProperty('--order', turned ? i + 1 : sheets.length - i);
-    sheet.classList.toggle('is-turned', turned);
-   });
-   pages.forEach((page, i) => {
-    const visible = i === index || (!single && open && i === index + 1);
-    page.classList.toggle('is-current', i === index);
-    page.setAttribute('aria-hidden', String(!visible));
-    if (visible && i) load(i);
-   });
-   const status = single ? 'Страница ' + (index + 1) + ' из ' + pages.length
-    : 'Разворот ' + spread + ' из ' + (sheets.length - 1);
-   turn.textContent = open ? status + ' →' : back ? 'К обложке' : 'Открыть каталог';
-   turn.setAttribute('aria-label', open ? status + '. Листать дальше' : turn.textContent);
+   const status = mobile.matches ? 'Страница ' + index + ' из ' + (last - 1)
+    : 'Разворот ' + Math.ceil(index / 2) + ' из ' + (links.length - 2);
+   turn.textContent = !index ? 'Открыть каталог' : index === last ? 'К обложке' : status + ' →';
+   turn.setAttribute('aria-label', state.position === 'spread' ? status + '. Листать дальше' : turn.textContent);
    prev.disabled = !index;
-   next.setAttribute('aria-label', back ? 'К обложке' : 'Вперёд');
-
-   if (!animate) return;
-   if (single) {
-    pages[index].animate?.([
-     { opacity: .25, transform: 'translateX(' + (from < index ? '10%' : '-10%') + ')' },
-     { opacity: 1, transform: 'translateX(0)' }
-    ], { duration: 300, easing: 'ease-out' });
-   } else {
-    const moving = sheets[Math.min(spread, Math.ceil(from / 2))];
-    moving.classList.add('is-moving');
-   }
+   next.setAttribute('aria-label', index === last ? 'К обложке' : 'Вперёд');
   }
 
   async function move(direction) {
    if (busy || (!index && direction < 0)) return;
-   const from = index;
    const single = mobile.matches;
    const step = single || !index || (index === 1 && direction < 0) ? 1 : 2;
-   const target = index === last && direction > 0 ? 0 : index + direction * step;
-   const needed = [target];
-   if (!single && target && target < last) needed.push(target + 1);
+   const to = index === last && direction > 0 ? 0 : index + direction * step;
+   const link = links[Math.ceil(to / 2)];
+   const img = new Image();
+   img.alt = link.textContent;
+   img.src = link.href;
    busy = true;
+   error.textContent = '';
    print.classList.add('is-busy');
-   await Promise.all(needed.map(i => load(i).decode?.().catch(() => {})));
-   print.classList.remove('is-busy');
-   if (single === mobile.matches) {
-    index = target;
-    render(from);
-    if (!single && !reduced.matches) {
-     await new Promise(resolve => setTimeout(resolve, 720));
-     sheets.forEach(sheet => sheet.classList.remove('is-moving'));
+   try {
+    await img.decode();
+    if (single !== mobile.matches) return;
+    const old = book.firstElementChild;
+    if (!reduced.matches && old.naturalWidth && !(index === last && !to)) {
+     print.classList.add('is-open');
+     await curl(canvas, view(index, old), view(to, img), direction, single);
     }
+    index = to;
+    if (!mobile.matches && index && index % 2 === 0) index--;
+    render(img);
+   } catch {
+    error.textContent = 'Не удалось открыть страницу. Попробуйте ещё раз.';
+   } finally {
+    book.hidden = false;
+    canvas.hidden = true;
+    print.classList.toggle('is-open', index > 0);
+    print.classList.remove('is-busy');
+    busy = false;
    }
-   busy = false;
   }
 
   prev.addEventListener('click', () => move(-1));
@@ -116,21 +194,22 @@
    start = null;
   }, { passive: false });
   mobile.addEventListener('change', () => {
-   if (!mobile.matches && index && !(index % 2)) index--;
-   render(index);
+   if (!mobile.matches && index && index % 2 === 0) index--;
+   render(book.firstElementChild);
   });
-  render(index);
+  render(book.firstElementChild);
   print.classList.add('is-ready');
+  print.querySelector('.yr-index').hidden = true;
   controls.hidden = false;
  }
 
  function initGifts(section) {
   const choices = section.querySelector('fieldset');
-  const screen = section.querySelector('.yr-gift-screen');
+  const gifts = section.querySelectorAll('.yr-gift-screen img');
   const result = section.querySelector('.yr-result');
   function select() {
    const active = choices.querySelector(':checked');
-   screen.dataset.gift = [...choices.elements].indexOf(active);
+   gifts.forEach((gift, i) => gift.classList.toggle('is-selected', choices.elements[i] === active));
    result.textContent = active.value;
   }
   choices.addEventListener('change', select);
@@ -140,52 +219,54 @@
 
  function initMail(dialog) {
   if (!dialog.showModal) return;
-  root.querySelectorAll('.yr-mail').forEach(link => {
-   link.setAttribute('aria-haspopup', 'dialog');
+  const links = [...root.querySelectorAll('.yr-mail')];
+  const read = root.querySelector('.yr-read');
+  let selected;
+  function select(link) {
+   selected?.removeAttribute('aria-current');
+   selected = link;
+   link.setAttribute('aria-current', 'true');
+   read.setAttribute('aria-label', link.getAttribute('aria-label'));
+  }
+  function open() {
+   const img = selected.querySelector('img').cloneNode();
+   img.loading = 'eager';
+   dialog.querySelector('strong').textContent = img.alt;
+   dialog.querySelector('div').replaceChildren(img);
+   dialog.showModal();
+   dialog.scrollTop = 0;
+  }
+  links.forEach(link => {
    link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const img = link.querySelector('img').cloneNode();
-    img.loading = 'eager';
-    dialog.querySelector('strong').textContent = img.alt;
-    dialog.querySelector('div').replaceChildren(img);
-    dialog.showModal();
-    dialog.scrollTop = 0;
+    if (link === selected) open();
+    else select(link);
    });
   });
+  select(links[1]);
+  read.hidden = false;
+  read.setAttribute('aria-haspopup', 'dialog');
+  read.addEventListener('click', open);
   dialog.addEventListener('click', event => {
    if (event.target === dialog) dialog.close();
   });
  }
 
- function initMotion() {
-  const bridge = root.querySelector('.yr-bridge');
-  const inbox = root.querySelector('.yr-inbox');
-  let pending = false;
-  const clamp = n => Math.max(0, Math.min(1, n));
-  function update() {
-   pending = false;
-   const h = window.innerHeight;
-   const cover = bridge.getBoundingClientRect();
-   const mail = inbox.getBoundingClientRect();
-   const reveal = reduced.matches ? 1 : clamp((.98 * h - cover.top) / Math.min(.52 * h, cover.height));
-   const drift = reduced.matches || mobile.matches ? 0 : clamp((h - mail.top) / (h + mail.height));
-   bridge.style.setProperty('--reveal', reveal);
-   inbox.style.setProperty('--drift', drift);
-  }
-  function queue() {
-   if (pending) return;
-   pending = true;
-   requestAnimationFrame(update);
-  }
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
-  reduced.addEventListener('change', queue);
-  update();
+ function initBridge(bridge) {
+  if (reduced.matches || !window.IntersectionObserver) return;
+  bridge.classList.add('is-waiting');
+  const observer = new IntersectionObserver(([entry]) => {
+   const visible = Math.min(entry.boundingClientRect.height, window.innerHeight);
+   if (entry.intersectionRect.height < visible * .55) return;
+   observer.disconnect();
+   bridge.classList.remove('is-waiting');
+  }, { threshold: Array.from({length: 21}, (_, i) => i / 20) });
+  observer.observe(bridge);
  }
 
  initBook(root.querySelector('.yr-print'));
  initGifts(root.querySelector('.yr-gifts'));
  initMail(root.querySelector('.yr-reader'));
- initMotion();
+ initBridge(root.querySelector('.yr-bridge'));
 })();
