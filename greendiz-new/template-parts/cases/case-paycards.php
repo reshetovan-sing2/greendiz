@@ -2,17 +2,6 @@
 defined( 'ABSPATH' ) || exit;
 
 $pc_base = GREENDIZ_URI . '/assets/images/cases/paycards/';
-$pc_screens = array(
-	0 => 'Сумма заказа',
-	1 => 'Сканирование карты',
-	2 => 'Проверка реквизитов',
-	3 => 'Ввод защитного кода',
-	6 => 'Подтверждение оплаты',
-	7 => 'Обработка платежа',
-	9 => 'Платёж принят. Сохранить карту?',
-	10 => 'Название карты',
-	11 => 'Карта сохранена',
-);
 $pc_slides = array(
 	'Почему неудобно вводить реквизиты вручную',
 	'Как камера считывает данные карты',
@@ -28,20 +17,24 @@ $pc_slides = array(
     <h1 id="pc-title">Pay.Cards</h1>
     <div class="case-tags"><span>Логотип</span><span>Лендинг</span><span>Интерфейс</span><span>Презентация</span></div>
     <p>Оплата картой в мобильном приложении. Наводишь камеру на&nbsp;карту, и реквизиты появляются в&nbsp;форме.</p>
-    <a class="pill" href="#pc-web">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
+    <div class="pc-actions">
+     <a class="pill" href="#pc-web">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
+     <button class="pill pc-scan" type="button" hidden aria-controls="pc-result" aria-expanded="false">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M2 12h20"/></svg>
+     <span>Сканировать карту</span>
+    </button>
+    </div>
    </div>
    <div class="pc-photo">
-    <img src="<?php echo esc_url( $pc_base . 'cover.webp' ); ?>" alt="Оранжевая карта с изображением бегущей лошади в рамке сканера" width="1250" height="795" fetchpriority="high">
+    <button class="pc-target" type="button" aria-label="Сканировать карту" aria-controls="pc-result" aria-expanded="false">
+    <img src="<?php echo esc_url( $pc_base . 'scanner-card.webp' ); ?>" alt="Оранжевая карта с изображением бегущей лошади в рамке сканера" width="1250" height="795" fetchpriority="high">
+    </button>
     <div class="pc-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
     <div class="pc-result" id="pc-result" hidden>
      <span>Номер карты<strong>•••• &nbsp;•••• &nbsp;•••• &nbsp;3772</strong></span>
      <span>Владелец<strong>Alex Morgan</strong></span>
-     <small>Код с оборота карты покупатель вводит сам.</small>
+     <span>Срок действия<strong>08/30</strong></span>
     </div>
-    <button class="pc-scan" type="button" hidden aria-controls="pc-result" aria-expanded="false">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M2 12h20"/></svg>
-     <span>Сканировать карту</span>
-    </button>
    </div>
   </section>
   <dl class="case-summary">
@@ -64,27 +57,14 @@ $pc_slides = array(
   <div class="wrap">
    <div class="pc-intro">
     <h2 id="pc-flow-title">От суммы<br>до оплаты</h2>
-    <p>После сканирования покупатель сверяет данные и вводит защитный код. Я разделила эти шаги, чтобы перед подтверждением можно было ещё раз проверить карту. Сохранить её для следующей покупки приложение предлагает уже после оплаты.</p>
-   </div>
-   <div class="pc-tools" hidden>
-    <div class="pc-jumps" aria-label="Этапы оплаты" role="group">
-     <button type="button" data-pc-step="0">Сумма</button>
-     <button type="button" data-pc-step="1">Сканирование</button>
-     <button type="button" data-pc-step="3">Код</button>
-     <button type="button" data-pc-step="5">Оплата и сохранение</button>
-    </div>
-    <div class="pc-arrows">
-     <button type="button" aria-label="Предыдущий экран" data-pc-prev><svg aria-hidden="true"><use href="#chevron"/></svg></button>
-     <button type="button" aria-label="Следующий экран" data-pc-next><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+    <p>Попробуйте оплатить заказ прямо здесь. В&nbsp;телефоне уже есть тестовая карта, а&nbsp;вместо защитного кода подойдут любые три цифры. Деньги не&nbsp;спишутся.</p>
+    <div class="pc-guide" hidden>
+     <p aria-live="polite"></p>
+     <button type="button" class="pc-reset">Начать заново</button>
     </div>
    </div>
-   <div class="pc-rail" data-pc-gallery="Интерфейс" aria-label="Экраны оплаты" role="group">
-    <?php foreach ( $pc_screens as $pc_index => $pc_caption ) : ?>
-     <a href="<?php echo esc_url( $pc_base . 'screen-' . $pc_index . '.webp' ); ?>">
-      <img src="<?php echo esc_url( $pc_base . 'screen-' . $pc_index . '.webp' ); ?>" alt="<?php echo esc_attr( $pc_caption ); ?>" width="648" height="1323" loading="lazy" decoding="async">
-      <span aria-hidden="true"><?php echo esc_html( $pc_caption ); ?></span>
-     </a>
-    <?php endforeach; ?>
+   <div class="pc-phone" lang="en" role="group" aria-label="Pay.Cards demo">
+    <img src="<?php echo esc_url( $pc_base . 'screen-0.webp' ); ?>" alt="Checkout — $100" width="648" height="1323" loading="lazy">
    </div>
   </div>
  </section>
