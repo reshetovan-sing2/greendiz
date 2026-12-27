@@ -1,0 +1,218 @@
+.md-modal {
+position: fixed;
+top: 0;
+left: 50%;
+width: 800px;
+height: auto;
+z-index: 2000;
+visibility: hidden;
+margin-left: -400px;
+display:none;
+}
+
+.md-show {
+	visibility: visible;
+	display:block
+}
+
+.md-overlay {
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	visibility: hidden;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+	opacity: 0;
+	background: rgba(0, 0, 0, 0.27);
+	-webkit-transition: all 0.3s;
+	-moz-transition: all 0.3s;
+	transition: all 0.3s;
+}
+.md-show ~ .md-overlay {
+	opacity: 1;
+	visibility: visible;
+}
+/* Content styles */
+.md-content {
+color: #666666;
+background: #FFFFFF;
+position: relative;
+border-radius: 3px;
+margin: 0 auto;
+}
+
+.form-header h3 {
+margin: 0 0 10px 0;
+padding: 0;
+text-align: center;
+font-size: 70px;
+font-weight: normal;
+opacity: 1;
+}
+.form-header span {
+margin: 0 0 20px 0;
+display: block;
+font-size: 15px;
+text-align: center;
+}
+.md-content > div {
+padding: 0;
+margin: 0;
+font-weight: normal;
+font-size: 16px;
+}
+.md-content form {
+padding: 0 30px 30px;
+}
+.md-content h4 {
+color: #95c45c;
+text-align: center;
+font-size: 33px;
+margin: 0;
+line-height: 70px;
+}
+.col-2-left {
+width: 350px;
+float: left;
+display: inline-block;
+}
+.col-2-right {
+width: 350px;
+float: right;
+display: inline-block;
+}
+.clear {
+float: none;
+clear: both;
+}
+
+.md-content form p {
+margin: 0 0 5px 0;
+font-size: 0.7em;
+text-align: left;
+padding: 0;
+}
+
+.md-close {
+width: 35px;
+height: 35px;
+display: block;
+position: absolute;
+top: 0;
+right: -38px;
+background: url(../img/close.png) center center no-repeat;
+opacity: 0.7;
+margin: 0;
+}
+.md-content label {
+display: block;
+padding: 10px 0 0;
+color: #B4B4B4;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.md-content input[type="text"] {
+padding: 10px;
+width: 330px;
+border: 1px solid #D8D8D8;
+background: transparent;
+color: #888888;
+font-weight: 300;
+font-size: 16px;
+letter-spacing: 2px;
+}
+textarea.full-input {
+padding: 10px;
+width: 330px;
+border: 1px solid #D8D8D8;
+background: transparent;
+color: #888888;
+font-weight: 300;
+font-size: 16px;
+letter-spacing: 2px;
+overflow: hidden;
+height: 100px;
+max-height: 100px;
+}
+.full-input {
+width: 720px !important;
+}
+.md-content input[type="text"]:focus,.md-content textarea:focus {
+border-color: #95c45c;
+color: #333333;
+}
+.md-content input:focus,.md-content textarea:focus {
+outline: 0;
+}
+
+.register {
+font-size: 18px;
+font-weight: bold;
+padding: 4px;
+width: 100%;
+border: none;
+background: #a3cd73;
+color: #FFFFFF;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-top: 20px;
+}
+.md-content > div ul {
+	margin: 0;
+	padding: 0 0 30px 20px;
+}
+
+.md-content > div ul li {
+	padding: 5px 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Effect 5: fall */
+.md-show.md-effect-5 ~ .md-overlay {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.md-show.md-effect-5 ~ .container {
+	-webkit-filter: blur(8px);
+	-moz-filter: blur(8px);
+	filter: blur(8px);
+}
+
+.md-show.md-effect-5 .md-content {
+	-webkit-transition: all 0.3s ease-in;
+	-moz-transition: all 0.3s ease-in;
+	transition: all 0.3s ease-in;
+	opacity: 1;
+}
+
+
