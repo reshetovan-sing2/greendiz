@@ -21,9 +21,13 @@ if ( '' === $selected_tpl ) {
 }
 
 $case_slug = get_post_field( 'post_name', $case_id );
-$bundled_cases = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress', 'yves-rocher' );
+$bundled_cases = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress', 'yves-rocher', 'paycards' );
 if ( in_array( $case_slug, array( 'paymo', 'redexpress', 'yves-rocher' ), true ) || ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) ) {
 	$selected_tpl = $case_slug;
+}
+
+if ( in_array( $case_slug, array( 'pay-cards', 'paycards' ), true ) || 'pay-cards' === $selected_tpl ) {
+	$selected_tpl = 'paycards';
 }
 
 if ( 'alpuzunkol' === $selected_tpl || ( '' === $selected_tpl && 'alpuzunkol' === $case_slug ) ) {

@@ -1,0 +1,260 @@
+body:has(> .paycards-case) { background: #f6f5f1 }
+.paycards-case {
+  --pc-ink: #141414;
+  --pc-orange: #ff602b;
+  --pc-gap: clamp(64px, 8.2vw, 145px);
+  --tag-bg: #eae8e2;
+  --tag-ink: #3a3736;
+  --summary-label: #65635f;
+  color: var(--pc-ink);
+}
+.paycards-case :where(.pc-photo, .pc-rail, .pc-slides, .pc-devices) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.paycards-case .pc-cover {
+  display: grid;
+  grid-template-columns: 40% 56%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: clamp(20px, 2.4vw, 40px);
+}
+.paycards-case .case-heading h1 {
+  font: 700 8.35cqw/1 Inter, Arial, sans-serif;
+  letter-spacing: -.083em;
+  margin-left: -.055em;
+}
+.paycards-case .case-heading p {
+  font-size: clamp(18px, 1.99cqw, 32px);
+  letter-spacing: -.044em;
+  line-height: 1.31;
+  margin: 1.06em 0 1.36em;
+  max-width: 20em;
+  text-wrap: pretty;
+}
+.paycards-case .case-heading .pill { align-items: center; background: var(--pc-ink) }
+.paycards-case .pc-photo {
+  position: relative;
+  container-type: inline-size;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #858583;
+  isolation: isolate;
+}
+.paycards-case .pc-frame,
+.paycards-case .pc-result { position: absolute; inset: 8% 18% 32% 12% }
+.paycards-case .pc-frame i {
+  position: absolute;
+  width: 8%;
+  aspect-ratio: 1;
+  border: 2px solid white;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 43%;
+}
+.paycards-case .pc-frame i:nth-child(2) { right: 0; transform: rotate(90deg) }
+.paycards-case .pc-frame i:nth-child(3) { bottom: 0; right: 0; transform: rotate(180deg) }
+.paycards-case .pc-frame i:nth-child(4) { bottom: 0; transform: rotate(270deg) }
+.paycards-case .pc-scan {
+  display: flex;
+  position: absolute;
+  bottom: 6%;
+  left: 5%;
+  gap: .67em;
+  padding: .93em 1.28em;
+  border-radius: 4em;
+  align-items: center;
+  font-size: clamp(14px, 2.52cqw, 21px);
+  background: #fff;
+  color: var(--pc-ink);
+  box-shadow: 0 5px 16px #0002;
+}
+.paycards-case .pc-frame b {
+  position: absolute;
+  inset-inline: -3%;
+  top: 1%;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 10px 3px #ff6633;
+  opacity: 0;
+}
+.paycards-case .pc-result {
+  display: grid;
+  align-content: center;
+  gap: 1.4cqw;
+  padding: 0 4.3cqw;
+  border-radius: 2.45cqw;
+  color: #ccc;
+  background: #100f0ef7;
+  font-size: clamp(12px, 2.17cqw, 20px);
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.paycards-case .pc-result strong {
+  color: white;
+  display: block;
+  margin-top: .16em;
+  font-size: 4.15cqw;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+.paycards-case .pc-result small { color: #ff996b; font-size: .96em; margin-top: .4em }
+.paycards-case .pc-photo.is-scanned .pc-frame { z-index: 1; pointer-events: none }
+.paycards-case .pc-section { margin-top: var(--pc-gap) }
+.paycards-case .pc-intro {
+  display: grid;
+  grid-template-columns: 45% 50%;
+  gap: 5%;
+  align-items: start;
+  margin-bottom: clamp(28px, 3.9cqw, 62px);
+}
+.paycards-case .pc-intro h2 {
+  font: 700 clamp(42px, 5.15cqw, 82px)/1.02 Inter, Arial, sans-serif;
+  letter-spacing: -.072em;
+  text-wrap: balance;
+}
+.paycards-case .pc-intro p {
+  font: 400 clamp(17px, 1.58cqw, 25px)/1.44 Inter, Arial, sans-serif;
+  letter-spacing: -.032em;
+  max-width: 31em;
+  text-wrap: pretty;
+}
+.paycards-case .pc-devices {
+  position: relative;
+  padding: 5.5cqw 13cqw 7.8cqw 5.3cqw;
+  background: #e3e2dd;
+  border-radius: var(--card-radius);
+  isolation: isolate;
+}
+.paycards-case .pc-devices a {
+  display: block;
+  overflow: hidden;
+  border-radius: 1.4cqw;
+  box-shadow: 0 1.9cqw 3.5cqw -1.8cqw #1a151050;
+  background: #141414;
+}
+.paycards-case .pc-devices a + a {
+  position: absolute;
+  width: 19.8%;
+  bottom: 5.5%;
+  right: 4.8%;
+  border: .34cqw solid #3c3c3c;
+  border-radius: 2.4cqw;
+  box-shadow: 0 1cqw 2.2cqw #0005;
+}
+.paycards-case [data-pc-gallery] a { cursor: zoom-in }
+.paycards-case .pc-flow { background: var(--pc-orange); padding: clamp(48px, 6vw, 102px) 0 }
+.paycards-case .pc-tools,
+.paycards-case .pc-jumps,
+.paycards-case .pc-arrows,
+.paycards-case .pc-paging { display: flex; align-items: center; gap: .65em }
+.paycards-case .pc-tools {
+  justify-content: space-between;
+  border-top: 1px solid #19181666;
+  padding: 1.18em 0 0;
+}
+.paycards-case .pc-jumps { column-gap: clamp(16px, 2.25cqw, 36px); flex-wrap: wrap; row-gap: 6px }
+.paycards-case .pc-jumps button { padding: .55em 0; border-bottom: 2px solid transparent }
+.paycards-case .pc-jumps [aria-pressed=true] { border-color: currentColor }
+.paycards-case :is(.pc-arrows, .pc-viewer) button {
+  height: 2.85em;
+  min-width: 44px;
+  min-height: 44px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.paycards-case [data-pc-prev] svg { transform: rotate(180deg) }
+.paycards-case .pc-arrows button:disabled { opacity: .38; cursor: default }
+.paycards-case .pc-rail {
+  display: flex;
+  align-items: start;
+  gap: 4cqw;
+  padding: 3.25cqw 2cqw 1cqw;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2cqw;
+  overscroll-behavior-x: contain;
+  scrollbar-color: #141414 #0001;
+  scrollbar-width: thin;
+}
+.paycards-case .pc-rail a {
+  display: block;
+  flex: 0 0 calc((100% - 8cqw) / 3);
+  scroll-snap-align: start;
+  text-align: center;
+  color: inherit;
+}
+.paycards-case .pc-rail img { filter: drop-shadow(0 1.4cqw 1.05cqw #64210036) }
+.paycards-case .pc-rail span { display: block; margin-block: 1.25em .9em; font-size: clamp(15px, 1.32cqw, 21px) }
+.paycards-case .pc-slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw }
+.paycards-case .pc-slides a { overflow: hidden; border-radius: clamp(10px, 1.4cqw, 24px); box-shadow: 0 0 0 1px #0002 }
+.paycards-case .specialty.case-specialty { background: var(--pc-ink); margin-top: var(--pc-gap) }
+.paycards-case .case-specialty .pill { background: var(--pc-orange); color: var(--pc-ink) }
+.paycards-case .pc-viewer {
+  color: white;
+  background: transparent;
+  margin: auto;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+.paycards-case .pc-viewer::backdrop { background: #0a0a0afa }
+html:has(.paycards-case .pc-viewer[open]) { overflow: hidden }
+.paycards-case .pc-view-content { width: min(95vw, 1800px); margin: auto; display: grid; gap: 12px }
+.paycards-case .pc-view-content form { justify-self: end; margin: 0 }
+.paycards-case .pc-view-content img {
+  height: calc(100dvh - 170px);
+  min-height: 80px;
+  width: 100%;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.paycards-case .pc-paging { justify-content: center; text-align: center }
+.paycards-case .pc-paging span { width: min(56vw, 38em); line-height: 1.24; font-size: clamp(14px, 1.15vw, 20px) }
+.paycards-case .pc-rail :focus-visible { outline-offset: -2px }
+.paycards-case [hidden] { display: none }
+@media (hover: hover) {
+  .paycards-case :is(.case-heading .pill, .pc-scan):hover { background: var(--pc-orange); color: #111 }
+  .paycards-case .case-specialty .pill:hover,
+  .paycards-case .pc-viewer button:hover { background: white; color: #111 }
+  .paycards-case .pc-arrows button:enabled:hover { background: #111; border-color: #111; color: #fff }
+  .paycards-case .pc-jumps button:hover { border-bottom-color: #0007 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paycards-case .is-scanned .pc-frame b { animation: pc-read .85s ease both }
+  .paycards-case .is-scanned .pc-result { animation: pc-details .28s .72s both }
+  @keyframes pc-read { 0% { opacity: 0 } 15%,80% { opacity: 1 } 100% { top: 98%; opacity: 0 } }
+  @keyframes pc-details { from { opacity: 0; transform: translateY(5%) } to { opacity: 1; transform: none } }
+}
+@media (max-width: 950px) {
+  .paycards-case .pc-rail a { flex-basis: 41cqw }
+  .paycards-case .pc-jumps { font-size: 15px }
+}
+@media (max-width: 740px) {
+  .paycards-case .pc-cover, .paycards-case .pc-intro, .paycards-case .pc-slides { grid-template-columns: 1fr; gap: 22px }
+  .paycards-case .pc-cover { margin-top: 6px }
+  .paycards-case .case-heading h1 { font-size: min(19cqw, 102px) }
+  .paycards-case .case-heading p { max-width: 28em }
+  .paycards-case .pc-devices { padding: 5cqw 4cqw 17cqw }
+  .paycards-case .pc-devices a + a { width: 23%; bottom: 5%; right: 6% }
+  .paycards-case .pc-intro h2 { font-size: clamp(39px, 10.8cqw, 65px) }
+  .paycards-case .pc-tools { flex-wrap: wrap; gap: 1em; padding-top: .75em }
+  .paycards-case .pc-jumps { column-gap: 1em; row-gap: 0 }
+  .paycards-case .pc-arrows { margin-left: auto }
+  .paycards-case .pc-rail { gap: 6cqw; padding-top: 6cqw; margin-inline: -2cqw }
+  .paycards-case .pc-rail a { flex-basis: min(73cqw, 305px) }
+  .paycards-case .pc-paging { justify-content: space-between }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  .paycards-case .pc-view-content { display: block; width: 100vw }
+  .paycards-case .pc-view-content img { height: 94dvh; width: calc(100vw - 120px); margin: auto }
+  .paycards-case .pc-view-content form { position: absolute; right: 8px; top: 2px }
+  .paycards-case .pc-paging { position: absolute; inset: 50% 8px auto; justify-content: space-between; pointer-events: none }
+  .paycards-case .pc-paging button { pointer-events: auto }
+  .paycards-case .pc-paging span { display: none }
+}
