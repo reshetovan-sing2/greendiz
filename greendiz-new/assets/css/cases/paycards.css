@@ -34,6 +34,10 @@ body:has(> .paycards-case) { background: #f6f5f1 }
   text-wrap: pretty;
 }
 .paycards-case .case-heading .pill { align-items: center; background: var(--pc-ink) }
+.paycards-case .case-summary {
+  padding-bottom: clamp(18px, 2vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
 .paycards-case .pc-photo {
   position: relative;
   container-type: inline-size;
@@ -42,8 +46,12 @@ body:has(> .paycards-case) { background: #f6f5f1 }
   background: #858583;
   isolation: isolate;
 }
+.paycards-case .pc-photo img {
+  transform: scale(1.21);
+  transform-origin: 45% 36%;
+}
 .paycards-case .pc-frame,
-.paycards-case .pc-result { position: absolute; inset: 8% 18% 32% 12% }
+.paycards-case .pc-result { position: absolute; inset: 12% 28% 40% 18% }
 .paycards-case .pc-frame i {
   position: absolute;
   width: 8%;
@@ -173,7 +181,7 @@ body:has(> .paycards-case) { background: #f6f5f1 }
   display: flex;
   align-items: start;
   gap: 4cqw;
-  padding: 3.25cqw 2cqw 1cqw;
+  padding: min(3.25cqw, 4vh) 2cqw 1cqw;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 2cqw;
@@ -184,11 +192,19 @@ body:has(> .paycards-case) { background: #f6f5f1 }
 .paycards-case .pc-rail a {
   display: block;
   flex: 0 0 calc((100% - 8cqw) / 3);
+  min-width: 0;
   scroll-snap-align: start;
   text-align: center;
   color: inherit;
 }
-.paycards-case .pc-rail img { filter: drop-shadow(0 1.4cqw 1.05cqw #64210036) }
+.paycards-case .pc-rail img {
+  width: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  max-height: 60svh;
+  margin-inline: auto;
+  filter: drop-shadow(0 1.4cqw 1.05cqw #64210036);
+}
 .paycards-case .pc-rail span { display: block; margin-block: 1.25em .9em; font-size: clamp(15px, 1.32cqw, 21px) }
 .paycards-case .pc-slides { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw }
 .paycards-case .pc-slides a { overflow: hidden; border-radius: clamp(10px, 1.4cqw, 24px); box-shadow: 0 0 0 1px #0002 }
@@ -231,11 +247,15 @@ html:has(.paycards-case .pc-viewer[open]) { overflow: hidden }
   @keyframes pc-read { 0% { opacity: 0 } 15%,80% { opacity: 1 } 100% { top: 98%; opacity: 0 } }
   @keyframes pc-details { from { opacity: 0; transform: translateY(5%) } to { opacity: 1; transform: none } }
 }
+@media (min-width: 1150px) {
+  .paycards-case .pc-rail a { flex-basis: calc((100% - 12cqw) / 4) }
+}
 @media (max-width: 950px) {
   .paycards-case .pc-rail a { flex-basis: 41cqw }
   .paycards-case .pc-jumps { font-size: 15px }
 }
 @media (max-width: 740px) {
+  .paycards-case .pc-photo.is-scanned :is(.pc-frame, .pc-result) { inset: 8% 18% 32% 12% }
   .paycards-case .pc-cover, .paycards-case .pc-intro, .paycards-case .pc-slides { grid-template-columns: 1fr; gap: 22px }
   .paycards-case .pc-cover { margin-top: 6px }
   .paycards-case .case-heading h1 { font-size: min(19cqw, 102px) }
