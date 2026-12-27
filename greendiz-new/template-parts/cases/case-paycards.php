@@ -3,18 +3,15 @@ defined( 'ABSPATH' ) || exit;
 
 $pc_base = GREENDIZ_URI . '/assets/images/cases/paycards/';
 $pc_screens = array(
-	'Сумма заказа',
-	'Сканирование карты',
-	'Проверка реквизитов',
-	'Ввод защитного кода',
-	'Первая цифра кода',
-	'Вторая цифра кода',
-	'Подтверждение оплаты',
-	'Обработка платежа',
-	'Оплата прошла',
-	'Предложение сохранить карту',
-	'Название карты',
-	'Карта сохранена',
+	0 => 'Сумма заказа',
+	1 => 'Сканирование карты',
+	2 => 'Проверка реквизитов',
+	3 => 'Ввод защитного кода',
+	6 => 'Подтверждение оплаты',
+	7 => 'Обработка платежа',
+	9 => 'Платёж принят. Сохранить карту?',
+	10 => 'Название карты',
+	11 => 'Карта сохранена',
 );
 $pc_slides = array(
 	'Почему неудобно вводить реквизиты вручную',
@@ -29,7 +26,7 @@ $pc_slides = array(
    <div class="case-heading">
     <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты</a>
     <h1 id="pc-title">Pay.Cards</h1>
-    <div class="case-tags"><span>Лендинг</span><span>Интерфейс</span><span>Презентация</span></div>
+    <div class="case-tags"><span>Логотип</span><span>Лендинг</span><span>Интерфейс</span><span>Презентация</span></div>
     <p>Оплата картой в мобильном приложении. Наводишь камеру на&nbsp;карту, и реквизиты появляются в&nbsp;форме.</p>
     <a class="pill" href="#pc-web">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
    </div>
@@ -50,12 +47,12 @@ $pc_slides = array(
   <dl class="case-summary">
    <div><dt>Проект</dt><dd>Pay.Cards, сервис мобильного эквайринга</dd></div>
    <div><dt>Задача</dt><dd>Показать, как работает оплата через камеру телефона</dd></div>
-   <div><dt>Что сделано</dt><dd>Редизайн лендинга и экранов оплаты, презентация для партнёров</dd></div>
+   <div><dt>Что сделано</dt><dd>Логотип, редизайн лендинга и экранов оплаты, презентация для партнёров</dd></div>
   </dl>
   <section id="pc-web" class="pc-section" aria-labelledby="pc-web-title">
    <div class="pc-intro">
-    <h2 id="pc-web-title">Карта в кадре</h2>
-    <p>Рамку сканера я взяла из логотипа Pay.Cards. На первом экране лендинга она обводит карту, а в приложении помогает расположить её перед камерой. По оранжевой карте с&nbsp;лошадью легко узнать один и тот же платёж на разных экранах.</p>
+    <h2 id="pc-web-title">От логотипа<br>к сканеру</h2>
+    <p>Я разработала логотип Pay.Cards. В нём слово Cards обведено контуром банковской карты. На первом экране лендинга этот контур стал рамкой сканера, а в приложении подсказывает, как расположить карту перед камерой.</p>
    </div>
    <div class="pc-devices" data-pc-gallery="Лендинг">
     <a href="<?php echo esc_url( $pc_base . 'desktop.webp' ); ?>"><img src="<?php echo esc_url( $pc_base . 'desktop.webp' ); ?>" alt="Лендинг Pay.Cards на компьютере" width="1920" height="1080" loading="lazy"></a>
@@ -74,8 +71,7 @@ $pc_slides = array(
      <button type="button" data-pc-step="0">Сумма</button>
      <button type="button" data-pc-step="1">Сканирование</button>
      <button type="button" data-pc-step="3">Код</button>
-     <button type="button" data-pc-step="7">Оплата</button>
-     <button type="button" data-pc-step="9">Сохранение</button>
+     <button type="button" data-pc-step="5">Оплата и сохранение</button>
     </div>
     <div class="pc-arrows">
      <button type="button" aria-label="Предыдущий экран" data-pc-prev><svg aria-hidden="true"><use href="#chevron"/></svg></button>
@@ -105,8 +101,8 @@ $pc_slides = array(
    </div>
   </section>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
-   <div class="specialty-heading"><h3 id="specialty-title">Как показать<br>ваш продукт?</h3></div>
-   <div class="specialty-copy"><p>Расскажите, что чаще всего приходится объяснять клиентам. Я помогу показать это на примере и подберу формат для сайта или презентации.</p></div>
+   <div class="specialty-heading"><h3 id="specialty-title">Покажем ваш<br>продукт в деле?</h3></div>
+   <div class="specialty-copy"><p>Что ваши клиенты чаще всего спрашивают о&nbsp;продукте? Давайте покажем ответ на&nbsp;примере в&nbsp;лендинге или презентации.</p></div>
    <a class="pill" href="#contacts">Обсудить проект <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </article>
  </div>
