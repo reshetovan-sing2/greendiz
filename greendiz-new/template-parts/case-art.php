@@ -39,9 +39,8 @@ $image = static function ( string $class, string $path, int $width, int $height 
   <?php $image( 'vt-lodge', 'cases/vetreno/autumn.webp', 480, 480 ); ?>
   <?php $image( 'vt-board', 'cases/vetreno/summer.webp', 480, 480 ); ?>
  <?php elseif ( 'alpuzunkol' === $slug ) : ?>
-  <?php $image( 'camp-print camp-ibex', 'cases/uzunkol/ibex.webp', 1040, 691 ); ?>
-  <?php $image( 'camp-print camp-climber', 'cases/uzunkol/climber.webp', 588, 1040 ); ?>
-  <?php $image( 'camp-badge', 'cases/uzunkol/badge.svg', 199, 202 ); ?>
+  <?php $image( 'camp-desktop', 'cases/uzunkol/desktop.webp', 1200, 760 ); ?>
+  <?php $image( 'camp-mobile', 'cards/camp.webp', 480, 870 ); ?>
  <?php elseif ( 'paymo' === $slug ) : ?>
   <?php $image( 'pm-receipt', 'cases/paymo/receipt.webp', 596, 2000 ); ?>
   <span class="pm-cards pm-cards-light"><?php $image( 'pm-mark', 'cases/paymo/logo.webp', 1800, 304 ); ?></span>
