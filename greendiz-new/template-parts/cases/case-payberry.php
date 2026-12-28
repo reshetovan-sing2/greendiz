@@ -34,7 +34,7 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
   <section class="pb-chapter" aria-labelledby="pb-web">
    <div class="pb-story">
     <h2 id="pb-web">Терминал<br> на сайте<span>.</span></h2>
-    <p>На первом экране лендинга можно провести пробный платёж. Для карты я взяла цветные круги и&nbsp;лист из логотипа PayBerry. Даже когда карта наполовину скрыта в&nbsp;терминале, её легко узнать по&nbsp;рисунку.</p>
+    <p>Продавец может оценить, подойдёт ли терминал его курьерам, ещё до&nbsp;встречи с&nbsp;менеджером. Для этого я вынесла на&nbsp;первый экран пробную оплату, а&nbsp;следом показала, когда понадобится телефон и&nbsp;как отправить покупателю чек.</p>
    </div>
    <div class="pb-web" data-pb-gallery="Лендинг">
     <a href="<?php echo esc_url( $pb_base . 'intro.webp' ); ?>"><img src="<?php echo esc_url( $pb_base . 'intro.webp' ); ?>" width="1440" height="810" loading="lazy" alt="Первый экран лендинга на компьютере"></a>
@@ -98,8 +98,8 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
    </div>
   </section>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
-   <div class="specialty-heading"><h3 id="specialty-title">Демо прямо<br> на сайте</h3></div>
-   <div class="specialty-copy"><p>Какую функцию вы показываете на&nbsp;каждой встрече с&nbsp;клиентом? Пришлите ссылку на&nbsp;сервис или запись демо. Предложу, как дать посетителю попробовать эту функцию прямо на&nbsp;сайте.</p></div>
+   <div class="specialty-heading"><h3 id="specialty-title">Демо прямо<br> на сайте<span>.</span></h3></div>
+   <div class="specialty-copy"><p>Пришлите ссылку на&nbsp;продукт или короткую запись экрана. Предложу, какие функции стоит дать посетителям попробовать до&nbsp;покупки.</p></div>
    <a class="pill" href="#contacts">Обсудить задачу <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </article>
  </div>
