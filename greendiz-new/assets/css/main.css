@@ -3821,14 +3821,6 @@ body.page-404-body{
  }
 }
 
-/* Same-origin document navigation. Native links also work without JS. */
-@media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- @keyframes gd-page-in{from{clip-path:ellipse(0 0 at 8% 100%)}to{clip-path:ellipse(145% 145% at 8% 100%)}}
- ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
- ::view-transition-old(root){animation:none}
- ::view-transition-new(root){animation:gd-page-in .32s cubic-bezier(.23,.65,.32,1)}
-}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
