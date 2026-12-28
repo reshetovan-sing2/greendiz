@@ -138,20 +138,16 @@
     const grid = document.getElementById(more.getAttribute('aria-controls'));
     if (!grid) continue;
     const limit = Number(more.dataset.limit);
-    const extra = [...grid.querySelectorAll('.portfolio-card')].slice(limit);
-    if (!extra.length) continue;
-    function toggleProjects(expanded) {
-      extra.forEach(card => { card.hidden = !expanded; });
-      more.setAttribute('aria-expanded', String(expanded));
-      more.textContent = expanded ? 'Свернуть' : 'Показать ещё';
-    }
-    toggleProjects(false);
-    more.hidden = false;
-    more.addEventListener('click', () => {
-      const expand = more.getAttribute('aria-expanded') === 'false';
-      toggleProjects(expand);
-      if (expand) extra[0].querySelector('a')?.focus({ preventScroll: true });
-      (expand ? extra[0] : more).scrollIntoView({ block: 'nearest' });
+    const remaining = [...grid.querySelectorAll('.portfolio-card')].slice(limit);
+    remaining.forEach(card => { card.hidden = true; });
+    more.hidden = !remaining.length;
+    more.addEventListener('click', event => {
+      const batch = remaining.splice(0, 4);
+      if (!batch.length) return;
+      batch.forEach(card => { card.hidden = false; });
+      more.hidden = !remaining.length;
+      if (event.detail === 0) batch[0].querySelector('a')?.focus({ preventScroll: true });
+      batch[0].scrollIntoView({ block: 'nearest' });
     });
   }
 

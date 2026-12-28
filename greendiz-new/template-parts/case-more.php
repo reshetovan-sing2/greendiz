@@ -17,6 +17,6 @@ if ( ! $related_ids ) {
   <?php endforeach; ?>
  </div>
  <?php if ( count( $related_ids ) > 3 ) : ?>
-  <button type="button" class="section-link case-more-toggle" data-limit="3" hidden aria-controls="related-grid" aria-expanded="false">Показать ещё</button>
+  <button type="button" class="section-link case-more-toggle" data-limit="3" hidden aria-controls="related-grid">Показать ещё</button>
  <?php endif; ?>
 </section>

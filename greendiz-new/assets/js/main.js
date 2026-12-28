@@ -427,9 +427,8 @@ function openProject(p,source){
  opener=source;
  const start=source.getBoundingClientRect();
  renderProject(p);
- if(!CSS.supports('scrollbar-gutter:stable')){
-  document.documentElement.style.setProperty('--case-gutter',(innerWidth-document.documentElement.clientWidth)+'px');
- }
+ const root=document.documentElement;
+ root.style.setProperty('--case-gutter',Math.max(0,innerWidth-root.clientWidth)+'px');
  project.showModal();
  syncVdohDemo();
  closeCase.focus({preventScroll:true});

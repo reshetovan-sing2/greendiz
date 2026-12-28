@@ -312,9 +312,9 @@ h2{font-size:clamp(2.8rem,5.45cqw,5.55rem)}
  .article-controls .section-link{margin-right:auto}
 }
 html:has(dialog[open]){overflow:hidden}
-@supports not (scrollbar-gutter:stable){
- html:has(#case[open]){padding-inline-end:var(--case-gutter,0px)}
-}
+/* Keep the page aligned without reserving a strip next to the fullscreen dialog. */
+html:has(#case[open]){scrollbar-gutter:auto;overscroll-behavior:none}
+html:has(#case[open]) body{padding-inline-end:var(--case-gutter,0px)}
 dialog{width:min(940px,92vw);max-width:none;max-height:90dvh;overflow:auto;background:var(--paper);color:inherit;border-radius:26px;font-size:1.05rem;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(12,12,10,.55);backdrop-filter:blur(5px)}
 dialog h2{font-size:clamp(2rem,3.5vw,2.8rem);line-height:1.04;margin:.3em 0}
@@ -496,9 +496,11 @@ footer :focus-visible,#contacts:focus-visible h2{outline-color:currentColor}
 #case{
  --margin:max(4.8vw,(100vw - 1780px)/2);--bar:clamp(64px,10dvh,104px);
  position:fixed;inset:0;margin:0;width:100vw;height:100%;height:100dvh;max-height:none;
- overflow-x:hidden;overflow-y:auto;border-radius:0;background:#e4f1f5;color:#142f41;
+ overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:none;
+ border-radius:0;background:#e4f1f5;color:#142f41;
  font-size:clamp(16px,1.24vw,23px);letter-spacing:-.035em;
 }
+#case::-webkit-scrollbar{display:none}
 #case.vdoh{background:var(--tint);color:#fff}
 #case.vdoh :focus-visible{outline-color:#ffdc83}
 #case.vdoh .preview-link{color:var(--tint);background:white}

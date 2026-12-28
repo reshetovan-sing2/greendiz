@@ -225,7 +225,7 @@ if ( empty( $featured_article_ids ) ) {
    <?php endforeach; ?>
   </div>
   <?php if ( count( $project_ids ) > $featured_limit ) : ?>
-   <button class="section-link featured-toggle" data-limit="<?php echo (int) $featured_limit; ?>" type="button" hidden aria-controls="featured-grid" aria-expanded="false">Показать ещё</button>
+   <button class="section-link featured-toggle" data-limit="<?php echo (int) $featured_limit; ?>" type="button" hidden aria-controls="featured-grid">Показать ещё</button>
   <?php endif; ?>
  </section>
 
