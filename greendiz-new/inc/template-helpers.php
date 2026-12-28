@@ -458,6 +458,9 @@ function greendiz_get_case_cover( int $post_id ): array {
 	if ( ! $url && in_array( $slug, array( 'paycards', 'pay-cards' ), true ) ) {
 		$url = greendiz_project_cover_url( 'paycards' );
 	}
+	if ( ! $url && in_array( $slug, array( 'payberry', 'pay-berry' ), true ) ) {
+		$url = greendiz_project_cover_url( 'payberry' );
+	}
 	if ( $url ) {
 		return array(
 			'url'    => $url,
