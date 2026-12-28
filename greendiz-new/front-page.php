@@ -211,6 +211,7 @@ if ( empty( $featured_article_ids ) ) {
     <span>кот из кейса</span> <u>«Вдох»</u>
     <svg viewBox="0 0 300 160" fill="none" aria-hidden="true">
      <path d="M282 5C310 57 219 113 204 77C191 44 247 17 244 57C240 110 137 179 7 143M24 137L7 143L21 155" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+     <path class="cat-arrow-mobile" d="M282 5C310 57 219 113 204 77C191 44 247 17 244 57C238 149 133 296 -20 258M-2 253L-20 258L-8 273" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
    </a>
    <a class="pill view-work" href="#work">Смотреть проекты</a>
