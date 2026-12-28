@@ -35,18 +35,13 @@ $image = static function ( string $class, string $path, int $width, int $height 
   <?php $image( 'letter', 'yves-rocher-email-body.webp', 542, 1084 ); ?>
   <?php $image( 'card-phone notice', 'cards/privee.webp', 440, 885 ); ?>
  <?php elseif ( 'vetreno' === $slug ) : ?>
-  <span class="card-glow"></span>
-  <?php $image( 'boat', 'cases/vetreno/summer.webp', 480, 480 ); ?>
-  <?php $image( 'card-phone cabin', 'cards/sphere.webp', 480, 1011 ); ?>
+  <?php $image( 'vt-booking', 'vetreno-booking.webp', 1200, 760 ); ?>
+  <?php $image( 'vt-lodge', 'cases/vetreno/autumn.webp', 480, 480 ); ?>
+  <?php $image( 'vt-board', 'cases/vetreno/summer.webp', 480, 480 ); ?>
  <?php elseif ( 'alpuzunkol' === $slug ) : ?>
-  <svg class="camp-panorama" viewBox="0 0 500 285" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <circle cx="106" cy="166" r="56" fill="#ffa458"/>
-   <path class="camp-clouds" fill="#fffaf0" d="M14 105q2-9 18-7 11-14 24-1 14-1 17 8Z"/>
-   <path fill="#426994" d="M0 209 48 201 141 158 256 206 361 196 447 173 500 198V285H0Z"/>
-   <path fill="#fffaf0" d="M94 180 141 158 180 174 146 170 121 183 124 174ZM417 181 447 173 479 188 452 182 432 190 434 183Z"/>
-   <path fill="#172f50" d="M0 241 90 211 247 257 357 246 461 224 500 238V285H0Z"/>
-  </svg>
-  <?php $image( 'climb', 'cards/camp.webp', 480, 870 ); ?>
+  <?php $image( 'camp-print camp-ibex', 'cases/uzunkol/ibex.webp', 1040, 691 ); ?>
+  <?php $image( 'camp-print camp-climber', 'cases/uzunkol/climber.webp', 588, 1040 ); ?>
+  <?php $image( 'camp-badge', 'cases/uzunkol/badge.svg', 199, 202 ); ?>
  <?php elseif ( 'paymo' === $slug ) : ?>
   <?php $image( 'pm-receipt', 'cases/paymo/receipt.webp', 596, 2000 ); ?>
   <span class="pm-cards pm-cards-light"><?php $image( 'pm-mark', 'cases/paymo/logo.webp', 1800, 304 ); ?></span>
@@ -59,14 +54,14 @@ $image = static function ( string $class, string $path, int $width, int $height 
     <?php $image( 'rx-territory', 'cards/rx-map.webp', 720, 405 ); ?>
     <svg class="rx-points" viewBox="0 0 720 405" aria-hidden="true" fill="#ef2017" stroke="#fff" stroke-width="2">
      <circle cx="116" cy="235" r="9" style="--i:0"/>
-     <circle cx="67" cy="263" r="9" style="--i:1"/>
+     <circle cx="67" cy="263" r="5" style="--i:1"/>
      <circle cx="157" cy="218" r="9" style="--i:2"/>
-     <circle cx="197" cy="259" r="9" style="--i:3"/>
-     <circle cx="253" cy="277" r="9" style="--i:4"/>
+     <circle cx="197" cy="259" r="5" style="--i:3"/>
+     <circle cx="253" cy="277" r="5" style="--i:4"/>
      <circle cx="314" cy="330" r="9" style="--i:5"/>
-     <circle cx="366" cy="308" r="9" style="--i:6"/>
+     <circle cx="366" cy="308" r="5" style="--i:6"/>
      <circle cx="440" cy="340" r="9" style="--i:7"/>
-     <circle cx="506" cy="246" r="9" style="--i:8"/>
+     <circle cx="506" cy="246" r="5" style="--i:8"/>
      <circle cx="619" cy="326" r="9" style="--i:9"/>
     </svg>
    </span>
