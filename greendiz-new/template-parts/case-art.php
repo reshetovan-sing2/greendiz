@@ -72,7 +72,10 @@ $image = static function ( string $class, string $path, int $width, int $height 
   </span>
   <span class="rx-mobile"><?php $image( 'rx-home', 'cards/rx-phone.webp', 420, 845 ); ?></span>
  <?php elseif ( 'valuer' === $slug ) : ?>
-  <?php $image( 'sheet', 'cards/valuer.webp', 937, 820 ); ?>
+  <?php $image( 'valuer-steps', 'valuer/img_1.webp', 567, 1159 ); ?>
+  <?php $image( 'valuer-data', 'valuer/img_3.webp', 567, 1159 ); ?>
+  <?php $image( 'valuer-home', 'valuer/img_0.webp', 567, 1159 ); ?>
+  <?php $image( 'valuer-menu', 'valuer/img_2.webp', 567, 1159 ); ?>
  <?php elseif ( 'payberry' === $slug ) : ?>
   <span class="terminal">
    <?php $image( 'bank-card', 'cases/payberry/card.svg', 1026, 648 ); ?>
