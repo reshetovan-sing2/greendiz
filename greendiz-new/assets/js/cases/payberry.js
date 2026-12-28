@@ -6,19 +6,32 @@
  const all = (s, node = root) => Array.from(node.querySelectorAll(s));
  const demo = find('.pb-demo');
  const live = find('.pb-live');
- const invite = find('.pb-invite');
+ const invite = find('.pb-invite span');
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- let timer;
  demo.addEventListener('click', () => {
-  clearTimeout(timer);
-  const insert = demo.classList.toggle('pb-inserted');
-  demo.setAttribute('aria-label', insert ? 'Вернуть карту' : 'Вставить карту в терминал. Демонстрация');
-  invite.textContent = insert ? 'Оплата…' : 'Вставить карту';
-  live.textContent = insert ? 'Оплата' : 'Карта извлечена';
-  if (insert) timer = setTimeout(() => {
-   invite.textContent = 'Вернуть карту';
-   live.textContent = 'Оплачено 1 250 рублей';
-  }, reduced.matches ? 0 : 800);
+  if (demo.getAttribute('aria-disabled') === 'true') return;
+  if (demo.dataset.state === 'paid') {
+   demo.dataset.state = 'idle';
+   demo.setAttribute('aria-label', 'Вставить карту в терминал. Демонстрация');
+   invite.textContent = 'Вставить карту';
+   live.textContent = 'Карта извлечена';
+   return;
+  }
+  demo.dataset.state = 'inserting';
+  demo.setAttribute('aria-disabled', 'true');
+  demo.setAttribute('aria-label', 'Обработка платежа');
+  invite.textContent = 'Обработка…';
+  live.textContent = 'Обработка платежа';
+  setTimeout(() => {
+   demo.dataset.state = 'processing';
+   setTimeout(() => {
+    demo.dataset.state = 'paid';
+    demo.setAttribute('aria-disabled', 'false');
+    demo.setAttribute('aria-label', 'Вернуть карту');
+    invite.textContent = 'Вернуть карту';
+    live.textContent = 'Оплачено 1 250 рублей';
+   }, 1400);
+  }, reduced.matches ? 0 : 640);
  });
  find('.pb-fallback').hidden = true;
  demo.hidden = false;
@@ -26,8 +39,8 @@
  const hint = find('.pb-hint');
  const descriptions = [
   hint.textContent,
-  'Терминал связан со смартфоном по Bluetooth. Покупатель сверяет сумму и расписывается на экране.',
-  'Оплата прошла по карте •• 2486. Покупатель выбирает, куда отправить чек — по СМС или на почту.'
+  'Покупатель сверяет сумму и расписывается в выделенной области. Если подпись не получилась, её можно стереть.',
+  'Продавец видит подтверждение оплаты и может сразу отправить чек по СМС или электронной почте.'
  ];
  const totals = [['18 450 ₽','Выручка за смену · 8 продаж'],['19 700 ₽','Выручка за смену · 9 продаж'],['1 250 ₽','Букет с доставкой · 18:00']];
  const switches = new Map();

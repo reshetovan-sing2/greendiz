@@ -34,14 +34,28 @@ body:has(.payberry-case) {background:#faf9f6}
  transform:translateY(-50%) rotate(-90deg) translateX(-59%);
  filter:drop-shadow(-1cqw .5cqw 1cqw #1b1b1833);
 }
-.payberry-case .pb-inserted .pb-card {transform:translateY(-50%) rotate(-90deg) translateX(-5%)}
-.payberry-case .pb-inserted .pb-paid {opacity:1}
-.payberry-case .pb-invite {
- position:absolute;bottom:8%;right:6%;color:white;background:#171819;
- font-size:clamp(14px,2.75cqw,23px);padding:.84em 1.24em;border-radius:3em;
+.payberry-case .pb-demo:is([data-state=inserting],[data-state=processing],[data-state=paid]) .pb-card {
+ transform:translateY(-50%) rotate(-90deg) translateX(-5%);
 }
-.payberry-case .pb-inserted .pb-invite {background:#00653b}
-.payberry-case .pb-live {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.payberry-case .pb-demo[data-state=paid] .pb-paid {opacity:1}
+.payberry-case .pb-demo[aria-disabled=true] {cursor:progress}
+.payberry-case .pb-demo[data-state=processing] .pb-axis::after {
+ content:"";position:absolute;left:29%;top:21%;width:42%;height:15.5%;background:#080808;
+}
+.payberry-case .pb-demo[data-state=processing] .pb-axis::before {
+ content:"";position:absolute;z-index:1;left:44%;top:24.7%;width:12%;aspect-ratio:1;
+ border: max(1.5px,.35cqw) solid #44635e;border-top-color:#8fffd2;border-radius:50%;box-sizing:border-box;
+}
+.payberry-case .pb-invite {
+ position:absolute;bottom:10%;right:7%;display:flex;align-items:center;gap:.55em;
+ color:#183e40;font-size:clamp(14px,2.75cqw,23px);line-height:1.5;
+}
+.payberry-case .pb-invite span {border-bottom:1px dashed currentColor}
+.payberry-case .pb-invite svg {width:2.6em;height:auto;transform:translateY(-40%)}
+.payberry-case .pb-demo[aria-disabled=true] .pb-invite svg {visibility:hidden}
+.payberry-case .pb-demo[aria-disabled=true] .pb-invite span {border-color:transparent}
+.payberry-case .pb-demo[data-state=paid] .pb-invite {color:#00653b}
+.payberry-case .pb-demo[data-state=paid] .pb-invite svg {transform:rotate(180deg)}
 .payberry-case .pb-chapter {margin-top:var(--pb-gap)}
 .payberry-case .pb-story {align-items:start;margin-bottom:clamp(28px,3.7cqw,62px)}
 .payberry-case .pb-chapter h2 {
@@ -62,7 +76,7 @@ body:has(.payberry-case) {background:#faf9f6}
 .payberry-case .pb-web a:last-child {position:absolute;right:5%;bottom:5%;width:19.5%}
 .payberry-case .pb-web a:last-child img {border:.48cqw solid #191b1c;border-radius:2.4cqw}
 .payberry-case .pb-florist {background:#161819;color:#fff;border-radius:var(--card-radius);overflow:hidden}
-.payberry-case .pb-flowers {aspect-ratio:3.26;object-fit:cover}
+.payberry-case .pb-flowers {height:clamp(120px,16cqw,245px);object-fit:cover;object-position:50% 48%}
 .payberry-case .pb-app {
  display:grid;grid-template-columns:48% 46%;justify-content:space-between;align-items:center;
  padding:5cqw 7cqw;
@@ -71,18 +85,25 @@ body:has(.payberry-case) {background:#faf9f6}
 .payberry-case .pb-appcopy h2 span {color:#4dc9ed}
 .payberry-case .pb-appcopy p {margin-top:1.45em;color:#eceeef}
 .payberry-case .pb-phones {grid-row:1;display:flex;align-items:center;justify-content:center;gap:3%;min-width:0}
-.payberry-case .pb-phones a {width:66%;min-width:0;filter:drop-shadow(1cqw 1cqw 1.4cqw #0006)}
+.payberry-case .pb-phones a {width:min(66%,34svh);min-width:0;filter:drop-shadow(1cqw 1cqw 1.4cqw #0006)}
 .payberry-case .pb-steps {display:flex;gap:1.55em;font-size:clamp(15px,1.35cqw,22px);margin-top:2em}
 .payberry-case .pb-steps button {min-height:46px;border-bottom:3px solid transparent;opacity:.78}
 .payberry-case .pb-steps [aria-pressed="true"] {border-color:#42c6ee;opacity:1}
 .payberry-case .pb-appcopy .pb-hint {font-size:clamp(16px,1.36cqw,22px);color:#c5cacb;min-height:4.5em}
-.payberry-case .pb-book {background:#dceee3;padding:4cqw 7cqw 6cqw;border-radius:var(--card-radius)}
-.payberry-case .pb-total {display:flex;align-items:center;justify-content:space-between;margin-bottom:3cqw}
-.payberry-case .pb-total .pb-steps {margin:0}
-.payberry-case .pb-total [aria-pressed=true] {border-color:#087442}
-.payberry-case .pb-total strong {display:block;font-size:clamp(38px,4.45cqw,72px);letter-spacing:-.06em;color:#086542;line-height:1.2}
-.payberry-case .pb-total div:last-child {text-align:right;font-size:clamp(14px,1.26cqw,19px);font-variant-numeric:tabular-nums}
+.payberry-case .pb-book {
+ background:#dceee3;border-radius:var(--card-radius);padding:clamp(24px,4cqw,64px);
+ display:grid;grid-template-columns:minmax(24%,1fr) min(68%,94svh);gap:4cqw;align-items:center;
+}
+.payberry-case .pb-total {display:flex;flex-direction:column-reverse;gap:clamp(18px,3cqw,48px)}
+.payberry-case .pb-total .pb-steps {margin:0;flex-direction:column;gap:0;align-items:stretch}
+.payberry-case .pb-total button {text-align:left;border:0;border-top:1px solid #a1bfae;display:flex;align-items:center;gap:.6em}
+.payberry-case .pb-total button::before {content:"";width:.5em;height:.5em;border-radius:50%;background:transparent;flex:none}
+.payberry-case .pb-total [aria-pressed=true] {color:#065637;font-weight:700}
+.payberry-case .pb-total [aria-pressed=true]::before {background:#087442}
+.payberry-case .pb-total strong {display:block;font-size:clamp(34px,4.15cqw,66px);letter-spacing:-.06em;color:#086542;line-height:1.25;white-space:nowrap}
+.payberry-case .pb-total div:last-child {font-size:clamp(14px,1.23cqw,19px);font-variant-numeric:tabular-nums}
 .payberry-case .pb-reports a+a:not([hidden]) {margin-top:2cqw}
+.payberry-case .pb-reports picture {display:block}
 .payberry-case .pb-deck {display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}
 .payberry-case .pb-deck img {border-radius:1.5cqw;outline:1px solid #17181812;outline-offset:-1px}
 .payberry-case .case-specialty {background:#102f37;margin-top:var(--pb-gap)}
@@ -95,7 +116,8 @@ body:has(.payberry-case) {background:#faf9f6}
 .payberry-case :is(.pb-app,.pb-viewer) :focus-visible {outline-color:#4dc9ed}
 @media(prefers-reduced-motion:no-preference){
  .payberry-case .pb-card {transition:transform .64s cubic-bezier(.55,.02,.25,1)}
- .payberry-case .pb-inserted .pb-paid {transition:opacity .14s .66s}
+ .payberry-case .pb-demo[data-state=processing] .pb-axis::before {animation:pb-spin .72s linear infinite}
+ @keyframes pb-spin {to {transform:rotate(1turn)}}
  .payberry-case .pb-steps button:hover {opacity:1}
 }
 @media(max-width:800px){
@@ -104,16 +126,32 @@ body:has(.payberry-case) {background:#faf9f6}
  .payberry-case .case-heading p {max-width:29em}
  .payberry-case .pb-story br {display:none}
  .payberry-case .pb-chapter h2 {font-size:clamp(36px,8.7cqw,56px)}
- .payberry-case .pb-flowers {aspect-ratio:1.75;object-position:22% center}
+ .payberry-case .pb-flowers {height:clamp(88px,26cqw,140px);object-position:22% center}
  .payberry-case .pb-app {padding:32px 6cqw}
  .payberry-case .pb-appcopy,.payberry-case .pb-phones {grid-area:auto}
  .payberry-case .pb-appcopy p,.payberry-case .pb-steps {margin-top:1.1em}
  .payberry-case .pb-phones a {width:min(76%,290px)}
  .payberry-case .pb-steps {gap:1.2em;font-size:clamp(14px,3.65cqw,19px)}
- .payberry-case .pb-total {flex-direction:column-reverse;align-items:flex-start;gap:12px;margin-bottom:20px}
- .payberry-case .pb-total div:last-child {text-align:left}
- .payberry-case .pb-book {padding:6cqw 3.5cqw}
+ .payberry-case .pb-book {grid-template-columns:minmax(0,1fr);padding:5cqw 4cqw;gap:14px}
+ .payberry-case .pb-total {gap:12px}
+ .payberry-case .pb-total div:last-child {display:flex;align-items:center;gap:4cqw}
+ .payberry-case .pb-total span {max-width:10em;line-height:1.25}
+ .payberry-case .pb-total .pb-steps {flex-direction:row;justify-content:space-between;gap:4px;font-size:clamp(13px,3.6cqw,17px)}
+ .payberry-case .pb-total button {border-top:0;border-bottom:3px solid transparent;justify-content:center}
+ .payberry-case .pb-total button::before {display:none}
+ .payberry-case .pb-total button[aria-pressed=true] {border-color:#087442;font-weight:400}
+ .payberry-case .pb-reports {width:min(100%,82svh);margin:auto}
  .payberry-case .pb-deck {grid-template-columns:1fr;gap:14px}
  .payberry-case .pb-deck img {border-radius:14px}
- .payberry-case .pb-invite {right:4%;bottom:6%}
+ .payberry-case .pb-invite {right:5%;bottom:7%;gap:.3em}
+ .payberry-case .pb-invite svg {width:1.7em}
+}
+@media(max-width:640px){
+ .payberry-case .pb-reports {width:min(100%,39svh,370px)}
+ .payberry-case .pb-phones a {width:min(76%,34svh,290px)}
+}
+@media(max-width:370px){
+ .payberry-case .pb-invite {font-size:13px}
+ .payberry-case .pb-invite svg {width:1.15em}
+ .payberry-case .pb-total .pb-steps {font-size:12px}
 }

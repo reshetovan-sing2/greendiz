@@ -20,7 +20,7 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
       <img src="<?php echo esc_url( $pb_base . 'reader.webp' ); ?>" class="pb-terminal" alt="">
       <img src="<?php echo esc_url( $pb_base . 'paid.webp' ); ?>" class="pb-terminal pb-paid" alt="">
      </span>
-     <span class="pb-invite">Вставить карту</span>
+     <span class="pb-invite"><svg aria-hidden="true" viewBox="0 0 60 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M58 30Q15 36 4 4M2 17 4 4l12 5"/></svg><span>Вставить карту</span></span>
     </button>
     <span class="pb-live" aria-live="polite"></span>
    </div>
@@ -33,12 +33,12 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
 
   <section class="pb-chapter" aria-labelledby="pb-web">
    <div class="pb-story">
-    <h2 id="pb-web">Карта входит<br> в терминал<span>.</span></h2>
-    <p>На первом экране лендинга я предложила посетителям попробовать терминал в деле. Нажимаешь на карту, она задвигается в&nbsp;считыватель, и на дисплее появляется «Оплачено». Для рисунка на карте я взяла два пересекающихся круга и&nbsp;зелёный лист из логотипа PayBerry.</p>
+    <h2 id="pb-web">Терминал<br> на сайте<span>.</span></h2>
+    <p>На первом экране лендинга можно провести пробный платёж. Для карты я взяла цветные круги и&nbsp;лист из логотипа PayBerry. Даже когда карта наполовину скрыта в&nbsp;терминале, её легко узнать по&nbsp;рисунку.</p>
    </div>
    <div class="pb-web" data-pb-gallery="Лендинг">
     <a href="<?php echo esc_url( $pb_base . 'intro.webp' ); ?>"><img src="<?php echo esc_url( $pb_base . 'intro.webp' ); ?>" width="1440" height="810" loading="lazy" alt="Первый экран лендинга на компьютере"></a>
-    <a href="<?php echo esc_url( $pb_base . 'mobile.webp' ); ?>"><img src="<?php echo esc_url( $pb_base . 'mobile.webp' ); ?>" width="414" height="790" loading="lazy" alt="Мобильная версия лендинга"></a>
+    <a href="<?php echo esc_url( $pb_base . 'sign.webp' ); ?>"><img src="<?php echo esc_url( $pb_base . 'sign.webp' ); ?>" width="414" height="724" loading="lazy" alt="Мобильная версия лендинга. Как покупатель подтверждает оплату"></a>
    </div>
   </section>
 
@@ -46,14 +46,14 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
    <img class="pb-flowers" loading="lazy" src="<?php echo esc_url( $pb_base . 'flowers.webp' ); ?>" alt="Флорист перевязывает лентой букет красных тюльпанов">
    <div class="pb-app">
     <div class="pb-appcopy">
-     <h2 id="pb-order">Букет<br> с доставкой<span>.</span></h2>
-     <p>Для приложения я выбрала заказ из&nbsp;цветочной лавки. Флорист собирает букет, курьер принимает оплату, а покупатель расписывается на экране телефона.</p>
+     <h2 id="pb-order">Один телефон<br> на двоих<span>.</span></h2>
+     <p>В приложении продавец собирает заказ, а&nbsp;покупатель подтверждает сумму. Для подписи я сделала отдельный экран. Когда продавец передаёт телефон покупателю, на&nbsp;виду остаются только данные заказа и&nbsp;поле для подписи.</p>
      <div class="pb-steps" role="group" aria-label="Экраны приложения" hidden>
       <button type="button" aria-pressed="true">Заказ</button>
       <button type="button" aria-pressed="false">Подпись</button>
       <button type="button" aria-pressed="false">Чек</button>
      </div>
-     <p class="pb-hint" aria-live="polite">Тюльпаны стоят 950 ₽. Добавляем 100 ₽ за&nbsp;упаковку и&nbsp;200 ₽ за&nbsp;доставку. К&nbsp;оплате 1&nbsp;250 ₽.</p>
+     <p class="pb-hint" aria-live="polite">Продавец видит состав заказа и&nbsp;может добавить упаковку или доставку. Итоговая сумма всегда рядом с&nbsp;кнопкой оплаты.</p>
     </div>
     <div class="pb-phones" data-pb-gallery="Приложение">
      <a href="<?php echo esc_url( $pb_base . 'phone0.webp' ); ?>"><img loading="lazy" width="336" height="670" src="<?php echo esc_url( $pb_base . 'phone0.webp' ); ?>" alt="Заказ № 009 на 1 250 ₽"></a>
@@ -65,15 +65,15 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
 
   <section class="pb-chapter" aria-labelledby="pb-sale">
    <div class="pb-story">
-    <h2 id="pb-sale">Девятая<br> продажа<span>.</span></h2>
-    <p>В 18:00 курьер принимает оплату за букет. В&nbsp;личном кабинете я показала смену до и после этой покупки. На графике выручка растёт на одну ступеньку, а в&nbsp;списке оплат появляется заказ №&nbsp;009.</p>
+    <h2 id="pb-sale">Итоги смены<br> и детали оплаты<span>.</span></h2>
+    <p>Владельцу магазина важно быстро оценить выручку за&nbsp;день, а если у покупателя возник вопрос — найти конкретный платёж. Я объединила график и&nbsp;список оплат на одном экране. На компьютере детали заказа открываются сбоку, так что при сверке отчёт остаётся перед глазами.</p>
    </div>
    <div class="pb-book">
     <div class="pb-total">
      <div class="pb-steps" role="group" aria-label="Отчёт за смену" hidden>
       <button type="button" aria-pressed="false">До оплаты</button>
-      <button type="button" aria-pressed="true">После</button>
-      <button type="button" aria-pressed="false">Заказ № 009</button>
+      <button type="button" aria-pressed="true">После оплаты</button>
+      <button type="button" aria-pressed="false">Детали</button>
      </div>
      <div aria-live="polite" aria-atomic="true"><strong>19 700 ₽</strong><span>Выручка за смену · 9 продаж</span></div>
     </div>
@@ -87,8 +87,8 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
 
   <section class="pb-chapter" aria-labelledby="pb-talk">
    <div class="pb-story">
-    <h2 id="pb-talk">Четыре слайда<br> для продавца<span>.</span></h2>
-    <p>В презентации я сохранила тот же пример. Сначала показываю, как терминал связан со смартфоном по&nbsp;Bluetooth. Затем разбираю сумму заказа и показываю, где проверить поступивший платёж.</p>
+    <h2 id="pb-talk">Презентация<br> для переговоров<span>.</span></h2>
+    <p>Для команды продаж я подготовила короткую презентацию. На&nbsp;четырёх слайдах видно, какое оборудование нужно курьеру, что делает покупатель и&nbsp;как владелец магазина проверяет выручку. После встречи менеджер может отправить эти слайды клиенту для обсуждения с&nbsp;коллегами.</p>
    </div>
    <div class="pb-deck" data-pb-gallery="Презентация">
     <a href="<?php echo esc_url( $pb_base . 'slide1.webp' ); ?>"><img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide1.webp' ); ?>" alt="Оплата картой на выезде"></a>
@@ -98,9 +98,9 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
    </div>
   </section>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
-   <div class="specialty-heading"><h3 id="specialty-title">Как работает<br> ваш сервис?</h3></div>
-   <div class="specialty-copy"><p>Расскажите, что сложнее всего объяснить клиентам. Подберём пример и покажем его на сайте или в презентации.</p></div>
-   <a class="pill" href="#contacts">Обсудить проект <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   <div class="specialty-heading"><h3 id="specialty-title">Демо прямо<br> на сайте</h3></div>
+   <div class="specialty-copy"><p>Какую функцию вы показываете на&nbsp;каждой встрече с&nbsp;клиентом? Пришлите ссылку на&nbsp;сервис или запись демо. Предложу, как дать посетителю попробовать эту функцию прямо на&nbsp;сайте.</p></div>
+   <a class="pill" href="#contacts">Обсудить задачу <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </article>
  </div>
  <dialog class="pb-viewer" aria-label="Просмотр макетов">
