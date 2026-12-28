@@ -14,6 +14,7 @@ define( 'GREENDIZ_URI', get_template_directory_uri() );
 require_once GREENDIZ_DIR . '/inc/security.php';
 require_once GREENDIZ_DIR . '/inc/post-types.php';
 require_once GREENDIZ_DIR . '/inc/template-helpers.php';
+require_once GREENDIZ_DIR . '/inc/related-articles.php';
 require_once GREENDIZ_DIR . '/inc/tools-shortcodes.php';
 require_once GREENDIZ_DIR . '/inc/seo-geo.php';
 require_once GREENDIZ_DIR . '/inc/analytics.php';

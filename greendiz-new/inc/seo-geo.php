@@ -270,10 +270,13 @@ function greendiz_build_case_schema( int $post_id ): array {
 		if ( '' !== $review['author_role'] ) {
 			$author['jobTitle'] = wp_strip_all_tags( $review['author_role'] );
 		}
+		// Rank Math drops a single unrated review object. Keep textual reviews as a list.
 		$schema['review'] = array(
-			'@type'      => 'Review',
-			'author'     => $author,
-			'reviewBody' => wp_strip_all_tags( $review['text'] ),
+			array(
+				'@type'      => 'Review',
+				'author'     => $author,
+				'reviewBody' => wp_strip_all_tags( $review['text'] ),
+			),
 		);
 	}
 
@@ -329,9 +332,17 @@ function greendiz_build_tool_schema( int $post_id ): ?array {
  * @return array<string, mixed>
  */
 function greendiz_extend_rank_math_schema( array $data ): array {
-	$entities = greendiz_build_core_entities();
-	$data['greendizPerson']  = $entities['greendizPerson'];
-	$data['greendizService'] = $entities['greendizService'];
+	// Keep Rank Math's publisher references and metadata on the same graph node.
+	foreach ( greendiz_build_core_entities() as $key => $entity ) {
+		foreach ( $data as $existing_key => $node ) {
+			if ( ( $node['@id'] ?? '' ) === $entity['@id'] ) {
+				$key    = $existing_key;
+				$entity = array_replace( $node, $entity );
+				break;
+			}
+		}
+		$data[ $key ] = $entity;
+	}
 
 	$faq_items = greendiz_collect_current_faq_entities();
 	if ( ! empty( $faq_items ) ) {

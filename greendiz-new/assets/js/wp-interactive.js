@@ -30,6 +30,46 @@
     });
   }
 
+  const moreArticles = document.querySelector('.related-more');
+  const relatedGrid = document.getElementById('related-grid');
+  if (moreArticles && relatedGrid && window.fetch) {
+    const status = document.querySelector('.related-status');
+    const url = new URL(moreArticles.dataset.url, document.baseURI);
+    let page = 2;
+    moreArticles.hidden = false;
+    moreArticles.addEventListener('click', async () => {
+      if (moreArticles.getAttribute('aria-busy') === 'true') return;
+      moreArticles.setAttribute('aria-busy', 'true');
+      status.textContent = '';
+      url.searchParams.set('page', page);
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error();
+        const batch = await response.json();
+        if (typeof batch.html !== 'string') throw new Error();
+        const template = document.createElement('template');
+        template.innerHTML = batch.html;
+        const seen = new Set([...relatedGrid.querySelectorAll('a')].map(link => link.href));
+        const cards = [...template.content.querySelectorAll('.blog-card')].filter(
+          card => !seen.has(card.querySelector('a').href)
+        );
+        relatedGrid.append(...cards);
+        page++;
+        moreArticles.hidden = !batch.more;
+        if (cards.length) {
+          cards[0].querySelector('a').focus({ preventScroll: true });
+          cards[0].scrollIntoView({ block: 'nearest' });
+        } else {
+          status.textContent = 'Нет новых материалов в этой подборке.';
+        }
+      } catch {
+        status.textContent = 'Не удалось загрузить статьи. Попробуйте ещё раз или откройте «Все статьи».';
+      } finally {
+        moreArticles.removeAttribute('aria-busy');
+      }
+    });
+  }
+
   function pluralize(count, one, few, many) {
     const n = Math.abs(count) % 100;
     const n1 = n % 10;

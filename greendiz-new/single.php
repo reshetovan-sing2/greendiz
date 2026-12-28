@@ -80,30 +80,8 @@ while ( have_posts() ) :
 		);
 	}
 
-	$related_args = array(
-		'post_type'      => 'post',
-		'post_status'    => 'publish',
-		'posts_per_page' => 3,
-		'post__not_in'   => array( $post_id ),
-		'no_found_rows'  => true,
-	);
-	if ( $primary ) {
-		$related_args['cat'] = $primary->term_id;
-	}
-	$related_posts = get_posts( $related_args );
-	if ( count( $related_posts ) < 3 ) {
-		$exclude_ids = array_merge( array( $post_id ), wp_list_pluck( $related_posts, 'ID' ) );
-		$extra_posts = get_posts(
-			array(
-				'post_type'      => 'post',
-				'post_status'    => 'publish',
-				'posts_per_page' => 3 - count( $related_posts ),
-				'post__not_in'   => $exclude_ids,
-				'no_found_rows'  => true,
-			)
-		);
-		$related_posts = array_merge( $related_posts, $extra_posts );
-	}
+	$related_seed = wp_rand( 1, 1000002 );
+	$related      = greendiz_related_articles( $post_id, $related_seed );
 	?>
 <main id="article-page">
  <?php
@@ -222,53 +200,20 @@ while ( have_posts() ) :
   </article>
  </div>
 
- <?php if ( ! empty( $related_posts ) ) : ?>
+ <?php if ( ! empty( $related['posts'] ) ) : ?>
   <section class="article-related wrap" aria-labelledby="related-title">
    <div class="article-related-head">
     <h2 id="related-title">Читайте также</h2>
     <a class="article-related-all" href="<?php echo esc_url( $blog_url ); ?>">Все статьи</a>
    </div>
-   <div class="blog-grid article-related-grid">
-    <?php foreach ( $related_posts as $rel ) : ?>
-     <?php
-     $rid          = (int) $rel->ID;
-     $rcats        = get_the_category( $rid );
-     $rcat         = ! empty( $rcats ) ? $rcats[0]->name : 'Статья';
-     $rctor        = greendiz_get_construktor_parts( $rid );
-     $rcontent     = trim( (string) get_post_field( 'post_content', $rid ) . "\n" . $rctor['html'] );
-     $rexcerpt     = (string) greendiz_field( 'post_lead', $rid, '' );
-     if ( '' === $rexcerpt ) {
-     	$rexcerpt = wp_trim_words( wp_strip_all_tags( get_the_excerpt( $rid ) ), 22, '…' );
-     }
-     if ( '' === $rexcerpt && '' !== $rctor['html'] ) {
-     	$rexcerpt = wp_trim_words( wp_strip_all_tags( $rctor['html'] ), 22, '…' );
-     }
-     $rread = (string) greendiz_field( 'post_reading_time', $rid, '' );
-     if ( '' === $rread ) {
-     	$rread = greendiz_reading_time( $rcontent, true );
-     } else {
-     	$rread = trim( (string) preg_replace( '/\s+чтения$/u', '', $rread ) );
-     }
-     ?>
-     <article class="blog-card">
-      <a class="blog-card-link" href="<?php echo esc_url( (string) get_permalink( $rid ) ); ?>">
-       <div class="blog-card-body">
-        <div class="blog-card-meta-row">
-         <div class="blog-card-meta">
-          <span class="blog-card-cat"><?php echo esc_html( $rcat ); ?></span>
-          <span class="blog-card-time"><?php echo esc_html( $rread ); ?></span>
-         </div>
-         <svg aria-hidden="true"><use href="#diagonal"/></svg>
-        </div>
-        <h3 class="blog-card-title"><?php echo esc_html( get_the_title( $rid ) ); ?></h3>
-        <?php if ( '' !== $rexcerpt ) : ?>
-         <p class="blog-card-excerpt"><?php echo esc_html( $rexcerpt ); ?></p>
-        <?php endif; ?>
-       </div>
-      </a>
-     </article>
-    <?php endforeach; ?>
+   <div class="blog-grid article-related-grid" id="related-grid">
+    <?php get_template_part( 'template-parts/related-articles', null, $related ); ?>
    </div>
+   <?php if ( $related['more'] ) : ?>
+    <button type="button" class="section-link related-more" hidden aria-controls="related-grid"
+     data-url="<?php echo esc_url( add_query_arg( 'seed', $related_seed, rest_url( 'greendiz/v1/articles/' . $post_id . '/related' ) ) ); ?>">Показать ещё</button>
+    <p class="related-status" role="status"></p>
+   <?php endif; ?>
   </section>
  <?php endif; ?>
 </main>

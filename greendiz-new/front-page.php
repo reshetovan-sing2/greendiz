@@ -23,7 +23,12 @@ $contacts_url  = greendiz_get_url( 'contacts' );
 $hero_heading      = (string) greendiz_field( 'hero_heading', $front_id, 'Анастасия Гриндиз' );
 $hero_intro_strong = (string) greendiz_field( 'hero_intro_strong', $front_id, "Проектирую\nинтерфейсы\nи пишу код —" );
 $hero_intro_text   = (string) greendiz_field( 'hero_intro_text', $front_id, "дизайн и разработка\nсайта в одних руках." );
-$portrait_url      = $img_uri . '/portrait.webp';
+// ACF textareas can return literal line breaks or formatted <br> tags.
+$intro_lines = static function ( string $text ): string {
+	return trim( wp_strip_all_tags( preg_replace( '~<br\s*/?>\s*~i', "\n", $text ) ) );
+};
+$vdoh_url     = greendiz_get_case_url_by_slug( 'vdoh' );
+$portrait_url = $img_uri . '/portrait.webp';
 
 // Selected projects lead the grid. Keep an intentionally empty selection empty.
 $project_ids    = greendiz_home_project_ids();
@@ -66,21 +71,19 @@ if ( ! is_array( $services ) || empty( $services ) ) {
 
 $specialty_label  = (string) greendiz_field( 'specialty_label', $front_id, 'Отдельное направление' );
 $specialty_title  = (string) greendiz_field( 'specialty_title', $front_id, 'Сайты для психологов' );
-$specialty_desc   = (string) greendiz_field( 'specialty_description', $front_id, 'Бережные, спокойные и понятные сайты для частной практики, психотерапевтов и коучей.' );
+$specialty_desc   = (string) greendiz_field( 'specialty_description', $front_id, 'Помогаю психологам и психотерапевтам рассказать о своей практике так, чтобы будущему клиенту было проще понять, подходит ли ему специалист, и решиться на первую встречу.' );
 $specialty_points = greendiz_field( 'specialty_points', $front_id, array() );
-if ( ! is_array( $specialty_points ) || empty( $specialty_points ) ) {
-	$specialty_points = array(
-		array( 'text' => 'Структура с фокусом на доверие' ),
-		array( 'text' => 'Онлайн-запись и интеграции' ),
-		array( 'text' => 'Лёгкое редактирование текстов' ),
-	);
-}
 $specialty_url = (string) greendiz_field( 'specialty_url', $front_id, 'https://psy.greendiz.ru/' );
 
 // 3. About + Reviews pulled from selected Portfolio cases (original `tekst-opisanie` & `reviews_list`).
 $about_text = (string) greendiz_field( 'tekst-opisanie', $front_id, '' );
 if ( '' === $about_text ) {
 	$about_text = (string) greendiz_field( 'about_text', $front_id, '' );
+}
+// Replace only the original published copy at render time. Never update stored fields.
+$original_bio = 'В разработке 10+ лет, за это время сотрудничала с личными брендами, крупными компаниями и госструктурами, соло и в команде, реализовано 60+ проектов различной сложности.';
+if ( $original_bio === trim( wp_strip_all_tags( $about_text ) ) ) {
+	$about_text = '';
 }
 $about_stats = greendiz_field( 'about_stats', $front_id, array() );
 if ( ! is_array( $about_stats ) || empty( $about_stats ) ) {
@@ -154,14 +157,14 @@ if ( empty( $featured_article_ids ) ) {
  <section class="wrap hero" aria-labelledby="name">
   <h1 id="name"><?php echo esc_html( $hero_heading ); ?></h1>
   <div class="stage">
-   <p class="intro"><strong><?php echo nl2br( esc_html( $hero_intro_strong ) ); ?></strong> <?php echo nl2br( esc_html( $hero_intro_text ) ); ?></p>
+   <p class="intro"><strong><?php echo esc_html( $intro_lines( $hero_intro_strong ) ); ?></strong> <?php echo esc_html( $intro_lines( $hero_intro_text ) ); ?></p>
    <div class="portrait">
     <div class="portrait-figure">
      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 979" aria-hidden="true" class="gd-back">
       <path fill="#161515" d="M681 554Q702 473 803 460C903 446 936 548 859 617L850 700Z"/>
      </svg>
      <img src="<?php echo esc_url( $portrait_url ); ?>" width="976" height="979" alt="<?php echo esc_attr( $hero_heading ); ?>" fetchpriority="high">
-     <button type="button" class="cat" data-url="<?php echo esc_url( greendiz_get_case_url_by_slug( 'vdoh' ) ); ?>" aria-label="Кот из кейса «Вдох». Открыть проект" aria-haspopup="dialog" aria-controls="case">
+     <a class="cat" href="<?php echo esc_url( $vdoh_url ); ?>" aria-label="Кот из кейса «Вдох». Открыть проект">
       <span class="cat-speech" aria-hidden="true">
        <span>Там можно<br>посмотреть кейс</span>
        <svg class="cat-speech-tail" viewBox="0 0 24 16" fill="none" aria-hidden="true">
@@ -201,15 +204,15 @@ if ( empty( $featured_article_ids ) ) {
         <use class="gd-paw-point" href="#gd-point" opacity="0"/>
        </g>
       </svg>
-     </button>
+     </a>
     </div>
    </div>
-   <button type="button" class="cat-note" aria-haspopup="dialog" aria-controls="case">
+   <a class="cat-note" href="<?php echo esc_url( $vdoh_url ); ?>" aria-label="Открыть кейс «Вдох»">
     <span>кот из кейса</span> <u>«Вдох»</u>
     <svg viewBox="0 0 300 160" fill="none" aria-hidden="true">
      <path d="M282 5C310 57 219 113 204 77C191 44 247 17 244 57C240 110 137 179 7 143M24 137L7 143L21 155" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-   </button>
+   </a>
    <a class="pill view-work" href="#work">Смотреть проекты</a>
   </div>
  </section>
@@ -244,7 +247,7 @@ if ( empty( $featured_article_ids ) ) {
      	continue;
      }
      ?>
-     <details>
+     <details name="services">
       <summary><?php echo esc_html( $s_title ); ?></summary>
       <div class="disclosure-body">
        <p><?php echo esc_html( $s_desc ); ?></p>
@@ -263,7 +266,7 @@ if ( empty( $featured_article_ids ) ) {
     </div>
     <div class="specialty-copy">
      <p><?php echo esc_html( $specialty_desc ); ?></p>
-     <?php if ( ! empty( $specialty_points ) ) : ?>
+     <?php if ( is_array( $specialty_points ) && $specialty_points ) : ?>
       <ul>
        <?php foreach ( $specialty_points as $pt ) : ?>
         <?php if ( ! empty( $pt['text'] ) ) : ?>
@@ -272,10 +275,10 @@ if ( empty( $featured_article_ids ) ) {
        <?php endforeach; ?>
       </ul>
      <?php endif; ?>
+     <?php if ( '' !== $specialty_url ) : ?>
+      <a class="pill" href="<?php echo greendiz_safe_url( $specialty_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( 'Подробнее: ' . $specialty_title . ', откроется в новой вкладке' ); ?>">Подробнее<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+     <?php endif; ?>
     </div>
-    <?php if ( '' !== $specialty_url ) : ?>
-     <a class="pill" href="<?php echo greendiz_safe_url( $specialty_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( 'Подробнее: ' . $specialty_title . ', откроется в новой вкладке' ); ?>">Подробнее<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-    <?php endif; ?>
    </article>
   <?php endif; ?>
  </section>
@@ -286,11 +289,10 @@ if ( empty( $featured_article_ids ) ) {
     <h2 id="about-title">Обо мне</h2>
     <div class="about-copy">
      <?php if ( '' !== $about_text ) : ?>
-      <?php echo wp_kses_post( $about_text ); ?>
+      <?php echo wp_kses_post( wpautop( $about_text ) ); ?>
      <?php else : ?>
-      <p>Я начинаю с вопросов, которые задают ваши клиенты. Из ответов складываются структура сайта, тексты, визуальный образ и детали интерфейса.</p>
-      <p>Первые эскизы показываю сразу в браузере. Можно открыть сайт на телефоне, пройти путь клиента и решить, что стоит изменить.</p>
-      <p>Использую AI-инструменты там, где они ускоряют рутину. За логику, характер дизайна, скорость и предсказуемость запуска отвечаю лично.</p>
+      <p>За годы работы я убедилась, что даже у компаний из одной сферы могут быть совершенно разные задачи. Поэтому сначала мы с вами обсуждаем, как устроен ваш бизнес, кто ваши клиенты и чего вы ждёте от сайта.</p>
+      <p>Вам не придётся разбираться в технических деталях или самостоятельно составлять техзадание. Я помогу определиться со структурой, содержанием и функциональностью сайта, объясню возможные решения и возьму на себя их реализацию.</p>
      <?php endif; ?>
     </div>
     <?php if ( ! empty( $about_stats ) ) : ?>

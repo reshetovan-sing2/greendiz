@@ -6,6 +6,7 @@ const heroName=$('#name');
 function fitHeroName(){
  if(!heroName)return;
  heroName.style.fontSize='';
+ if(matchMedia('(max-width:530px)').matches)return;
  const range=document.createRange();
  range.selectNodeContents(heroName);
  const width=range.getBoundingClientRect().width;
@@ -162,16 +163,6 @@ function setupCat() {
   window.addEventListener('blur',()=>setPose(0));
   reducedMotion.addEventListener('change',reset);
 
-  for (const trigger of [cat,note]) {
-    if (trigger.tagName !== 'A') {
-      trigger.onclick=()=>{
-        setPose(0);
-        const vdoh=projects.find(p=>p.id==='vdoh');
-        if(vdoh)showProject(vdoh,trigger);
-        else if(cat.dataset.url)location.assign(cat.dataset.url);
-      };
-    }
-  }
   return () => setPose(0);
 }
 const restCat=setupCat();
@@ -310,8 +301,17 @@ function warmOnIntent(control,getProject,index=0){
  control.addEventListener('focus',warm);
 }
 warmOnIntent(nextButton,()=>activeProject&&nextProject(activeProject));
-for(const trigger of $$('.stage .cat,.stage .cat-note')){
- warmOnIntent(trigger,()=>projects.find(p=>p.id==='vdoh'));
+const vdoh=projects.find(p=>p.id==='vdoh');
+if(vdoh)for(const trigger of $$('.stage .cat,.stage .cat-note')){
+ trigger.setAttribute('aria-haspopup','dialog');
+ trigger.setAttribute('aria-controls','case');
+ warmOnIntent(trigger,()=>vdoh);
+ trigger.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button!==0)return;
+  event.preventDefault();
+  restCat();
+  showProject(vdoh,trigger);
+ });
 }
 
 // Keep the current card or slide visible until the replacement can be painted.
