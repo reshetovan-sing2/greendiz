@@ -370,8 +370,9 @@ dialog p{color:#53504b}
   width:30%;min-height:44px;padding:0;transform:translateY(-6cqw) rotate(-5deg)
  }
  .cat-note span{font-size:clamp(18px,6.1cqw,30px);line-height:1;transform:none}
- .cat-note u{margin:.05em 0 0;font:400 clamp(21px,7cqw,34px)/1 Caveat,cursive;letter-spacing:-.03em;text-underline-offset:.1em;text-decoration-thickness:.05em}
- .cat-note svg{display:none}
+ .cat-note u{color:var(--blue);margin:.05em 0 0;font:400 clamp(21px,7cqw,34px)/1 Caveat,cursive;letter-spacing:-.03em;text-underline-offset:.1em;text-decoration-thickness:.05em}
+ .cat-note svg{width:65%;height:auto;right:13%;top:116%;transform:rotate(-15deg)}
+ .cat-note path{stroke-width:5}
  .intro{grid-area:2/1;margin:clamp(22px,6cqw,32px) 0 0;font-size:clamp(17px,5.05cqw,23px);max-width:23em;text-wrap:balance;overflow-wrap:anywhere}
  .intro strong{font-size:clamp(23px,7.65cqw,38px);margin:0 0 .32em -.03em;line-height:1.08;max-width:15em;text-wrap:balance}
  .view-work{grid-area:3/1;justify-self:start;margin:clamp(18px,4.6cqw,26px) 0 0;font-size:clamp(17px,4.8cqw,21px)}
