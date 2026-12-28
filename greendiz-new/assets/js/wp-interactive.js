@@ -83,9 +83,41 @@
   // 1. Portfolio archive category filter
   const portfolioFilters = document.getElementById('wp-portfolio-filters');
   const portfolioGrid = document.getElementById('wp-portfolio-grid');
-  if (portfolioFilters && portfolioGrid) {
+  const toggle = document.querySelector('.portfolio-filter-toggle');
+  if (portfolioFilters && portfolioGrid && toggle) {
     const links = [...portfolioFilters.querySelectorAll('[data-cat]')];
     const cards = [...portfolioGrid.querySelectorAll('.portfolio-card')];
+
+    // Keep the server-rendered category links usable with or without the disclosure.
+    const toolbar = portfolioFilters.closest('.portfolio-toolbar');
+    const mobile = matchMedia('(max-width:740px)');
+    function setFilterOpen(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('span').textContent = open
+        ? 'Тип проекта'
+        : portfolioFilters.querySelector('.is-active').textContent;
+    }
+    function returnToFilter() {
+      setFilterOpen(false);
+      toggle.focus({ preventScroll: true });
+      toggle.scrollIntoView({ block: 'nearest' });
+    }
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setFilterOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    toolbar.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      returnToFilter();
+    });
+    function closeOutside(event) {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !toolbar.contains(event.target)) setFilterOpen(false);
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    mobile.addEventListener('change', () => {
+      setFilterOpen(false);
+      if (mobile.matches && portfolioFilters.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+      placeMarker();
+    });
 
     const marker = document.createElement('span');
     marker.className = 'portfolio-marker';
@@ -93,8 +125,8 @@
     portfolioFilters.prepend(marker);
     let glide, fade;
 
-    // Measure both axes: on phones the selected category can change rows.
     function placeMarker(animate = false) {
+      if (mobile.matches) return;
       const active = portfolioFilters.querySelector('.is-active');
       if (!active) return;
       const from = marker.getBoundingClientRect();
@@ -162,14 +194,16 @@
     links.forEach(link => link.addEventListener('click', event => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (link.classList.contains('is-active')) return;
-      const url = new URL(location.href);
-      url.searchParams.delete('cat');
-      const category = new URL(link.href).searchParams.get('project_category');
-      if (category) url.searchParams.set('project_category', category);
-      else url.searchParams.delete('project_category');
-      history.replaceState(history.state, '', url);
-      filterProjects(link);
+      if (!link.classList.contains('is-active')) {
+        const url = new URL(location.href);
+        url.searchParams.delete('cat');
+        const category = new URL(link.href).searchParams.get('project_category');
+        if (category) url.searchParams.set('project_category', category);
+        else url.searchParams.delete('project_category');
+        history.replaceState(history.state, '', url);
+        filterProjects(link);
+      }
+      if (mobile.matches) returnToFilter();
     }));
   }
 

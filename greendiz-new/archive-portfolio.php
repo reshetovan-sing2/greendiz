@@ -53,6 +53,13 @@ $archive   = greendiz_get_url( 'portfolio' );
 
  <?php if ( ! empty( $terms ) ) : ?>
   <nav class="portfolio-toolbar" aria-label="Фильтр проектов по типу">
+   <button class="portfolio-filter-toggle" type="button" aria-expanded="false" aria-controls="wp-portfolio-filters" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+     <path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+    </svg>
+    <span><?php echo esc_html( $filters[ $active ] ); ?></span>
+    <svg aria-hidden="true"><use href="#chevron"/></svg>
+   </button>
    <div class="portfolio-filters" id="wp-portfolio-filters">
     <?php foreach ( $filters as $slug => $label ) :
      $slug = (string) $slug;
