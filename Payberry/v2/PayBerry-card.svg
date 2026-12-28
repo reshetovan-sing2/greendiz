@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1026" height="648" viewBox="0 0 342 216">
+<defs>
+<clipPath id="edge"><rect width="342" height="216" rx="13"/></clipPath>
+<clipPath id="berry"><circle cx="217" cy="173" r="116"/></clipPath>
+<linearGradient id="foil" x2="1" y2="1"><stop stop-color="#929496"/><stop offset=".24" stop-color="#fefbf3"/><stop offset=".47" stop-color="#b5b3af"/><stop offset=".8" stop-color="#f3efdf"/><stop offset="1" stop-color="#aaa6a2"/></linearGradient>
+<linearGradient id="light" x2=".7" y2="1"><stop stop-color="white" stop-opacity=".24"/><stop offset=".48" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#4b131c" stop-opacity=".11"/></linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+<rect width="342" height="216" fill="#f7edda"/>
+<circle cx="84" cy="136" r="84" fill="#0088b5"/><rect y="136" width="32" height="80" fill="#0088b5"/>
+<rect x="124" width="34" height="148" rx="17" fill="#fb473d"/>
+<circle cx="217" cy="173" r="116" fill="#fc423b"/>
+<path d="M124 62Q145 73 158 96L158 133H124Z" fill="#bb415b"/>
+<circle cx="84" cy="136" r="84" fill="#734675" clip-path="url(#berry)"/>
+<path id="petal" d="M215 79Q223 -5 340 -9Q328 80 215 79" fill="#34b65a"/>
+<path d="M215 79Q223 -5 340 -9Q328 80 215 79" clip-path="url(#berry)" fill="#ffda2e"/>
+<rect width="342" height="216" fill="url(#light)"/>
+<g transform="translate(266 88)" stroke="#3e4043" stroke-width=".78">
+<rect width="44" height="35" rx="6" fill="url(#foil)"/>
+<path d="M0 9H13V0M0 17.5H13V9M0 26H13V17.5M13 26V35M44 9H31V0M44 17.5H31V9M44 26H31V17.5M31 26V35M13 7H31M13 28H31" fill="none"/></g>
+<g fill="white" transform="translate(-200 0)"><circle cx="242" cy="192" r="1.8"/><circle cx="249" cy="192" r="1.8"/><text x="257" y="196" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">2486</text></g>
+<rect x=".5" y=".5" width="341" height="215" rx="13" fill="none" stroke="white" stroke-opacity=".38"/>
+</g></svg>
