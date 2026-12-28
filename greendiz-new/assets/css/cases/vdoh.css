@@ -1,5 +1,6 @@
 /* Case Hero (editorial presentation, no landing-page CTA) */
-.case-hero{padding:clamp(10px,1.5vw,24px) 0 var(--rhythm)}
+.case-hero{padding:clamp(10px,1.5vw,24px) 0 0}
+.vdoh-case .case-summary{padding-block:clamp(18px,2vw,26px)}
 .case-hero-head{
  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
  gap:clamp(20px,3.6vw,64px);align-items:end;

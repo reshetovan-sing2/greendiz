@@ -119,6 +119,11 @@ $img_uri = GREENDIZ_URI . '/assets/images';
     <div class="rose-slide" data-label="Лендинг" data-caption="На одной странице участники клуба находят промокоды, подарки и специальные предложения.">
      <div class="rose-paper"><div class="rose-image"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-landing.webp' ); ?>" alt="Лендинг клуба Privée" width="1200" height="784" decoding="async"></div></div>
     </div>
+    <div class="rose-slide rose-phones" hidden data-label="Телефон" data-caption="Выберите экран, чтобы рассмотреть предложения клуба на телефоне.">
+     <button type="button" aria-label="Клуб Privée и промокод на скидку" aria-pressed="true"><img data-preview-src="<?php echo esc_url( $img_uri . '/cases/yves-rocher/phone-privee.webp' ); ?>" alt="" width="542" height="1090" decoding="async"></button>
+     <button type="button" aria-label="Скидка в зависимости от количества товаров" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/cases/yves-rocher/phone-offer.webp' ); ?>" alt="" width="542" height="1090" decoding="async"></button>
+     <button type="button" aria-label="Хиты лета — третий товар в подарок" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/cases/yves-rocher/phone-summer.webp' ); ?>" alt="" width="542" height="1090" decoding="async"></button>
+    </div>
     <div class="rose-slide rose-mail" hidden data-label="Письма" data-caption="Четыре письма для участников клуба. Выберите письмо, чтобы вывести его на передний план.">
      <button type="button" aria-label="Письмо о парфюмерии" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-perfume.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
      <button type="button" aria-label="Письмо об уходе за телом" aria-pressed="true"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-body.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>

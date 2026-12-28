@@ -230,11 +230,13 @@ function nextProject(p){
  const visible=projects.filter(item=>!item.card.closest('[hidden]'));
  return visible[(visible.indexOf(p)+1)%visible.length];
 }
-const letters=$$('.rose-mail button');
-for(const letter of letters)letter.onclick=e=>{
- if(swiped&&e.detail!==0)return;
- for(const item of letters)item.setAttribute('aria-pressed',String(item===letter));
-};
+for(const group of $$('.rose-mail,.rose-phones',art)){
+ const buttons=$$('button',group);
+ for(const button of buttons)button.onclick=e=>{
+  if(swiped&&e.detail!==0)return;
+  for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+ };
+}
 const scenes=new Map();
 for(const scene of $$('[data-scene]',art)){
  const slides=$$('[data-label]',scene);

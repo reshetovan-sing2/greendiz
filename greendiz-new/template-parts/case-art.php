@@ -32,7 +32,7 @@ $image = static function ( string $class, string $path, int $width, int $height 
   <?php $image( 'credit', 'cards/scanner.webp', 820, 522 ); ?>
   <span class="scan-line"></span>
  <?php elseif ( 'yves-rocher' === $slug ) : ?>
-  <?php $image( 'letter', 'cards/flower.webp', 512, 654 ); ?>
+  <?php $image( 'letter', 'yves-rocher-email-body.webp', 542, 1084 ); ?>
   <?php $image( 'card-phone notice', 'cards/privee.webp', 440, 885 ); ?>
  <?php elseif ( 'vetreno' === $slug ) : ?>
   <span class="card-glow"></span>
