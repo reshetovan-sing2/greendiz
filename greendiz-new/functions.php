@@ -57,6 +57,15 @@ function greendiz_enqueue_assets(): void {
 		$css_ver
 	);
 
+	if ( is_front_page() || is_page_template( 'page-front.php' ) || is_post_type_archive( 'portfolio' ) || is_singular( 'portfolio' ) ) {
+		wp_enqueue_style(
+			'greendiz-portfolio',
+			GREENDIZ_URI . '/assets/css/portfolio.css',
+			array( 'greendiz-main' ),
+			(string) filemtime( GREENDIZ_DIR . '/assets/css/portfolio.css' )
+		);
+	}
+
 	// Remove unused WordPress default block/emoji bloat on front-end for Core Web Vitals.
 	if ( ! is_admin() ) {
 		wp_dequeue_style( 'classic-theme-styles' );

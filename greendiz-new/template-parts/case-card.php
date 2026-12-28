@@ -1,46 +1,56 @@
 <?php
-/**
- * Reusable Portfolio Case Card.
- *
- * Clean layout without year or deliverables strip (per approved design).
- *
- * @package Greendiz
- */
-
+/** Project link. Only the featured grid and archive opt into the dialog. */
 defined( 'ABSPATH' ) || exit;
 
-$case_id = isset( $args['post_id'] ) ? (int) $args['post_id'] : get_the_ID();
+$case_id = (int) ( $args['post_id'] ?? get_the_ID() );
 if ( $case_id <= 0 ) {
 	return;
 }
 
-$card        = greendiz_card_data( $case_id );
-$title       = $card['name'];
-$permalink   = (string) get_permalink( $case_id );
-$categories  = greendiz_case_categories( $case_id );
-$description = $card['description'];
-$tint  = greendiz_safe_hex( (string) greendiz_field( 'case_card_tint', $case_id, '#e7e2d8' ) );
-$cover = greendiz_get_case_cover( $case_id );
-
-$term_slugs = array_keys( $categories );
-$is_hidden  = ! empty( $args['hidden'] );
-$loading    = ! empty( $args['eager'] ) ? 'eager' : 'lazy';
+$card       = greendiz_card_data( $case_id );
+$categories = greendiz_case_categories( $case_id );
+$label      = $card['type'] ?: ( $card['title'] ?? '' );
+$summary    = $card['summary'] ?? $card['description'];
+$custom     = isset( greendiz_card_seeds()[ $card['id'] ] );
+$loading    = empty( $args['eager'] ) ? 'lazy' : 'eager';
+if ( ! empty( $args['preview'] ) ) {
+	$preview = array(
+		'id'     => $card['id'],
+		'name'   => $card['name'],
+		'title'  => $card['title'] ?? $label,
+		'domain' => $card['domain'] ?? '',
+		'lead'   => $card['lead'] ?? $card['description'],
+	);
+}
 ?>
-<article class="portfolio-card" data-cats="<?php echo esc_attr( implode( ' ', $term_slugs ) ); ?>"<?php echo $is_hidden ? ' hidden' : ''; ?>>
- <a class="card portfolio-card-btn"<?php if ( ! empty( $args['home'] ) ) : ?> data-project="<?php echo esc_attr( wp_json_encode( $card, JSON_UNESCAPED_UNICODE ) ); ?>"<?php endif; ?> href="<?php echo esc_url( $permalink ); ?>">
-  <span class="poster" style="--tint:<?php echo esc_attr( $tint ); ?>">
-   <?php if ( $cover['url'] ) : ?>
-   <img src="<?php echo esc_url( $cover['url'] ); ?>" width="<?php echo esc_attr( (string) $cover['width'] ); ?>" height="<?php echo esc_attr( (string) $cover['height'] ); ?>" alt="" loading="<?php echo esc_attr( $loading ); ?>" decoding="async">
+<article class="portfolio-card" data-cats="<?php echo esc_attr( implode( ' ', array_keys( $categories ) ) ); ?>"<?php echo empty( $args['hidden'] ) ? '' : ' hidden'; ?>>
+ <a class="portfolio-card-btn" href="<?php echo esc_url( get_permalink( $case_id ) ); ?>"
+    data-cover="<?php echo esc_attr( $custom ? $card['id'] : 'default' ); ?>"
+    <?php if ( isset( $preview ) ) : ?>
+    data-project="<?php echo esc_attr( wp_json_encode( $preview, JSON_UNESCAPED_UNICODE ) ); ?>"
+    <?php endif; ?>>
+  <span class="card-heading">
+   <strong><?php echo esc_html( $card['name'] ); ?></strong>
+   <?php if ( $label ) : ?>
+    <span class="card-label"><?php echo esc_html( $label ); ?></span>
    <?php endif; ?>
   </span>
-  <span class="caption portfolio-caption">
-   <strong><?php echo esc_html( $title ); ?></strong>
-   <?php foreach ( $categories as $category ) : ?>
-    <span class="case-type"><?php echo esc_html( $category ); ?></span>
-   <?php endforeach; ?>
-  </span>
-  <?php if ( '' !== $description ) : ?>
-   <span class="card-description portfolio-card-desc"><?php echo esc_html( $description ); ?></span>
+  <span class="card-arrow" aria-hidden="true"><svg><use href="#diagonal"/></svg></span>
+  <?php if ( $custom ) : ?>
+   <?php get_template_part( 'template-parts/case-art', null, array( 'slug' => $card['id'], 'loading' => $loading ) ); ?>
+  <?php else : ?>
+   <?php
+   $cover = greendiz_get_case_cover( $case_id );
+   $tint  = greendiz_safe_hex( (string) greendiz_field( 'case_card_tint', $case_id, '#e7e2d8' ) );
+   ?>
+   <span class="card-art" style="background-color:<?php echo esc_attr( $tint ); ?>">
+    <?php if ( $cover['url'] ) : ?>
+     <img class="card-photo" src="<?php echo esc_url( $cover['url'] ); ?>" width="<?php echo (int) $cover['width']; ?>" height="<?php echo (int) $cover['height']; ?>" alt="" loading="<?php echo esc_attr( $loading ); ?>" decoding="async">
+    <?php endif; ?>
+   </span>
+  <?php endif; ?>
+  <?php if ( '' !== $summary ) : ?>
+   <span class="card-summary"><?php echo esc_html( $summary ); ?></span>
   <?php endif; ?>
  </a>
 </article>

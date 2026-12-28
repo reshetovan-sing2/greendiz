@@ -79,6 +79,7 @@ $archive   = greendiz_get_url( 'portfolio' );
         null,
         array(
           'post_id'  => $case->ID,
+          'preview'  => true,
           'hidden'   => ! $matches,
           'eager'    => $matches && $visible <= 2,
         )
@@ -102,4 +103,8 @@ $archive   = greendiz_get_url( 'portfolio' );
  ?>
 </main>
 <?php
+get_template_part( 'template-parts/case-preview', null, array(
+	'ids'     => wp_list_pluck( $all_cases, 'ID' ),
+	'archive' => true,
+) );
 get_footer();

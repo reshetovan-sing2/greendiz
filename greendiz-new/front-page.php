@@ -2,8 +2,7 @@
 /**
  * Front Page Template (Homepage).
  *
- * Uses bundled theme photos directly (no admin upload required) and includes the full
- * interactive case preview modal (Vdoh breathing widget, Yves Rocher, Vetreno, Uzunkol).
+ * Uses bundled theme photos directly (no admin upload required) and the shared project previews.
  * Services, reviews, FAQ, and featured articles pull from ACF with clean built-in fallbacks.
  *
  * @package Greendiz
@@ -212,13 +211,16 @@ if ( empty( $featured_article_ids ) ) {
  <section class="section wrap" id="work" tabindex="-1">
   <div class="section-head">
    <h2>Избранные проекты</h2>
+   <a class="section-link" href="<?php echo esc_url( $portfolio_url ); ?>">Все проекты<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </div>
-  <div class="gallery">
+  <div class="gallery" id="featured-grid">
    <?php foreach ( $project_ids as $project_id ) : ?>
-    <?php get_template_part( 'template-parts/case-card', null, array( 'post_id' => $project_id, 'home' => true ) ); ?>
+    <?php get_template_part( 'template-parts/case-card', null, array( 'post_id' => $project_id, 'preview' => true ) ); ?>
    <?php endforeach; ?>
   </div>
-  <a class="section-link" href="<?php echo esc_url( $portfolio_url ); ?>">Все проекты</a>
+  <?php if ( count( $project_ids ) > 4 ) : ?>
+   <button class="pill featured-toggle" type="button" hidden aria-controls="featured-grid" aria-expanded="false">Показать ещё</button>
+  <?php endif; ?>
  </section>
 
  <section class="section wrap" id="services" aria-labelledby="services-title" tabindex="-1">
@@ -390,158 +392,6 @@ if ( empty( $featured_article_ids ) ) {
  <?php endif; ?>
 </main>
 
-<dialog id="case" aria-labelledby="case-title">
- <div class="preview-bar">
-  <button type="button" class="preview-exit"><svg aria-hidden="true"><use href="#chevron"/></svg>На главную</button>
-  <button type="button" class="preview-next"><span>Следующий проект</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
-  <button type="button" class="case-close circle" aria-label="Закрыть предпросмотр" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
- </div>
- <div class="preview-body">
-  <div class="preview-info">
-   <div class="preview-kicker"></div>
-   <h2 id="case-title"></h2>
-   <p class="preview-lead"></p>
-   <div class="screen-options" role="tablist" aria-label="Экраны проекта"></div>
-   <p class="preview-note" aria-live="polite"></p>
-   <a class="preview-link pill" href="<?php echo esc_url( $portfolio_url ); ?>">Смотреть кейс<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-  </div>
-  <div class="preview-art">
-   <div class="rx-preview">
-    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/desktop.webp' ); ?>" width="1920" height="1340" alt="Первый экран лендинга RedExpress" data-caption="На первом экране магазин сразу видит предложение — первые 10 отправлений бесплатно." decoding="async">
-    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/mobile.webp' ); ?>" width="780" height="2071" alt="Мобильная версия лендинга" data-caption="На телефоне под фотографией посылки собраны условия доставки." decoding="async" hidden>
-    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/slide-4.webp' ); ?>" width="1600" height="900" alt="Слайд о примерке и частичном выкупе" data-caption="В презентации объясняем частичный выкуп. Покупатель примеряет две пары, оплачивает одну, а вторую курьер возвращает магазину." decoding="async" hidden>
-   </div>
-   <div class="lake-scene">
-    <div class="lake-slide" data-caption="Гость сразу видит берег Рыбинского моря и может проверить свободные даты.">
-     <img class="wave-lines" data-preview-src="<?php echo esc_url( $img_uri . '/wave-lines.svg' ); ?>" alt="">
-     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-booking.webp' ); ?>" alt="Главная страница глэмпинга с формой бронирования" width="1200" height="760" decoding="async"></div></div>
-    </div>
-    <div class="lake-slide lake-phones" hidden data-caption="Сфера с купелью или лодж у воды? На первом экране каждого домика — фото, цена и кнопка проверки дат.">
-     <div class="lake-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-sphere.webp' ); ?>" alt="Сфера с купелью" width="678" height="1428" decoding="async"></div></div></div>
-     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-lodge.webp' ); ?>" alt="Страница лоджа Панорама Ривер" width="678" height="1428" decoding="async"></div>
-    </div>
-    <div class="lake-slide lake-phones" hidden data-caption="Карточки развлечений помогают выбрать занятие, а в разделе услуг можно сравнить цены на прокат.">
-     <div class="lake-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-entertainment.webp' ); ?>" alt="Каталог развлечений" width="678" height="1428" decoding="async"></div></div></div>
-     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-rental.webp' ); ?>" alt="Услуги и цены на прокат" width="678" height="1428" decoding="async"></div>
-    </div>
-   </div>
-   <div class="app-scene">
-    <img class="app-spark" data-preview-src="<?php echo esc_url( $img_uri . '/app-spark.svg' ); ?>" alt="">
-    <div class="app-stage">
-     <div class="grip">
-      <div class="device">
-       <div class="vdoh-slide vdoh-demo" data-caption="Кот задаёт спокойный темп вдоха и выдоха. Попробуйте ритм и ночную тему прямо здесь.">
-        <div class="vdoh-top">
-         <div class="vdoh-logo" aria-label="Вдох с котом">
-          <svg class="vdoh-logo-mark" viewBox="0 0 90 32" aria-hidden="true">
-           <circle cx="16" cy="18" r="11" stroke-dasharray="2 3.76"/>
-           <path d="M6.67 12.17L7.9 5.6L11.53 7.95M25.33 12.17L24.1 5.6L20.47 7.95" stroke-width="1.8" stroke-linejoin="round"/>
-           <circle class="dot" cx="16" cy="18" r="5.8"/>
-           <text class="vdoh-logo-word" x="38" y="18.5">Вдох</text>
-           <text class="vdoh-logo-sub" x="38" y="29.6">с котом</text>
-          </svg>
-         </div>
-         <button type="button" class="vdoh-theme-btn" aria-pressed="false" aria-label="Включить ночной режим">
-          <svg class="vdoh-theme-ico" viewBox="0 0 24 24" aria-hidden="true">
-           <g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.1 5.1l1.5 1.5M17.4 17.4l1.5 1.5M5.1 18.9l1.5-1.5M17.4 6.6l1.5-1.5"/></g>
-           <path class="moon" d="M19.8 14.6A8.2 8.2 0 0 1 9.4 4.2a8.2 8.2 0 1 0 10.4 10.4z"/>
-          </svg>
-         </button>
-        </div>
-        <div class="vdoh-heading">
-         <div class="vdoh-h">Сделай вдох.</div>
-         <span class="vdoh-sub">здесь можно не торопиться<svg viewBox="0 0 190 12" aria-hidden="true"><path d="M3 8c30-5 62-6 94-3s62 3 90-2"/></svg></span>
-        </div>
-        <div class="vdoh-orb" aria-hidden="true">
-         <svg class="vdoh-vis vdoh-vis-cat" viewBox="0 0 240 240">
-          <defs><clipPath id="vdoh-cat-clip"><circle cx="120" cy="120" r="111"/></clipPath></defs>
-          <circle class="vdoh-disc" cx="120" cy="120" r="70"/>
-          <circle class="vdoh-guide" cx="120" cy="120" r="112"/>
-          <g clip-path="url(#vdoh-cat-clip)">
-           <g class="vdoh-cat-ch" fill="none" stroke="currentColor" stroke-width="2">
-            <g class="ch-body">
-             <path class="k" stroke="none" d="M22 210L34 182C48 166 68 156 90 150L96 126H144L150 150C172 156 192 166 206 182L218 210V242H22Z"/>
-             <path class="f" stroke="none" d="M94 126H146C148 150 142 196 137 226L136 242H104L103 226C98 196 92 150 94 126Z"/>
-            </g>
-            <g class="ch-head" transform="translate(0 2)">
-             <path d="M91 145C98 163 142 163 149 145C142 156 98 156 91 145Z" fill="#E6DECF" stroke="none"/>
-             <g transform="translate(120 85.5) scale(1.45) translate(-120 -105)">
-              <g transform="translate(120 108) scale(.97) translate(-120 -105)">
-               <g transform="translate(120 0) scale(1.28 1) translate(-120 0)">
-                <path d="M90 100L87 71l24 13z" fill="currentColor"/>
-                <path d="M150 100l3-29-24 13z" fill="currentColor"/>
-                <path d="M93.500 90l-1.500-8 7.500 5zM146.500 90l1.500-8-7.500 5z" fill="#E3A9A2" stroke="none" opacity=".55"/>
-                <path d="M87 112c0-22 14-34 33-34s33 12 33 34c0 19-11.500 34.500-33 34.500S87 131 87 112z" fill="currentColor" stroke="none"/>
-                <path d="M119 93.500H121C121.500 108 122 116 127 121C132 125 141 125 147 121.500C150 119 152 116 153.200 113C153.400 130 143 148.500 120 148.500C97 148.500 86.600 130 86.800 113C88 116 90 119 93 121.500C99 125 108 125 113 121C118 116 118.500 108 119 93.500z" fill="var(--card)" stroke="none"/>
-               </g>
-               <g class="cat-eyes">
-                <ellipse cx="102" cy="111.300" rx="5.600" ry="5.200" fill="#B79A4C" stroke="none"/>
-                <ellipse cx="138" cy="111.300" rx="5.600" ry="5.200" fill="#B79A4C" stroke="none"/>
-                <ellipse cx="102.500" cy="112" rx="2.500" ry="3.800" fill="currentColor" stroke="none"/>
-                <ellipse cx="137.500" cy="112" rx="2.500" ry="3.800" fill="currentColor" stroke="none"/>
-                <path d="M94.600 108.400C94.600 100 109.400 100 109.400 108.400Q102 106.400 94.600 108.400zM130.600 108.400C130.600 100 145.400 100 145.400 108.400Q138 106.400 130.600 108.400z" fill="currentColor" stroke="none"/>
-                <circle cx="100.800" cy="112.500" r="1.100" fill="var(--card)" stroke="none"/>
-                <circle cx="136.800" cy="112.500" r="1.100" fill="var(--card)" stroke="none"/>
-               </g>
-               <path class="cat-shut" d="M96 110.500q6 5 12 0M132 110.500q6 5 12 0" stroke="#E6DECF" stroke-width="1.600"/>
-               <path d="M115.500 125h9l-4.500 5z" fill="currentColor" stroke-width="1.400"/>
-               <path d="M120 130v3M99.500 133.500q10.500 9 20.500-.500 10.500 9.500 20.500 .500" stroke-width="1.600"/>
-              </g>
-             </g>
-            </g>
-           </g>
-          </g>
-         </svg>
-         <svg class="vdoh-vis vdoh-vis-flower" viewBox="0 0 240 240"></svg>
-        </div>
-        <div class="vdoh-cue" aria-live="off">
-         <div class="vdoh-phase">Вдох носом</div>
-         <div class="vdoh-count">4</div>
-         <div class="vdoh-hint">живот наполняется</div>
-        </div>
-        <div class="vdoh-controls">
-         <button type="button" class="vdoh-play-btn" aria-pressed="true" aria-label="Пауза">
-          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor"/></svg>
-          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8 18.5 12l-10 6.2Z" fill="currentColor"/></svg>
-         </button>
-        </div>
-       </div>
-       <img class="vdoh-slide" hidden data-caption="Формат каждой практики подобран под её задачу. Работа с мыслями и вниманием, телесные и письменные практики. У каждой — свой образ и понятное действие." data-preview-src="<?php echo esc_url( $img_uri . '/vdoh-practices.webp' ); ?>" alt="Практики" width="678" height="1428" decoding="async">
-       <img class="vdoh-slide" hidden data-caption="Зарядка с котом: авторские иллюстрации, таймер и два комплекса на 10 и 18 минут, чтобы сбросить напряжение в теле." data-preview-src="<?php echo esc_url( $img_uri . '/vdoh-warmup.webp' ); ?>" alt="Зарядка с котом" width="678" height="1428" decoding="async">
-       <img class="vdoh-slide" hidden data-caption="Дневник настроения, история тестов, статистика и заметки. Данные можно перенести или удалить." data-preview-src="<?php echo esc_url( $img_uri . '/vdoh-cabinet.webp' ); ?>" alt="Дневник" width="678" height="1428" decoding="async">
-      </div>
-     </div>
-    </div>
-   </div>
-   <div class="alpine-scene">
-    <div class="alpine-slide" data-caption="С главной страницы альпинисты переходят к учебным сменам и маршрутам, а туристы — к экскурсиям.">
-     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-desktop.webp' ); ?>" alt="Главная страница альплагеря «Узункол»" width="1200" height="760" decoding="async"></div></div>
-     <img class="alpine-mobile" data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-mobile.webp' ); ?>" alt="Мобильная версия главной страницы" width="760" height="1377" decoding="async">
-    </div>
-    <div class="alpine-slide" hidden data-caption="В карточке коттеджа видны вместимость, цена за сутки и условия проживания.">
-     <div class="app-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-lodging.webp' ); ?>" alt="Проживание в коттеджах" width="678" height="1428" decoding="async"></div></div></div>
-    </div>
-    <div class="alpine-slide" hidden data-caption="В дороге удобно проверить, как организовано питание в лагере и где после похода принять горячий душ.">
-     <img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-dining.webp' ); ?>" alt="Питание в лагере" width="644" height="1078" decoding="async">
-     <img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-bath.webp' ); ?>" alt="Баня и горячий душ" width="624" height="1046" decoding="async">
-    </div>
-   </div>
-   <div class="rose-scene">
-    <div class="rose-slide" data-caption="На одной странице участники клуба находят промокоды, подарки и специальные предложения.">
-     <div class="rose-paper"><div class="rose-image"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-landing.webp' ); ?>" alt="Лендинг клуба Privée" width="1200" height="784" decoding="async"></div></div>
-    </div>
-    <div class="rose-slide rose-mail" hidden data-caption="Четыре письма для участников клуба. Выберите письмо, чтобы вывести его на передний план.">
-     <button type="button" aria-label="Письмо о парфюмерии" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-perfume.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
-     <button type="button" aria-label="Письмо об уходе за телом" aria-pressed="true"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-body.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
-     <button type="button" aria-label="Письмо о весенних ароматах" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-spring.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
-     <button type="button" aria-label="Письмо о подарках" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-gifts.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
-    </div>
-    <div class="rose-slide rose-print" hidden data-caption="За два года я подготовила восемь печатных каталогов. На лендинге объяснила, как теперь получать предложения онлайн.">
-     <img class="rose-catalog" data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-catalog.webp' ); ?>" alt="Разворот печатного каталога Yves Rocher формата А6" width="1152" height="864" decoding="async">
-    </div>
-   </div>
-  </div>
- </div>
-</dialog>
 <?php
+get_template_part( 'template-parts/case-preview', null, array( 'ids' => $project_ids ) );
 get_footer();

@@ -72,24 +72,26 @@
     }));
   }
 
-  const more = document.querySelector('.case-more-toggle');
-  if (more) {
-    const extra = [...document.querySelectorAll('#related-grid > .portfolio-card')].slice(3);
-    function toggleRelated(expanded) {
+  // Keep all project links available when JavaScript is disabled.
+  for (const more of document.querySelectorAll('.case-more-toggle, .featured-toggle')) {
+    const grid = document.getElementById(more.getAttribute('aria-controls'));
+    if (!grid) continue;
+    const limit = more.classList.contains('featured-toggle') ? 4 : 3;
+    const extra = [...grid.querySelectorAll('.portfolio-card')].slice(limit);
+    if (!extra.length) continue;
+    function toggleProjects(expanded) {
       extra.forEach(card => { card.hidden = !expanded; });
       more.setAttribute('aria-expanded', String(expanded));
       more.textContent = expanded ? 'Свернуть' : 'Показать ещё';
     }
-    if (extra.length) {
-      toggleRelated(false);
-      more.hidden = false;
-      more.addEventListener('click', () => {
-        const expand = more.getAttribute('aria-expanded') === 'false';
-        toggleRelated(expand);
-        if (expand) extra[0].querySelector('a')?.focus({ preventScroll: true });
-        (expand ? extra[0] : more).scrollIntoView({ block: 'nearest' });
-      });
-    }
+    toggleProjects(false);
+    more.hidden = false;
+    more.addEventListener('click', () => {
+      const expand = more.getAttribute('aria-expanded') === 'false';
+      toggleProjects(expand);
+      if (expand) extra[0].querySelector('a')?.focus({ preventScroll: true });
+      (expand ? extra[0] : more).scrollIntoView({ block: 'nearest' });
+    });
   }
 
   // 2. FAQ anchor navigation (scrollspy) + live search
