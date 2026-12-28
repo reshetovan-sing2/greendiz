@@ -110,9 +110,14 @@
  .portfolio-card-btn:is(:focus-visible,:hover) .scan-line{animation:card-scan 2s ease-in-out 2}
  .portfolio-card-btn:is(:focus-visible,:hover) .letter{transform:translate(-9%,-4%) rotate(-3deg)}
  .portfolio-card-btn:is(:focus-visible,:hover) .notice{transform:translate(8%,-3%) rotate(3deg)}
- .card-art :is(.vt-lodge,.vt-board,.camp-desktop,.camp-mobile,.pm-cards){transition:transform .4s cubic-bezier(.2,.75,.25,1)}
- .portfolio-card-btn:is(:focus-visible,:hover) .vt-lodge{transform:translateX(-115%)}
- .portfolio-card-btn:is(:focus-visible,:hover) .vt-board{transform:translateX(110%)}
+ .card-art :is(.vt-booking,.vt-lodge,.vt-board){transition:transform .65s cubic-bezier(.4,0,.2,1)}
+ .card-art .vt-booking{transform-origin:50% 25%}
+ .card-art .vt-lodge{left:5%}
+ .card-art .vt-board{right:4%}
+ .portfolio-card-btn:is(:focus-visible,:hover) .vt-booking{transform:scale(1.08)}
+ .card-art :is(.camp-desktop,.camp-mobile,.pm-cards){transition:transform .4s cubic-bezier(.2,.75,.25,1)}
+ .portfolio-card-btn:is(:focus-visible,:hover) .vt-lodge{transform:translateX(-3cqw) scale(.86)}
+ .portfolio-card-btn:is(:focus-visible,:hover) .vt-board{transform:translateX(3cqw) scale(.86)}
  .portfolio-card-btn:not(:hover,:focus-visible) .camp-desktop{transform:translateY(-50%) scale(1.11)}
  .portfolio-card-btn:not(:hover,:focus-visible) .camp-mobile{transform:translate(-8%,-48%)}
  .portfolio-card-btn:not(:hover,:focus-visible) .pm-cards-light{transform:translate(27%,12%) rotate(-9deg)}
