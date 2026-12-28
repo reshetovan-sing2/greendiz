@@ -43,14 +43,10 @@ function greendiz_fallback_seo_meta(): void {
 		$post_id   = get_queried_object_id();
 		$canonical = (string) get_permalink( $post_id );
 		$excerpt   = has_excerpt( $post_id ) ? get_the_excerpt( $post_id ) : '';
-		if ( '' === $excerpt && is_singular( 'portfolio' ) ) {
-			$excerpt = greendiz_first_non_empty(
-				array(
-					greendiz_field( 'opisanie', $post_id, '' ),
-					greendiz_field( 'case_card_description', $post_id, '' ),
-				),
-				''
-			);
+		if ( is_singular( 'portfolio' ) ) {
+			$excerpt = greendiz_card_data( $post_id )['description'];
+			$cover   = greendiz_get_case_cover( $post_id );
+			$image   = $cover['url'] ?: $image;
 		}
 		if ( '' === $excerpt && is_singular( 'post' ) ) {
 			$excerpt = (string) greendiz_field( 'post_lead', $post_id, '' );
@@ -234,22 +230,19 @@ function greendiz_collect_current_faq_entities(): array {
 function greendiz_build_case_schema( int $post_id ): array {
 	$home  = trailingslashit( home_url( '/' ) );
 	$cover = greendiz_get_case_cover( $post_id );
-	$lead  = greendiz_first_non_empty(
-		array(
-			greendiz_field( 'opisanie_full', $post_id, '' ),
-			greendiz_field( 'opisanie', $post_id, '' ),
-			greendiz_field( 'case_lead', $post_id, '' ),
-			greendiz_field( 'case_card_description', $post_id, '' ),
-		),
-		''
-	);
-	$name  = greendiz_first_non_empty(
-		array(
+	$card  = greendiz_card_data( $post_id );
+	$name  = $card['name'];
+	$lead  = $card['description'];
+	if ( ! greendiz_case_template( $post_id ) ) {
+		$name = greendiz_first_non_empty( array(
 			greendiz_field( 'zagolovok', $post_id, '' ),
 			greendiz_field( 'case_h1', $post_id, '' ),
-		),
-		get_the_title( $post_id )
-	);
+		), $name );
+		$lead = greendiz_first_non_empty( array(
+			greendiz_field( 'opisanie_full', $post_id, '' ),
+			greendiz_field( 'case_lead', $post_id, '' ),
+		), $lead );
+	}
 
 	$schema = array(
 		'@type'         => 'CreativeWork',
@@ -264,6 +257,10 @@ function greendiz_build_case_schema( int $post_id ): array {
 		'inLanguage'    => 'ru-RU',
 	);
 
+	if ( '' !== $card['type'] ) {
+		$schema['keywords'] = array_values( greendiz_case_categories( $post_id ) );
+	}
+	$schema = array_filter( $schema, static fn( $value ) => '' !== $value );
 	$review = greendiz_get_case_review( $post_id );
 	if ( null !== $review && '' !== $review['text'] && '' !== $review['author_name'] ) {
 		$author = array(
@@ -467,15 +464,7 @@ function greendiz_serve_llms_txt(): void {
 		if ( ! empty( $cases ) ) {
 			$lines[] = '## Избранные кейсы';
 			foreach ( $cases as $case_post ) {
-				$desc    = wp_strip_all_tags(
-					greendiz_first_non_empty(
-						array(
-							greendiz_field( 'opisanie', $case_post->ID, '' ),
-							greendiz_field( 'case_card_description', $case_post->ID, '' ),
-						),
-						''
-					)
-				);
+				$desc    = greendiz_card_data( $case_post->ID )['description'];
 				$suffix  = '' !== $desc ? ': ' . $desc : '';
 				$lines[] = '- [' . get_the_title( $case_post->ID ) . '](' . get_permalink( $case_post->ID ) . ')' . $suffix;
 			}

@@ -15,10 +15,7 @@ $vdoh_url    = 'https://vdoh-s-kotom.ru';
      </a>
      <h1 id="case-title">Вдох</h1>
      <span class="case-hero-note">здесь можно не торопиться</span>
-     <div class="case-tags">
-      <span>Веб-приложение</span>
-      <span>2026</span>
-     </div>
+     <?php greendiz_case_tags( $case_id ); ?>
     </div>
     <p class="case-hero-lead">Сервис для спокойной самопомощи, который открывается прямо в браузере телефона: дыхание, короткие практики, тесты в формате диалога и зарядка с котом — без скачивания и регистрации.</p>
     <div class="case-hero-actions">
@@ -476,6 +473,7 @@ $vdoh_url    = 'https://vdoh-s-kotom.ru';
   </div>
  </section>
 
+ <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id, 'wrap' => true ) ); ?>
  <section class="wrap" aria-label="Подход к работе">
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Такая же проработка<br>для вашего сайта</h3>

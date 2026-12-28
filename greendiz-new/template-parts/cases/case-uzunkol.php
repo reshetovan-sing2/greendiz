@@ -10,7 +10,7 @@ $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
 <div>
 <a class="uz-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg>Все проекты</a>
 <h1>Узункол</h1><span class="uz-note">увидимся в горах!</span>
-<div class="uz-tags"><span>Брендинг</span><span>Многостраничный сайт</span></div>
+<?php greendiz_case_tags( $case_id, 'uz-tags' ); ?>
 <p>Редизайн сайта альплагеря на Кавказе. Альпинисты выбирают здесь учебную смену, а туристы ищут тропу с видом на Эльбрус.</p>
 <div class="uz-actions"><a class="uz-go" href="#story">О проекте ↓</a><a class="uz-out" href="https://alpuzunkol.ru/" target="_blank" rel="noopener">Открыть сайт ↗</a></div>
 </div>
@@ -276,12 +276,20 @@ $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
 
 </div>
 </section>
+<?php $review = greendiz_get_case_review( $case_id ); ?>
+<?php if ( $review ) : ?>
 <section class="uz-quote" aria-label="Отзыв клиента">
 <div class="uz-author">
-<img src="<?php echo esc_url( $uz_images . 'bashir.jpg' ); ?>" width="90" height="90" loading="lazy" alt="">
-<div><b>Башир Х.</b><span>Маркетинг-директор</span></div></div>
-<blockquote>«Старый сайт морально устарел, но не было четкого понимания, каким должен быть новый. Настя полностью взяла на себя инициативу, задала много вопросов, сама сформировала структуру, написала тексты и даже сама фотографировала горы и территорию альплагеря. Все технические моменты решались без моего участия, а там, где оно требовалось, помогала и подсказывала. Результатом доволен!»</blockquote>
+<?php if ( $review['photo_url'] ) : ?>
+ <img src="<?php echo esc_url( $review['photo_url'] ); ?>" width="90" height="90" loading="lazy" alt="">
+<?php endif; ?>
+<div>
+ <?php if ( $review['author_name'] ) : ?><b><?php echo esc_html( $review['author_name'] ); ?></b><?php endif; ?>
+ <?php if ( $review['author_role'] ) : ?><span><?php echo esc_html( $review['author_role'] ); ?></span><?php endif; ?>
+</div></div>
+<blockquote>«<?php echo esc_html( $review['text'] ); ?>»</blockquote>
 </section>
+<?php endif; ?>
 <div class="uz-cta"><h2>Такая же проработка<br>для вашего сайта</h2><a class="uz-go" href="#contacts">Обсудить проект ↗</a></div>
 </div>
 </div>

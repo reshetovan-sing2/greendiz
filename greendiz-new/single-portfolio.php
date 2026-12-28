@@ -12,37 +12,9 @@
 defined( 'ABSPATH' ) || exit;
 
 $case_id = get_queried_object_id();
-$selected_tpl = sanitize_key( (string) greendiz_field( 'shablon_stranicy', $case_id, '' ) );
-if ( '' === $selected_tpl ) {
-	$selected_tpl = sanitize_key( (string) greendiz_field( 'case_template', $case_id, '' ) );
-	if ( 'custom' === $selected_tpl ) {
-		$selected_tpl = sanitize_key( (string) greendiz_field( 'case_custom_slug', $case_id, '' ) );
-	}
-}
+$selected_tpl = greendiz_case_template( $case_id );
 
-$case_slug = get_post_field( 'post_name', $case_id );
-$bundled_cases = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress', 'yves-rocher', 'paycards', 'payberry' );
-if ( in_array( $case_slug, array( 'paymo', 'redexpress', 'yves-rocher' ), true ) || ( '' === $selected_tpl && in_array( $case_slug, $bundled_cases, true ) ) ) {
-	$selected_tpl = $case_slug;
-}
-
-if ( in_array( $case_slug, array( 'pay-cards', 'paycards' ), true ) || 'pay-cards' === $selected_tpl ) {
-	$selected_tpl = 'paycards';
-}
-
-if ( in_array( $case_slug, array( 'payberry', 'pay-berry' ), true ) || 'pay-berry' === $selected_tpl ) {
-	$selected_tpl = 'payberry';
-}
-
-if ( 'alpuzunkol' === $selected_tpl || ( '' === $selected_tpl && 'alpuzunkol' === $case_slug ) ) {
-	$selected_tpl = 'uzunkol';
-}
-
-if ( 'my-valuer-ru' === $selected_tpl || ( '' === $selected_tpl && 'my-valuer-ru' === $case_slug ) ) {
-	$selected_tpl = 'valuer';
-}
-
-if ( in_array( $selected_tpl, $bundled_cases, true ) ) {
+if ( '' !== $selected_tpl ) {
 	add_action(
 		'wp_enqueue_scripts',
 		static function () use ( $selected_tpl ): void {
@@ -88,7 +60,7 @@ while ( have_posts() ) :
 		),
 		get_the_title()
 	);
-	$case_type = (string) greendiz_field( 'case_type', $case_id, '' );
+	$case_type = implode( ' · ', greendiz_case_categories( $case_id ) );
 	$lead_html = greendiz_first_non_empty(
 		array(
 			greendiz_field( 'opisanie_full', $case_id, '' ),
@@ -135,9 +107,6 @@ while ( have_posts() ) :
 	);
 	$result     = (string) greendiz_field( 'case_result', $case_id, '' );
 	$screens    = greendiz_field( 'case_screens', $case_id, array() );
-	$review     = greendiz_get_case_review( $case_id );
-	$has_review = null !== $review;
-
 	?>
 <main id="case-page" class="wrap">
  <?php
@@ -284,25 +253,7 @@ while ( have_posts() ) :
   </section>
  <?php endif; ?>
 
- <?php if ( $has_review ) : ?>
-  <section class="case-review-section" aria-labelledby="case-review-title">
-   <h2 id="case-review-title" class="sr-only">Отзыв клиента</h2>
-   <figure class="case-review-card">
-    <blockquote>«<?php echo esc_html( $review['text'] ); ?>»</blockquote>
-    <figcaption>
-     <?php if ( '' !== $review['photo_url'] ) : ?>
-      <img src="<?php echo esc_url( $review['photo_url'] ); ?>" width="60" height="60" alt="<?php echo esc_attr( $review['author_name'] ); ?>" loading="lazy" decoding="async">
-     <?php endif; ?>
-     <div>
-      <strong><?php echo esc_html( $review['author_name'] ); ?></strong>
-      <?php if ( '' !== $review['author_role'] ) : ?>
-       <span><?php echo esc_html( $review['author_role'] ); ?></span>
-      <?php endif; ?>
-     </div>
-    </figcaption>
-   </figure>
-  </section>
- <?php endif; ?>
+ <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
 
  <?php
  get_template_part(

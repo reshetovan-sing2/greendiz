@@ -2,16 +2,6 @@
 defined( 'ABSPATH' ) || exit;
 
 $mv_dir = GREENDIZ_URI . '/assets/images/valuer/';
-$review = greendiz_get_case_review( $case_id );
-if ( ! $review ) {
-	$review = array(
-		'text'        => 'Удалось сделать сложную юридическую тему понятной для каждого. Сайт выглядит профессионально, строго, но дружелюбно. Главным козырем на страницах стала инфографика со статистикой Росреестра — это сразу снимает вопросы о целесообразности работы. Разделение форм на быструю и подробную анкету помогло охватить абсолютно всех клиентов, а блок FAQ закрывает возражения еще до первого контакта. Получил отличный готовый инструмент для продаж.',
-		'author_name' => 'Константин Г.',
-		'author_role' => 'Индивидуальный предприниматель',
-		'photo_url'   => GREENDIZ_URI . '/assets/images/review-konstantin.jpg',
-	);
-}
-
 $mv_steps = array(
 	array( 'Почему оценка завышена?', 'Я показала, что при массовой оценке могут упустить особенности конкретного участка. На примерах с подъездными путями и инфраструктурой собственнику проще узнать свою ситуацию.', 'reasons', 280, 'Факторы, влияющие на кадастровую стоимость' ),
 	array( 'Как пройдёт пересмотр?', 'Я разложила работу на шесть шагов. Сразу видно, что начать можно с бесплатного анализа за один–три дня. Договор и предоплата появятся позже, когда станет понятна перспектива дела.', 'process', 374, 'Этапы работы от первой заявки до заседания' ),
@@ -23,7 +13,7 @@ $mv_steps = array(
   <div class="case-heading">
    <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты</a>
    <h1>My valuer</h1>
-   <div class="case-tags"><span>Брендинг</span><span>Многостраничный сайт</span></div>
+   <?php greendiz_case_tags( $case_id ); ?>
    <p>Фирменный стиль и сайт для компании, которая помогает оспорить кадастровую стоимость земли и зданий.</p>
   </div>
   <div class="mv-stage">
@@ -145,15 +135,7 @@ $mv_steps = array(
  </section>
  <section class="wrap mv-section mv-result">
   <div><h2>До первого звонка</h2><p>Сайт берёт на себя часть первой консультации. Собственник может оценить перспективы пересмотра, разобраться в процедуре и выбрать, с чего начать разговор с оценщиком.</p></div>
-  <figure class="case-review-card">
-   <blockquote><?php echo esc_html( $review['text'] ); ?></blockquote>
-   <figcaption>
-    <?php if ( ! empty( $review['photo_url'] ) ) : ?>
-     <img loading="lazy" src="<?php echo esc_url( $review['photo_url'] ); ?>" width="60" height="60" alt="">
-    <?php endif; ?>
-    <div><strong><?php echo esc_html( $review['author_name'] ); ?></strong><span><?php echo esc_html( $review['author_role'] ); ?></span></div>
-   </figcaption>
-  </figure>
+  <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id, 'inline' => true ) ); ?>
  </section>
  <section class="wrap" aria-label="Подход к работе">
   <article class="specialty case-specialty" aria-labelledby="specialty-title">

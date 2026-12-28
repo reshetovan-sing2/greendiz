@@ -3,14 +3,6 @@ defined( 'ABSPATH' ) || exit;
 
 $vt_images = GREENDIZ_URI . '/assets/images';
 $review = greendiz_get_case_review( $case_id );
-if ( ! $review ) {
-	foreach ( greendiz_get_default_reviews() as $entry ) {
-		if ( 'Ветрено' === $entry['case_title'] ) {
-			$review = $entry;
-			break;
-		}
-	}
-}
 ?>
 <main class="vetreno-case">
 <div class="wrap vt">
@@ -22,10 +14,7 @@ if ( ! $review ) {
   <span>Все проекты</span>
  </a>
  <h1>Ветрено</h1>
- <div class="case-tags">
-  <span>Многостраничный сайт</span>
-  <span>Бронирование</span>
- </div>
+ <?php greendiz_case_tags( $case_id ); ?>
 </div>
 <p>Сайт глэмпинга на Рыбинском море. Здесь можно выбрать домик, спланировать отдых и забронировать проживание.</p>
 <div class="facts">
@@ -180,7 +169,7 @@ if ( ! $review ) {
    <?php if ( $review['photo_url'] ) : ?>
     <img src="<?php echo esc_url( $review['photo_url'] ); ?>" alt="" loading="lazy">
    <?php endif; ?>
-   <div><?php echo esc_html( $review['author_name'] ); ?><br><small><?php echo esc_html( $review['author_role'] ); ?></small></div>
+   <div><?php echo esc_html( $review['author_name'] ); ?><?php if ( $review['author_role'] ) : ?><br><small><?php echo esc_html( $review['author_role'] ); ?></small><?php endif; ?></div>
   </div>
  </aside>
 <?php endif; ?>

@@ -18,7 +18,7 @@ $paymo_spreads = array(
      <svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты
     </a>
     <h1 id="pm-title"><img src="<?php echo esc_url( $paymo_images . 'logo.webp' ); ?>" width="1800" height="304" alt="PAYMO" fetchpriority="high"></h1>
-    <div class="case-tags"><span>Фирменный стиль</span><span>Полиграфия</span></div>
+    <?php greendiz_case_tags( $case_id ); ?>
     <p>Фирменный стиль платёжной системы PAYMO. От визитки в виде банковской карты до чека во всю стену.</p>
     <a class="pill" href="#pm-identity">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
    </div>
@@ -114,6 +114,7 @@ $paymo_spreads = array(
   </div>
  </section>
  <div class="wrap">
+  <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Фирменный стиль<br>для вашего проекта</h3></div>
    <div class="specialty-copy">

@@ -85,25 +85,9 @@ if ( ! is_array( $about_stats ) || empty( $about_stats ) ) {
 	);
 }
 
-$reviews_case_ids = greendiz_field( 'reviews_list', $front_id, array() );
-if ( ! is_array( $reviews_case_ids ) || empty( $reviews_case_ids ) ) {
-	$reviews_case_ids = greendiz_field( 'reviews_cases', $front_id, array() );
-}
-if ( ! is_array( $reviews_case_ids ) || empty( $reviews_case_ids ) ) {
-	$reviews_case_ids = get_posts(
-		array(
-			'post_type'      => 'portfolio',
-			'post_status'    => 'publish',
-			'posts_per_page' => 8,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-		)
-	);
-}
+$reviews_key = metadata_exists( 'post', $front_id, 'reviews_list' ) ? 'reviews_list' : 'reviews_cases';
+$reviews_case_ids = wp_parse_id_list( get_post_meta( $front_id, $reviews_key, true ) );
 $reviews = greendiz_collect_case_reviews( $reviews_case_ids );
-if ( empty( $reviews ) ) {
-	$reviews = greendiz_get_default_reviews();
-}
 
 // 4. Front-page FAQ (original `faq` -> `front_faq` -> FAQ page -> built-in defaults).
 $front_faq = greendiz_get_front_faq( $front_id );
@@ -227,7 +211,7 @@ if ( empty( $featured_article_ids ) ) {
 
  <section class="section wrap" id="work" tabindex="-1">
   <div class="section-head">
-   <h2>Последние проекты</h2>
+   <h2>Избранные проекты</h2>
   </div>
   <div class="gallery">
    <?php foreach ( $project_ids as $project_id ) : ?>
@@ -325,7 +309,9 @@ if ( empty( $featured_article_ids ) ) {
            <img class="review-avatar" src="<?php echo esc_url( $rev['photo_url'] ); ?>" width="52" height="52" alt="<?php echo esc_attr( $rev['author_name'] ); ?>" loading="lazy" decoding="async">
           <?php endif; ?>
           <div>
-           <strong><?php echo esc_html( $rev['author_name'] ); ?></strong>
+           <?php if ( '' !== $rev['author_name'] ) : ?>
+            <strong><?php echo esc_html( $rev['author_name'] ); ?></strong>
+           <?php endif; ?>
            <span>
             <?php echo esc_html( $rev['author_role'] ); ?>
             <?php if ( '' !== $rev['case_url'] ) : ?>
@@ -421,26 +407,26 @@ if ( empty( $featured_article_ids ) ) {
   </div>
   <div class="preview-art">
    <div class="rx-preview">
-    <img src="<?php echo esc_url( $img_uri . '/cases/redexpress/desktop.webp' ); ?>" width="1920" height="1340" alt="Первый экран лендинга RedExpress" data-caption="На первом экране магазин сразу видит предложение — первые 10 отправлений бесплатно." loading="lazy" decoding="async">
-    <img src="<?php echo esc_url( $img_uri . '/cases/redexpress/mobile.webp' ); ?>" width="780" height="2071" alt="Мобильная версия лендинга" data-caption="На телефоне под фотографией посылки собраны условия доставки." loading="lazy" decoding="async" hidden>
-    <img src="<?php echo esc_url( $img_uri . '/cases/redexpress/slide-4.webp' ); ?>" width="1600" height="900" alt="Слайд о примерке и частичном выкупе" data-caption="В презентации объясняем частичный выкуп. Покупатель примеряет две пары, оплачивает одну, а вторую курьер возвращает магазину." loading="lazy" decoding="async" hidden>
+    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/desktop.webp' ); ?>" width="1920" height="1340" alt="Первый экран лендинга RedExpress" data-caption="На первом экране магазин сразу видит предложение — первые 10 отправлений бесплатно." decoding="async">
+    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/mobile.webp' ); ?>" width="780" height="2071" alt="Мобильная версия лендинга" data-caption="На телефоне под фотографией посылки собраны условия доставки." decoding="async" hidden>
+    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/slide-4.webp' ); ?>" width="1600" height="900" alt="Слайд о примерке и частичном выкупе" data-caption="В презентации объясняем частичный выкуп. Покупатель примеряет две пары, оплачивает одну, а вторую курьер возвращает магазину." decoding="async" hidden>
    </div>
    <div class="lake-scene">
     <div class="lake-slide" data-caption="Гость сразу видит берег Рыбинского моря и может проверить свободные даты.">
-     <img class="wave-lines" src="<?php echo esc_url( $img_uri . '/wave-lines.svg' ); ?>" alt="">
-     <div class="postcard"><div><img src="<?php echo esc_url( $img_uri . '/vetreno-booking.webp' ); ?>" alt="Главная страница глэмпинга с формой бронирования" width="1200" height="760" loading="lazy" decoding="async"></div></div>
+     <img class="wave-lines" data-preview-src="<?php echo esc_url( $img_uri . '/wave-lines.svg' ); ?>" alt="">
+     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-booking.webp' ); ?>" alt="Главная страница глэмпинга с формой бронирования" width="1200" height="760" decoding="async"></div></div>
     </div>
     <div class="lake-slide lake-phones" hidden data-caption="Сфера с купелью или лодж у воды? На первом экране каждого домика — фото, цена и кнопка проверки дат.">
-     <div class="lake-stage"><div class="grip"><div class="device"><img src="<?php echo esc_url( $img_uri . '/vetreno-sphere.webp' ); ?>" alt="Сфера с купелью" width="678" height="1428" loading="lazy" decoding="async"></div></div></div>
-     <div class="device"><img src="<?php echo esc_url( $img_uri . '/vetreno-lodge.webp' ); ?>" alt="Страница лоджа Панорама Ривер" width="678" height="1428" loading="lazy" decoding="async"></div>
+     <div class="lake-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-sphere.webp' ); ?>" alt="Сфера с купелью" width="678" height="1428" decoding="async"></div></div></div>
+     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-lodge.webp' ); ?>" alt="Страница лоджа Панорама Ривер" width="678" height="1428" decoding="async"></div>
     </div>
     <div class="lake-slide lake-phones" hidden data-caption="Карточки развлечений помогают выбрать занятие, а в разделе услуг можно сравнить цены на прокат.">
-     <div class="lake-stage"><div class="grip"><div class="device"><img src="<?php echo esc_url( $img_uri . '/vetreno-entertainment.webp' ); ?>" alt="Каталог развлечений" width="678" height="1428" loading="lazy" decoding="async"></div></div></div>
-     <div class="device"><img src="<?php echo esc_url( $img_uri . '/vetreno-rental.webp' ); ?>" alt="Услуги и цены на прокат" width="678" height="1428" loading="lazy" decoding="async"></div>
+     <div class="lake-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-entertainment.webp' ); ?>" alt="Каталог развлечений" width="678" height="1428" decoding="async"></div></div></div>
+     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-rental.webp' ); ?>" alt="Услуги и цены на прокат" width="678" height="1428" decoding="async"></div>
     </div>
    </div>
    <div class="app-scene">
-    <img class="app-spark" src="<?php echo esc_url( $img_uri . '/app-spark.svg' ); ?>" alt="">
+    <img class="app-spark" data-preview-src="<?php echo esc_url( $img_uri . '/app-spark.svg' ); ?>" alt="">
     <div class="app-stage">
      <div class="grip">
       <div class="device">
@@ -520,38 +506,38 @@ if ( empty( $featured_article_ids ) ) {
          </button>
         </div>
        </div>
-       <img class="vdoh-slide" hidden data-caption="Формат каждой практики подобран под её задачу. Работа с мыслями и вниманием, телесные и письменные практики. У каждой — свой образ и понятное действие." src="<?php echo esc_url( $img_uri . '/vdoh-practices.webp' ); ?>" alt="Практики" width="678" height="1428" loading="lazy" decoding="async">
-       <img class="vdoh-slide" hidden data-caption="Зарядка с котом: авторские иллюстрации, таймер и два комплекса на 10 и 18 минут, чтобы сбросить напряжение в теле." src="<?php echo esc_url( $img_uri . '/vdoh-warmup.webp' ); ?>" alt="Зарядка с котом" width="678" height="1428" loading="lazy" decoding="async">
-       <img class="vdoh-slide" hidden data-caption="Дневник настроения, история тестов, статистика и заметки. Данные можно перенести или удалить." src="<?php echo esc_url( $img_uri . '/vdoh-cabinet.webp' ); ?>" alt="Дневник" width="678" height="1428" loading="lazy" decoding="async">
+       <img class="vdoh-slide" hidden data-caption="Формат каждой практики подобран под её задачу. Работа с мыслями и вниманием, телесные и письменные практики. У каждой — свой образ и понятное действие." data-preview-src="<?php echo esc_url( $img_uri . '/vdoh-practices.webp' ); ?>" alt="Практики" width="678" height="1428" decoding="async">
+       <img class="vdoh-slide" hidden data-caption="Зарядка с котом: авторские иллюстрации, таймер и два комплекса на 10 и 18 минут, чтобы сбросить напряжение в теле." data-preview-src="<?php echo esc_url( $img_uri . '/vdoh-warmup.webp' ); ?>" alt="Зарядка с котом" width="678" height="1428" decoding="async">
+       <img class="vdoh-slide" hidden data-caption="Дневник настроения, история тестов, статистика и заметки. Данные можно перенести или удалить." data-preview-src="<?php echo esc_url( $img_uri . '/vdoh-cabinet.webp' ); ?>" alt="Дневник" width="678" height="1428" decoding="async">
       </div>
      </div>
     </div>
    </div>
    <div class="alpine-scene">
     <div class="alpine-slide" data-caption="С главной страницы альпинисты переходят к учебным сменам и маршрутам, а туристы — к экскурсиям.">
-     <div class="postcard"><div><img src="<?php echo esc_url( $img_uri . '/alpuzunkol-desktop.webp' ); ?>" alt="Главная страница альплагеря «Узункол»" width="1200" height="760" loading="lazy" decoding="async"></div></div>
-     <img class="alpine-mobile" src="<?php echo esc_url( $img_uri . '/alpuzunkol-mobile.webp' ); ?>" alt="Мобильная версия главной страницы" width="760" height="1377" loading="lazy" decoding="async">
+     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-desktop.webp' ); ?>" alt="Главная страница альплагеря «Узункол»" width="1200" height="760" decoding="async"></div></div>
+     <img class="alpine-mobile" data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-mobile.webp' ); ?>" alt="Мобильная версия главной страницы" width="760" height="1377" decoding="async">
     </div>
     <div class="alpine-slide" hidden data-caption="В карточке коттеджа видны вместимость, цена за сутки и условия проживания.">
-     <div class="app-stage"><div class="grip"><div class="device"><img src="<?php echo esc_url( $img_uri . '/alpuzunkol-lodging.webp' ); ?>" alt="Проживание в коттеджах" width="678" height="1428" loading="lazy" decoding="async"></div></div></div>
+     <div class="app-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-lodging.webp' ); ?>" alt="Проживание в коттеджах" width="678" height="1428" decoding="async"></div></div></div>
     </div>
     <div class="alpine-slide" hidden data-caption="В дороге удобно проверить, как организовано питание в лагере и где после похода принять горячий душ.">
-     <img src="<?php echo esc_url( $img_uri . '/alpuzunkol-dining.webp' ); ?>" alt="Питание в лагере" width="644" height="1078" loading="lazy" decoding="async">
-     <img src="<?php echo esc_url( $img_uri . '/alpuzunkol-bath.webp' ); ?>" alt="Баня и горячий душ" width="624" height="1046" loading="lazy" decoding="async">
+     <img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-dining.webp' ); ?>" alt="Питание в лагере" width="644" height="1078" decoding="async">
+     <img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-bath.webp' ); ?>" alt="Баня и горячий душ" width="624" height="1046" decoding="async">
     </div>
    </div>
    <div class="rose-scene">
     <div class="rose-slide" data-caption="На одной странице участники клуба находят промокоды, подарки и специальные предложения.">
-     <div class="rose-paper"><div class="rose-image"><img src="<?php echo esc_url( $img_uri . '/yves-rocher-landing.webp' ); ?>" alt="Лендинг клуба Privée" width="1200" height="784" loading="lazy" decoding="async"></div></div>
+     <div class="rose-paper"><div class="rose-image"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-landing.webp' ); ?>" alt="Лендинг клуба Privée" width="1200" height="784" decoding="async"></div></div>
     </div>
     <div class="rose-slide rose-mail" hidden data-caption="Четыре письма для участников клуба. Выберите письмо, чтобы вывести его на передний план.">
-     <button type="button" aria-label="Письмо о парфюмерии" aria-pressed="false"><img src="<?php echo esc_url( $img_uri . '/yves-rocher-email-perfume.webp' ); ?>" alt="" width="542" height="1084" loading="lazy" decoding="async"></button>
-     <button type="button" aria-label="Письмо об уходе за телом" aria-pressed="true"><img src="<?php echo esc_url( $img_uri . '/yves-rocher-email-body.webp' ); ?>" alt="" width="542" height="1084" loading="lazy" decoding="async"></button>
-     <button type="button" aria-label="Письмо о весенних ароматах" aria-pressed="false"><img src="<?php echo esc_url( $img_uri . '/yves-rocher-email-spring.webp' ); ?>" alt="" width="542" height="1084" loading="lazy" decoding="async"></button>
-     <button type="button" aria-label="Письмо о подарках" aria-pressed="false"><img src="<?php echo esc_url( $img_uri . '/yves-rocher-email-gifts.webp' ); ?>" alt="" width="542" height="1084" loading="lazy" decoding="async"></button>
+     <button type="button" aria-label="Письмо о парфюмерии" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-perfume.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
+     <button type="button" aria-label="Письмо об уходе за телом" aria-pressed="true"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-body.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
+     <button type="button" aria-label="Письмо о весенних ароматах" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-spring.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
+     <button type="button" aria-label="Письмо о подарках" aria-pressed="false"><img data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-email-gifts.webp' ); ?>" alt="" width="542" height="1084" decoding="async"></button>
     </div>
     <div class="rose-slide rose-print" hidden data-caption="За два года я подготовила восемь печатных каталогов. На лендинге объяснила, как теперь получать предложения онлайн.">
-     <img class="rose-catalog" src="<?php echo esc_url( $img_uri . '/yves-rocher-catalog.webp' ); ?>" alt="Разворот печатного каталога Yves Rocher формата А6" width="1152" height="864" loading="lazy" decoding="async">
+     <img class="rose-catalog" data-preview-src="<?php echo esc_url( $img_uri . '/yves-rocher-catalog.webp' ); ?>" alt="Разворот печатного каталога Yves Rocher формата А6" width="1152" height="864" decoding="async">
     </div>
    </div>
   </div>

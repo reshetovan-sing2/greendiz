@@ -8,7 +8,7 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
    <div class="case-heading">
     <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты</a>
     <h1 id="pb-title"><img src="<?php echo esc_url( $pb_base . 'logo.png' ); ?>" width="416" height="100" alt="PayBerry"></h1>
-    <div class="case-tags"><span>Лендинг</span><span>Интерфейсы</span><span>Презентация</span></div>
+    <?php greendiz_case_tags( $case_id ); ?>
     <p>Как принять оплату картой у&nbsp;двери покупателя? Курьеру достаточно смартфона и&nbsp;карманного терминала.</p>
     <a class="pill" href="#pb-story">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
    </div>
@@ -97,6 +97,7 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
     <a href="<?php echo esc_url( $pb_base . 'slide4.webp' ); ?>"><img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide4.webp' ); ?>" alt="Продажи за день"></a>
    </div>
   </section>
+  <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Демо прямо<br> на сайте<span>.</span></h3></div>
    <div class="specialty-copy"><p>Пришлите ссылку на&nbsp;продукт или короткую запись экрана. Предложу, какие функции стоит дать посетителям попробовать до&nbsp;покупки.</p></div>
