@@ -39,27 +39,12 @@ $image = static function ( string $class, string $path, int $width, int $height 
   <?php $image( 'boat', 'cases/vetreno/summer.webp', 480, 480 ); ?>
   <?php $image( 'card-phone cabin', 'cards/sphere.webp', 480, 1011 ); ?>
  <?php elseif ( 'alpuzunkol' === $slug ) : ?>
-  <svg class="camp-panorama" viewBox="0 0 500 285" preserveAspectRatio="none" aria-hidden="true">
-   <circle cx="136" cy="91" r="68" fill="#ffab67"/>
-   <g class="camp-clouds" fill="#fffdf2">
-    <path d="M-40 78h143q-5-11-25-10C74 47 40 44 32 63Q8 59-2 70Z"/>
-    <path d="M165 100h113l-15-7-20-1q-15-31-40-5-17-3-22 8Z"/>
-   </g>
-   <path fill="#799fbc" d="M0 151 61 110 82 128 112 114 146 140 189 92 202 96 232 59 295 142 412 126 464 82 500 110V285H0Z"/>
-   <path fill="#fffcf0" d="M0 151 61 110 82 128 112 114 146 140 107 126 91 140 60 119 47 136 48 128ZM146 140 189 92 202 96 232 59 295 142 245 100 233 77 221 106 216 96 183 128 193 106ZM412 126 464 82 500 110 462 94 458 104 451 100Z"/>
-   <path fill="#466c8a" d="M0 175 73 148 130 186 238 125 322 192 500 130V285H0Z"/>
-   <path fill="#254763" d="M0 222 69 191 182 238 267 191 345 222 500 170V285H0Z"/>
-   <path fill="#112a40" d="M0 220 43 205 51 192 80 187 95 165 156 160 140 180 147 190 128 208 164 237 179 231 236 285H0Z"/>
-   <path fill="#365771" d="M0 220 43 205 51 192 80 187 95 165 156 160 105 174 91 197 66 199 45 227 47 212Z"/>
-   <g fill="#102438">
-    <path d="M112 126l16 1 5 29 6 2v4h-12l-6-24-9 22 5 1v3h-13z"/>
-    <path d="M111 105q1-8 11-8l6 4 4 24-19 6-5-8z"/>
-    <circle cx="122" cy="91" r="7"/>
-    <path fill="#d84319" d="M114 91a7 7 0 0 1 15-2l5 1-19 3Z"/>
-    <rect x="100" y="99" width="13" height="25" rx="5" fill="#ef501c" transform="rotate(10 106 111)"/>
-    <path d="m124 104 9 10 10-3" fill="none" stroke="#102438" stroke-width="5" stroke-linecap="round"/>
-    <path d="m144 107 4 54" stroke="#102438" stroke-width="2"/>
-   </g>
+  <svg class="camp-panorama" viewBox="0 0 500 285" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <circle cx="106" cy="166" r="56" fill="#ffa458"/>
+   <path class="camp-clouds" fill="#fffaf0" d="M14 105q2-9 18-7 11-14 24-1 14-1 17 8Z"/>
+   <path fill="#426994" d="M0 209 48 201 141 158 256 206 361 196 447 173 500 198V285H0Z"/>
+   <path fill="#fffaf0" d="M94 180 141 158 180 174 146 170 121 183 124 174ZM417 181 447 173 479 188 452 182 432 190 434 183Z"/>
+   <path fill="#172f50" d="M0 241 90 211 247 257 357 246 461 224 500 238V285H0Z"/>
   </svg>
   <?php $image( 'climb', 'cards/camp.webp', 480, 870 ); ?>
  <?php elseif ( 'paymo' === $slug ) : ?>
@@ -72,6 +57,18 @@ $image = static function ( string $class, string $path, int $width, int $height 
    <span class="rx-heading"><small>География доставки</small>До двери в <span>60 городах</span></span>
    <span class="rx-map">
     <?php $image( 'rx-territory', 'cards/rx-map.webp', 720, 405 ); ?>
+    <svg class="rx-points" viewBox="0 0 720 405" aria-hidden="true" fill="#ef2017" stroke="#fff" stroke-width="2">
+     <circle cx="116" cy="235" r="9" style="--i:0"/>
+     <circle cx="67" cy="263" r="9" style="--i:1"/>
+     <circle cx="157" cy="218" r="9" style="--i:2"/>
+     <circle cx="197" cy="259" r="9" style="--i:3"/>
+     <circle cx="253" cy="277" r="9" style="--i:4"/>
+     <circle cx="314" cy="330" r="9" style="--i:5"/>
+     <circle cx="366" cy="308" r="9" style="--i:6"/>
+     <circle cx="440" cy="340" r="9" style="--i:7"/>
+     <circle cx="506" cy="246" r="9" style="--i:8"/>
+     <circle cx="619" cy="326" r="9" style="--i:9"/>
+    </svg>
    </span>
    <span class="rx-places">
     <span>Москва и Санкт-Петербург<small>Доставка на следующий день</small></span>

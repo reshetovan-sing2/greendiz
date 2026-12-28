@@ -194,26 +194,6 @@ if(reading){
 }
 
 const gallery=$('#featured-grid, #wp-portfolio-grid');
-// On touch devices, animate only the covers near the centre of the viewport.
-const covers=$$('.portfolio-card-btn');
-if(covers.length&&'IntersectionObserver' in window){
- const touch=matchMedia('(hover: none), (max-width: 720px)');
- const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-   entry.target.classList.toggle('in-view',entry.intersectionRatio>=.38);
-  }
- },{rootMargin:'-12% 0px -14%',threshold:.38});
- const watchCovers=()=>{
-  observer.disconnect();
-  for(const cover of covers){
-   cover.classList.remove('in-view');
-   if(touch.matches&&!reducedMotion.matches)observer.observe(cover);
-  }
- };
- watchCovers();
- touch.addEventListener('change',watchCovers);
- reducedMotion.addEventListener('change',watchCovers);
-}
 const project=$('#case');
 let showProject=()=>{};
 if(gallery&&project?.showModal){
