@@ -27,15 +27,6 @@ $yr_mail = array(
 	21 => array( 'Красота, которой не всё равно', 2290 ),
 	24 => array( 'Последний шанс', 2131 ),
 );
-$yr_review = greendiz_get_case_review( $case_id );
-if ( ! $yr_review ) {
-	foreach ( greendiz_get_default_reviews() as $yr_entry ) {
-		if ( 'Yves Rocher' === $yr_entry['case_title'] ) {
-			$yr_review = $yr_entry;
-			break;
-		}
-	}
-}
 ?>
 <main class="yr-case">
  <div class="wrap">
@@ -44,7 +35,7 @@ if ( ! $yr_review ) {
     <div class="case-heading">
      <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты</a>
      <h1 id="case-title">Yves Rocher</h1>
-     <div class="case-tags"><span>Лендинг</span><span>Email</span><span>Графический дизайн</span></div>
+     <?php greendiz_case_tags( $case_id ); ?>
      <p>Для клиентов Yves Rocher в Казахстане я оформляла печатные каталоги, а затем перенесла предложения на сайт клуба Privée и в email-рассылки.</p>
      <a class="pill" href="#yr-print-title">Листать каталог <span aria-hidden="true">↓</span></a>
     </div>
@@ -157,19 +148,7 @@ if ( ! $yr_review ) {
    </dialog>
   </section>
 
-  <?php if ( $yr_review ) : ?>
-   <aside class="case-review-section" aria-label="Отзыв клиента">
-    <figure class="case-review-card">
-     <blockquote><?php echo esc_html( $yr_review['text'] ); ?></blockquote>
-     <figcaption>
-      <?php if ( $yr_review['photo_url'] ) : ?>
-       <img loading="lazy" src="<?php echo esc_url( $yr_review['photo_url'] ); ?>" alt="">
-      <?php endif; ?>
-      <div><strong><?php echo esc_html( $yr_review['author_name'] ); ?></strong><span><?php echo esc_html( $yr_review['author_role'] ); ?></span></div>
-     </figcaption>
-    </figure>
-   </aside>
-  <?php endif; ?>
+  <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
   <article class="yr-cta" aria-labelledby="yr-cta-title">
    <div>
     <h2 id="yr-cta-title">Планируете новую кампанию?</h2>

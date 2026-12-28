@@ -1,16 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-$related_ids = get_posts(
-	array(
-		'post_type'      => 'portfolio',
-		'post_status'    => 'publish',
-		'posts_per_page' => 3,
-		'post__not_in'   => array( get_the_ID() ),
-		'fields'         => 'ids',
-		'no_found_rows'  => true,
-	)
-);
+$related_ids = greendiz_related_project_ids( (int) get_the_ID() );
 if ( ! $related_ids ) {
 	return;
 }
@@ -20,9 +11,12 @@ if ( ! $related_ids ) {
   <h2 id="more-title">Другие проекты</h2>
   <a class="section-link" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>">Все проекты</a>
  </div>
- <div class="case-more-grid">
+ <div class="case-more-grid" id="related-grid">
   <?php foreach ( $related_ids as $rel_id ) : ?>
    <?php get_template_part( 'template-parts/case-card', null, array( 'post_id' => (int) $rel_id ) ); ?>
   <?php endforeach; ?>
  </div>
+ <?php if ( count( $related_ids ) > 3 ) : ?>
+  <button type="button" class="section-link case-more-toggle" hidden aria-controls="related-grid" aria-expanded="false">Показать ещё</button>
+ <?php endif; ?>
 </section>

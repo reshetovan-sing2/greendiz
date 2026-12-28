@@ -15,7 +15,7 @@ $pc_slides = array(
    <div class="case-heading">
     <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты</a>
     <h1 id="pc-title">Pay.Cards</h1>
-    <div class="case-tags"><span>Логотип</span><span>Лендинг</span><span>Интерфейс</span><span>Презентация</span></div>
+    <?php greendiz_case_tags( $case_id ); ?>
     <p>Оплата картой в мобильном приложении. Наводишь камеру на&nbsp;карту, и реквизиты появляются в&nbsp;форме.</p>
     <div class="pc-actions">
      <a class="pill" href="#pc-web">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
@@ -80,6 +80,7 @@ $pc_slides = array(
     <?php endforeach; ?>
    </div>
   </section>
+  <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Покажем ваш<br>продукт в деле?</h3></div>
    <div class="specialty-copy"><p>Что ваши клиенты чаще всего спрашивают о&nbsp;продукте? Давайте покажем ответ на&nbsp;примере в&nbsp;лендинге или презентации.</p></div>

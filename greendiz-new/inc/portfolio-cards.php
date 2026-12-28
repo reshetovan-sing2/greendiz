@@ -6,7 +6,6 @@ function greendiz_card_seeds(): array {
 		'redexpress' => array(
 			'name'        => 'RedExpress',
 			'title'       => 'Лендинг и презентация',
-			'type'        => 'Лендинг',
 			'domain'      => 'redexpress.ru',
 			'lead'        => 'Доставка для интернет-магазинов',
 			'description' => 'Лендинг и презентация курьерской службы. На примере заказа двух пар кроссовок показываем, как работают примерка, оплата и возврат.',
@@ -14,7 +13,6 @@ function greendiz_card_seeds(): array {
 		'vdoh' => array(
 			'name'        => 'Вдох',
 			'title'       => 'Веб-приложение',
-			'type'        => 'Веб-приложение',
 			'domain'      => 'vdoh-s-kotom.ru',
 			'lead'        => 'Практики саморегуляции и дневник настроения',
 			'description' => 'Практики саморегуляции: дыхательные упражнения, распознавание эмоций и дневник настроения.',
@@ -22,7 +20,6 @@ function greendiz_card_seeds(): array {
 		'yves-rocher' => array(
 			'name'        => 'Yves Rocher',
 			'title'       => 'Лендинг и рассылки',
-			'type'        => 'Лендинг',
 			'domain'      => 'yves-rocher.kz',
 			'lead'        => 'Клуб привилегий Privée',
 			'description' => 'Клуб привилегий Privée: промо-лендинг, серия email-рассылок и переход от печатных каталогов к онлайну.',
@@ -30,7 +27,6 @@ function greendiz_card_seeds(): array {
 		'vetreno' => array(
 			'name'        => 'Ветрено',
 			'title'       => 'Многостраничный сайт',
-			'type'        => 'Сайт',
 			'domain'      => 'vetreno.ru',
 			'lead'        => 'Глэмпинг на берегу Рыбинского моря',
 			'description' => 'Многостраничный сайт глэмпинга на берегу Рыбинского моря: выбор домиков, проверка свободных дат и обзор развлечений.',
@@ -38,56 +34,125 @@ function greendiz_card_seeds(): array {
 		'alpuzunkol' => array(
 			'name'        => 'Узункол',
 			'title'       => 'Брендинг и сайт',
-			'type'        => 'Сайт',
 			'domain'      => 'alpuzunkol.ru',
 			'lead'        => 'Альплагерь в горах Кавказа',
 			'description' => 'Фирменный стиль и сайт альплагеря «Узункол» с маршрутами для туристов, учебными сменами для альпинистов и вариантами проживания.',
 		),
+		'paycards' => array(
+			'description' => 'Сканирование карты для оплаты в приложении, лендинг и презентация для партнёров.',
+		),
+		'payberry' => array(
+			'description' => 'Лендинг и интерфейс приёма оплаты картой при доставке заказа.',
+		),
+		'valuer' => array(
+			'description' => 'Сайт об оценке недвижимости и пересмотре кадастровой стоимости.',
+		),
 		'paymo' => array(
 			'name'        => 'PAYMO',
-			'type'        => 'Брендинг',
 			'description' => 'Фирменный стиль и презентация PAYMO для интернет-магазинов, которые подключают приём платежей на сайте.',
 		),
 	);
 }
 
-function greendiz_card_slug( int $id ): string {
+function greendiz_case_template( int $id ): string {
+	$templates = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress', 'yves-rocher', 'paycards', 'payberry' );
+	$aliases   = array(
+		'alpuzunkol'   => 'uzunkol',
+		'my-valuer-ru' => 'valuer',
+		'pay-cards'    => 'paycards',
+		'pay-berry'    => 'payberry',
+	);
 	$slug = (string) get_post_field( 'post_name', $id );
+	$slug = $aliases[ $slug ] ?? $slug;
+	if ( in_array( $slug, $templates, true ) ) {
+		return $slug;
+	}
+	$tpl  = (string) get_post_meta( $id, 'shablon_stranicy', true );
+	if ( '' === $tpl ) {
+		$tpl = (string) get_post_meta( $id, 'case_template', true );
+		if ( 'custom' === $tpl ) {
+			$tpl = (string) get_post_meta( $id, 'case_custom_slug', true );
+		}
+	}
+	$tpl = $aliases[ $tpl ] ?? $tpl;
+	return in_array( $tpl, $templates, true ) ? $tpl : '';
+}
+
+function greendiz_card_slug( int $id ): string {
+	$slug = greendiz_case_template( $id ) ?: (string) get_post_field( 'post_name', $id );
 	return 'uzunkol' === $slug ? 'alpuzunkol' : $slug;
+}
+
+function greendiz_case_categories( int $id ): array {
+	$terms = get_the_terms( $id, 'portfolio_category' );
+	return is_array( $terms ) ? wp_list_pluck( $terms, 'name', 'slug' ) : array();
+}
+
+function greendiz_case_tags( int $id, string $class = 'case-tags' ): void {
+	$categories = greendiz_case_categories( $id );
+	if ( ! $categories ) {
+		return;
+	}
+	echo '<div class="' . esc_attr( $class ) . '">';
+	foreach ( $categories as $name ) {
+		echo '<span>' . esc_html( $name ) . '</span>';
+	}
+	echo '</div>';
 }
 
 function greendiz_card_data( int $id ): array {
 	$slug = greendiz_card_slug( $id );
-	$data = get_option( 'gd_cards_imported_v1' ) ? array() : ( greendiz_card_seeds()[ $slug ] ?? array() );
-	$data['id'] = $slug;
-	foreach ( array( 'name', 'type', 'description', 'title', 'domain', 'lead' ) as $key ) {
-		if ( metadata_exists( 'post', $id, 'gd_card_' . $key ) ) {
-			$data[ $key ] = (string) get_post_meta( $id, 'gd_card_' . $key, true );
+	$data = greendiz_card_seeds()[ $slug ] ?? array();
+	foreach ( array( 'title', 'domain', 'lead' ) as $key ) {
+		$value = trim( (string) get_post_meta( $id, 'gd_card_' . $key, true ) );
+		if ( '' !== $value ) {
+			$data[ $key ] = $value;
 		}
 	}
-	if ( empty( $data['name'] ) ) {
-		$data['name'] = get_the_title( $id );
-	}
-	if ( ! isset( $data['type'] ) ) {
-		$terms = get_the_terms( $id, 'portfolio_category' );
-		$data['type'] = trim( (string) get_post_meta( $id, 'case_type', true ) );
-		if ( '' === $data['type'] && is_array( $terms ) && $terms ) {
-			$data['type'] = $terms[0]->name;
-		}
-	}
-	if ( ! isset( $data['description'] ) ) {
-		$data['description'] = greendiz_first_non_empty(
-			array(
-				get_post_meta( $id, 'case_card_description', true ),
-				get_post_meta( $id, 'opisanie', true ),
-			)
-		);
-		if ( '' === $data['description'] ) {
-			$data['description'] = wp_trim_words( wp_strip_all_tags( get_the_excerpt( $id ) ), 24, '…' );
-		}
-	}
-	$data['description'] = wp_strip_all_tags( $data['description'], true );
+	$data['id']   = $slug;
+	$data['name'] = greendiz_first_non_empty( array(
+		get_the_title( $id ),
+		get_post_meta( $id, 'gd_card_name', true ),
+		$data['name'] ?? '',
+	) );
+	$data['type'] = implode( ' · ', greendiz_case_categories( $id ) );
+	$description = greendiz_first_non_empty( array(
+		get_post_field( 'post_excerpt', $id, 'raw' ),
+		get_post_meta( $id, 'gd_card_description', true ),
+		get_post_meta( $id, 'case_card_description', true ),
+		get_post_meta( $id, 'opisanie', true ),
+		$data['description'] ?? '',
+	) );
+	$data['description'] = wp_strip_all_tags( strip_shortcodes( $description ), true );
 	return $data;
+}
+
+function greendiz_portfolio_projects(): array {
+	return get_posts(
+		array(
+			'post_type'      => 'portfolio',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC', 'ID' => 'DESC' ),
+			'no_found_rows'  => true,
+		)
+	);
+}
+
+function greendiz_related_project_ids( int $current ): array {
+	$ids   = array_map( 'intval', wp_list_pluck( greendiz_portfolio_projects(), 'ID' ) );
+	$index = array_search( $current, $ids, true );
+	if ( false !== $index ) {
+		// Break ties in archive order, starting immediately after the current project.
+		$ids = array_merge( array_slice( $ids, $index + 1 ), array_slice( $ids, 0, $index ) );
+	}
+	$terms  = greendiz_case_categories( $current );
+	$scores = array();
+	foreach ( $ids as $id ) {
+		$scores[ $id ] = count( array_intersect_key( $terms, greendiz_case_categories( $id ) ) );
+	}
+	arsort( $scores, SORT_NUMERIC );
+	return array_keys( $scores );
 }
 
 function greendiz_home_project_ids(): array {
@@ -116,32 +181,6 @@ add_action( 'acf/init', static function () {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
 		return;
 	}
-	$fields = array();
-	foreach ( array(
-		'name'        => 'Название на карточке',
-		'type'        => 'Тип проекта (шильдик)',
-		'description' => 'Описание на карточке',
-		'cover'       => 'Обложка',
-		'title'       => 'Заголовок превью',
-		'domain'      => 'Домен в превью',
-		'lead'        => 'Подзаголовок превью',
-	) as $key => $label ) {
-		$fields[] = array(
-			'key'           => 'field_gd_card_' . $key,
-			'name'          => 'gd_card_' . $key,
-			'label'         => $label,
-			'type'          => array( 'cover' => 'image', 'description' => 'textarea' )[ $key ] ?? 'text',
-			'return_format' => 'id',
-			'rows'          => 3,
-			'preview_size'  => 'medium',
-		);
-	}
-	acf_add_local_field_group( array(
-		'key'      => 'group_gd_portfolio_card',
-		'title'    => 'Карточка проекта',
-		'fields'   => $fields,
-		'location' => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'portfolio' ) ) ),
-	) );
 	$front = (int) get_option( 'page_on_front' );
 	acf_add_local_field_group( array(
 		'key'      => 'group_gd_home_projects',
@@ -165,93 +204,42 @@ add_action( 'acf/init', static function () {
 	) );
 }, 15 );
 
-function greendiz_import_card_cover( int $id ): int {
-	$slug = greendiz_card_slug( $id );
-	if ( ! isset( greendiz_card_seeds()[ $slug ] ) ) {
-		foreach ( array( 'card_img', 'case_card_image', '_thumbnail_id' ) as $key ) {
-			$raw = get_post_meta( $id, $key, true );
-			if ( ! $raw ) {
-				continue;
-			}
-			$image = is_numeric( $raw ) ? (int) $raw : attachment_url_to_postid( greendiz_resolve_image_url( $raw, 'full' ) );
-			if ( $image && wp_attachment_is_image( $image ) ) {
-				return $image;
-			}
-		}
-		return 0;
+add_filter( 'acf/load_value/key=field_gd_home_projects', static function ( $value, $post_id ) {
+	if ( is_numeric( $post_id ) && (int) $post_id === (int) get_option( 'page_on_front' )
+		&& ! metadata_exists( 'post', (int) $post_id, 'gd_home_projects' ) ) {
+		return greendiz_home_project_ids();
 	}
+	return $value;
+}, 20, 2 );
 
-	$filename = $slug . '-cover.webp';
-	$path     = GREENDIZ_DIR . '/assets/images/' . $filename;
-	if ( ! is_readable( $path ) ) {
-		return 0;
+// Keep the original ACF fields available to the universal template and to the field group editor.
+add_filter( 'acf/prepare_field', static function ( $field ) {
+	$legacy_keys = array(
+		'field_6a620480f21ba',
+		'field_6a6204d4f21bd',
+		'field_gd_case_type',
+		'field_6a6b411192a56',
+		'field_gd_case_card_tint',
+		'field_6a6204fef21be',
+		'field_6a631825ad47e',
+		'field_6a620561f21bf',
+		'field_6a71b896b947b',
+		'field_6a620666f21c0',
+		'field_6a69ef2be3699',
+		'field_6a69f51f597d2',
+		'field_6a69f527597d3',
+		'field_gd_case_result',
+		'field_gd_case_screens',
+		'field_6a71b8b6b947c',
+		'field_6a6204a7f21bc',
+		'field_6a652502d7432',
+	);
+	if ( ! is_array( $field ) || ! in_array( $field['key'] ?? '', $legacy_keys, true ) ) {
+		return $field;
 	}
-	$upload = wp_upload_bits( $filename, null, file_get_contents( $path ) );
-	if ( $upload['error'] ) {
-		return 0;
+	$id = acf_get_form_data( 'post_id' );
+	if ( ! is_numeric( $id ) ) {
+		$id = get_the_ID();
 	}
-	$image = wp_insert_attachment( array(
-		'post_title'     => get_the_title( $id ) . ' — обложка',
-		'post_mime_type' => 'image/webp',
-		'post_status'    => 'inherit',
-	), $upload['file'], $id, true );
-	if ( is_wp_error( $image ) ) {
-		wp_delete_file( $upload['file'] );
-		return 0;
-	}
-	require_once ABSPATH . 'wp-admin/includes/image.php';
-	wp_update_attachment_metadata( $image, wp_generate_attachment_metadata( $image, $upload['file'] ) );
-	return (int) $image;
-}
-
-add_action( 'admin_init', static function () {
-	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || ! current_user_can( 'upload_files' )
-		|| ! function_exists( 'update_field' ) || get_option( 'gd_cards_imported_v1' ) ) {
-		return;
-	}
-	if ( get_transient( 'gd_card_import_lock' ) ) {
-		return;
-	}
-	set_transient( 'gd_card_import_lock', 1, 5 * MINUTE_IN_SECONDS );
-	$complete = true;
-	$front    = (int) get_option( 'page_on_front' );
-	if ( $front ? ! metadata_exists( 'post', $front, 'gd_home_projects' ) : false === get_option( 'options_gd_home_projects', false ) ) {
-		$initial = greendiz_home_project_ids();
-		if ( $initial && ! update_field( 'field_gd_home_projects', $initial, $front ?: 'option' ) ) {
-			$complete = false;
-		}
-	}
-	$ids = get_posts( array(
-		'post_type'      => 'portfolio',
-		'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-		'posts_per_page' => -1,
-		'fields'         => 'ids',
-	) );
-	foreach ( $ids as $id ) {
-		if ( ! current_user_can( 'edit_post', $id ) ) {
-			continue;
-		}
-		$data = greendiz_card_data( $id );
-		foreach ( array( 'name', 'type', 'description', 'title', 'domain', 'lead' ) as $key ) {
-			if ( ! empty( $data[ $key ] ) && ! metadata_exists( 'post', $id, 'gd_card_' . $key ) ) {
-				if ( ! update_field( 'field_gd_card_' . $key, wp_strip_all_tags( $data[ $key ] ), $id ) ) {
-					$complete = false;
-				}
-			}
-		}
-		if ( ! metadata_exists( 'post', $id, 'gd_card_cover' ) ) {
-			$image = greendiz_import_card_cover( $id );
-			if ( $image ) {
-				if ( ! update_field( 'field_gd_card_cover', $image, $id ) ) {
-					$complete = false;
-				}
-			} elseif ( isset( greendiz_card_seeds()[ $data['id'] ] ) ) {
-				$complete = false;
-			}
-		}
-	}
-	delete_transient( 'gd_card_import_lock' );
-	if ( $complete && $ids ) {
-		update_option( 'gd_cards_imported_v1', 1, false );
-	}
+	return $id && 'portfolio' === get_post_type( $id ) && greendiz_case_template( (int) $id ) ? false : $field;
 } );

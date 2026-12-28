@@ -450,61 +450,24 @@ function greendiz_project_cover_url( string $slug ): string {
 
 function greendiz_get_case_cover( int $post_id ): array {
 	$slug = greendiz_card_slug( $post_id );
-	$img  = get_post_meta( $post_id, 'gd_card_cover', true );
-	$url  = greendiz_resolve_image_url( $img, 'full' );
-	if ( ! $url && ! metadata_exists( 'post', $post_id, 'gd_card_cover' ) && isset( greendiz_card_seeds()[ $slug ] ) ) {
-		$url = greendiz_project_cover_url( $slug );
-	}
-	if ( ! $url && in_array( $slug, array( 'paycards', 'pay-cards' ), true ) ) {
-		$url = greendiz_project_cover_url( 'paycards' );
-	}
-	if ( ! $url && in_array( $slug, array( 'payberry', 'pay-berry' ), true ) ) {
-		$url = greendiz_project_cover_url( 'payberry' );
-	}
-	if ( $url ) {
-		return array(
-			'url'    => $url,
-			'alt'    => get_the_title( $post_id ),
-			'width'  => 775,
-			'height' => 558,
-		);
-	}
-
-	// 1. Original ACF field `card_img` (return_format: url, array, or ID).
-	$raw_card = get_post_meta( $post_id, 'card_img', true );
-	if ( ! empty( $raw_card ) ) {
-		$card_url = greendiz_resolve_image_url( $raw_card, 'greendiz-card' );
-		if ( '' !== $card_url ) {
+	foreach ( array( '_thumbnail_id', 'gd_card_cover', 'card_img', 'case_card_image' ) as $key ) {
+		$raw = get_post_meta( $post_id, $key, true );
+		$id  = is_numeric( $raw ) ? (int) $raw : 0;
+		$src = $id ? wp_get_attachment_image_src( $id, 'greendiz-card' ) : false;
+		$url = $src ? $src[0] : greendiz_resolve_image_url( $raw, 'greendiz-card' );
+		if ( $url ) {
 			return array(
-				'url'    => $card_url,
-				'alt'    => get_the_title( $post_id ),
-				'width'  => 775,
-				'height' => 558,
+				'url'    => $url,
+				'width'  => $src ? (int) $src[1] : 775,
+				'height' => $src ? (int) $src[2] : 558,
+				'alt'    => $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '',
 			);
 		}
 	}
-
-	// 2. Fallback `case_card_image` or WordPress Featured Image.
-	$raw_img = get_post_meta( $post_id, 'case_card_image', true );
-	$img_id  = is_array( $raw_img ) ? (int) ( $raw_img['ID'] ?? 0 ) : (int) $raw_img;
-	if ( ! $img_id ) {
-		$img_id = (int) get_post_thumbnail_id( $post_id );
-	}
-	if ( $img_id ) {
-		$src = wp_get_attachment_image_src( $img_id, 'greendiz-card' );
-		$alt = (string) get_post_meta( $img_id, '_wp_attachment_image_alt', true );
-		if ( is_array( $src ) && ! empty( $src[0] ) ) {
-			return array(
-				'url'    => (string) $src[0],
-				'alt'    => '' !== $alt ? $alt : get_the_title( $post_id ),
-				'width'  => (int) $src[1],
-				'height' => (int) $src[2],
-			);
-		}
-	}
-
+	$path = '/assets/images/' . sanitize_key( $slug ) . '-cover.webp';
+	$url  = is_file( GREENDIZ_DIR . $path ) ? greendiz_project_cover_url( $slug ) : '';
 	return array(
-		'url'    => '',
+		'url'    => $url,
 		'alt'    => get_the_title( $post_id ),
 		'width'  => 775,
 		'height' => 558,
@@ -535,119 +498,7 @@ function greendiz_get_case_deliverables( int $case_id ): string {
 	return (string) greendiz_field( 'case_deliverables', $case_id, '' );
 }
 
-/**
- * Retrieve a normalized client review from a single portfolio case.
- * Reads original `otzyv` group (`otzyv`, `fio`, `dolzhnost`, `foto`) first,
- * with seamless fallback to `case_review` and bundled theme avatars.
- *
- * @param int $case_id Portfolio post ID.
- * @return array{text: string, author_name: string, author_role: string, photo_url: string}|null
- */
-function greendiz_get_case_review( int $case_id ): ?array {
-	$bundled_avatars = array(
-		'vetreno'      => 'review-ksenia.webp',
-		'yves-rocher'  => 'review-anna.webp',
-		'alpuzunkol'   => 'review-bashir.jpg',
-		'uzunkol'      => 'review-bashir.jpg',
-		'gipnopro'     => 'review-olga.jpg',
-		'my-valuer-ru' => 'review-konstantin.jpg',
-	);
-
-	$text        = '';
-	$author_name = '';
-	$author_role = '';
-	$photo_raw   = null;
-
-	// 1. Original ACF group `otzyv` (`otzyv`, `fio`, `dolzhnost`, `foto`).
-	$orig = greendiz_field( 'otzyv', $case_id, array() );
-	if ( is_array( $orig ) && ! empty( $orig['otzyv'] ) ) {
-		$text        = trim( (string) $orig['otzyv'] );
-		$author_name = trim( (string) ( $orig['fio'] ?? '' ) );
-		$author_role = trim( (string) ( $orig['dolzhnost'] ?? '' ) );
-		$photo_raw   = $orig['foto'] ?? null;
-	}
-
-	// 2. Fallback to `case_review` group if saved under previous theme field names.
-	if ( '' === $text ) {
-		$alt = greendiz_field( 'case_review', $case_id, array() );
-		if ( is_array( $alt ) && ! empty( $alt['text'] ) ) {
-			$text        = trim( (string) $alt['text'] );
-			$author_name = trim( (string) ( $alt['author_name'] ?? '' ) );
-			$author_role = trim( (string) ( $alt['author_role'] ?? '' ) );
-			$photo_raw   = $alt['author_photo'] ?? null;
-		}
-	}
-
-	if ( '' === $text ) {
-		return null;
-	}
-
-	$photo_url = greendiz_resolve_image_url( $photo_raw, 'greendiz-avatar' );
-	if ( '' === $photo_url ) {
-		$slug = (string) get_post_field( 'post_name', $case_id );
-		if ( isset( $bundled_avatars[ $slug ] ) ) {
-			$photo_url = GREENDIZ_URI . '/assets/images/' . $bundled_avatars[ $slug ];
-		}
-	}
-
-	return array(
-		'text'        => $text,
-		'author_name' => $author_name,
-		'author_role' => $author_role,
-		'photo_url'   => $photo_url,
-	);
-}
-
-/**
- * Default bundled reviews with theme-hosted avatars (used when ACF reviews are not yet populated).
- *
- * @return array<int, array<string, string>>
- */
-function greendiz_get_default_reviews(): array {
-	$img = GREENDIZ_URI . '/assets/images';
-	return array(
-		array(
-			'text'        => 'Когда мы задумались о сайте, главной целью было показать масштаб нашего проекта и сделать путь гостя от выбора домика до бронирования максимально простым. У нас огромная территория в 23 гектара, множество вариантов проживания и десятки услуг — всё это нужно было упаковать в понятную и красивую структуру. Сайт получился живым, эстетичным и коммерчески эффективным.',
-			'author_name' => 'Ксения Р.',
-			'author_role' => 'Управляющая компанией',
-			'photo_url'   => $img . '/review-ksenia.webp',
-			'case_title'  => 'Ветрено',
-			'case_url'    => greendiz_get_case_url_by_slug( 'vetreno' ),
-		),
-		array(
-			'text'        => 'Перед нами стояла задача связать онлайн-скидки и наши традиционные печатные каталоги в единую визуальную экосистему. За 2 года мы успешно выпустили 8 каталогов, запустили удобный хаб промокодов на сайте. Дизайнер прекрасно чувствует гайдлайны крупного международного бренда, соблюдает дедлайны и одинаково круто работает как со сложной веб-версткой, так и с допечатной подготовкой полиграфии.',
-			'author_name' => 'Анна Ч.',
-			'author_role' => 'Маркетинг-директор',
-			'photo_url'   => $img . '/review-anna.webp',
-			'case_title'  => 'Yves Rocher',
-			'case_url'    => greendiz_get_case_url_by_slug( 'yves-rocher' ),
-		),
-		array(
-			'text'        => 'Старый сайт морально устарел, но не было четкого понимания, каким должен быть новый. Настя полностью взяла на себя инициативу, задала много вопросов, сама сформировала структуру, написала тексты и даже сама фотографировала горы и территорию альплагеря. Все технические моменты решались без моего участия, а там, где оно требовалось, помогала и подсказывала. Результатом доволен!',
-			'author_name' => 'Башир Х.',
-			'author_role' => 'Маркетинг-директор',
-			'photo_url'   => $img . '/review-bashir.jpg',
-			'case_title'  => 'Узункол',
-			'case_url'    => greendiz_get_case_url_by_slug( 'alpuzunkol' ),
-		),
-		array(
-			'text'        => 'Когда встал вопрос о редизайне, было важно создать современный, но при этом спокойный и располагающий к доверию ресурс — ведь это сайт психолога, и первое впечатление здесь имеет огромное значение. Настя помогла определиться со структурой, продумала удобное разделение по услугам и кабинетам, организовала блог для SEO-продвижения. Получился действительно комфортный и удобный сайт.',
-			'author_name' => 'Ольга Филатова',
-			'author_role' => 'Клинический психолог',
-			'photo_url'   => $img . '/review-olga.jpg',
-			'case_title'  => 'Проект',
-			'case_url'    => greendiz_get_case_url_by_slug( 'gipnopro' ),
-		),
-		array(
-			'text'        => 'Удалось сделать сложную юридическую тему понятной для каждого. Сайт выглядит профессионально, строго, но дружелюбно. Главным козырем на страницах стала инфографика со статистикой Росреестра — это сразу снимает вопросы о целесообразности работы. Разделение форм на быструю и подробную анкету помогло охватить всех клиентов, а блок FAQ закрывает возражения еще до первого контакта.',
-			'author_name' => 'Константин Г.',
-			'author_role' => 'Индивидуальный предприниматель',
-			'photo_url'   => $img . '/review-konstantin.jpg',
-			'case_title'  => 'Проект',
-			'case_url'    => greendiz_get_case_url_by_slug( 'my-valuer-ru' ),
-		),
-	);
-}
+require_once __DIR__ . '/portfolio-reviews.php';
 
 /**
  * Fetch reviews from selected portfolio case IDs (for front page review stack).
@@ -659,7 +510,7 @@ function greendiz_collect_case_reviews( array $case_ids ): array {
 	$reviews = array();
 	foreach ( $case_ids as $raw_id ) {
 		$case_id = $raw_id instanceof WP_Post ? (int) $raw_id->ID : (int) $raw_id;
-		if ( $case_id <= 0 || 'publish' !== get_post_status( $case_id ) ) {
+		if ( $case_id <= 0 || 'portfolio' !== get_post_type( $case_id ) || 'publish' !== get_post_status( $case_id ) ) {
 			continue;
 		}
 		$review = greendiz_get_case_review( $case_id );

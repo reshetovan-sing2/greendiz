@@ -23,7 +23,7 @@ $rx_slides = array(
      <svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты
     </a>
     <h1 id="rx-title"><img src="<?php echo esc_url( $rx_images . 'logo.jpg' ); ?>" width="1000" height="250" alt="RedExpress" fetchpriority="high"></h1>
-    <div class="case-tags"><span>Редизайн лендинга</span><span>Презентация</span></div>
+    <?php greendiz_case_tags( $case_id ); ?>
     <p>Курьерская служба для интернет-магазинов. На примере одного заказа я показала, как устроены доставка, примерка и возврат.</p>
     <a class="pill" href="#rx-landing">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
    </div>
@@ -107,6 +107,7 @@ $rx_slides = array(
    </div>
   </section>
 
+  <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
    <div class="specialty-heading"><h3 id="specialty-title">Лендинг для<br>вашей услуги</h3></div>
    <div class="specialty-copy"><p>Что чаще всего спрашивают клиенты перед заказом? Расскажите, как вы им отвечаете. Я помогу собрать из этих ответов страницу и презентацию для встреч.</p></div>

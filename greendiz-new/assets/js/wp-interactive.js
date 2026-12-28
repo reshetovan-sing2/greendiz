@@ -43,42 +43,52 @@
   // 1. Portfolio archive category filter
   const portfolioFilters = document.getElementById('wp-portfolio-filters');
   const portfolioGrid = document.getElementById('wp-portfolio-grid');
-  const portfolioCount = document.getElementById('wp-portfolio-count');
   if (portfolioFilters && portfolioGrid) {
-    const buttons = [...portfolioFilters.querySelectorAll('[data-cat]')];
+    const links = [...portfolioFilters.querySelectorAll('[data-cat]')];
     const cards = [...portfolioGrid.querySelectorAll('.portfolio-card')];
 
-    function applyPortfolioFilter(cat, updateUrl) {
-      let visible = 0;
-      cards.forEach((card) => {
-        const cats = (card.dataset.cats || '').split(/\s+/).filter(Boolean);
-        const show = cat === 'all' || cats.includes(cat);
-        card.hidden = !show;
-        if (show) visible += 1;
+    function filterProjects(selected) {
+      const category = selected.dataset.cat;
+      cards.forEach(card => {
+        card.hidden = !!category && !card.dataset.cats.split(' ').includes(category);
       });
-      buttons.forEach((btn) => {
-        const active = btn.dataset.cat === cat;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
+      links.forEach(link => {
+        link.classList.toggle('is-active', link === selected);
+        if (link === selected) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       });
-      if (portfolioCount) {
-        portfolioCount.textContent = pluralize(visible, 'проект', 'проекта', 'проектов');
-      }
-      if (updateUrl) {
-        const url = new URL(window.location.href);
-        if (cat === 'all') url.searchParams.delete('cat');
-        else url.searchParams.set('cat', cat);
-        window.history.replaceState({}, '', url);
-      }
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => applyPortfolioFilter(btn.dataset.cat || 'all', true));
-    });
+    links.forEach(link => link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const url = new URL(location.href);
+      url.searchParams.delete('cat');
+      const category = new URL(link.href).searchParams.get('project_category');
+      if (category) url.searchParams.set('project_category', category);
+      else url.searchParams.delete('project_category');
+      history.replaceState(history.state, '', url);
+      filterProjects(link);
+    }));
+  }
 
-    const initialBtn = buttons.find((b) => b.classList.contains('is-active'));
-    if (initialBtn && initialBtn.dataset.cat && initialBtn.dataset.cat !== 'all') {
-      applyPortfolioFilter(initialBtn.dataset.cat, false);
+  const more = document.querySelector('.case-more-toggle');
+  if (more) {
+    const extra = [...document.querySelectorAll('#related-grid > .portfolio-card')].slice(3);
+    function toggleRelated(expanded) {
+      extra.forEach(card => { card.hidden = !expanded; });
+      more.setAttribute('aria-expanded', String(expanded));
+      more.textContent = expanded ? 'Свернуть' : 'Показать ещё';
+    }
+    if (extra.length) {
+      toggleRelated(false);
+      more.hidden = false;
+      more.addEventListener('click', () => {
+        const expand = more.getAttribute('aria-expanded') === 'false';
+        toggleRelated(expand);
+        if (expand) extra[0].querySelector('a')?.focus({ preventScroll: true });
+        (expand ? extra[0] : more).scrollIntoView({ block: 'nearest' });
+      });
     }
   }
 

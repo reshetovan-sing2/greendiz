@@ -234,62 +234,22 @@ for(const card of $$('a[data-project]',gallery)){
   e.preventDefault();
   showProject(p,card);
  });
- card.addEventListener('pointerenter',()=>preloadProjectSlides(p.id),{once:true});
- card.addEventListener('focus',()=>preloadProjectSlides(p.id),{once:true});
 }
 $('.preview-next').hidden=projects.length<2;
-const preloadedPopupUrls=new Set();
-function preloadPopupImages(imgEls){
- for(const img of imgEls){
-  const src=img.getAttribute('src');
-  if(!src)continue;
-  img.loading='eager';
-  if(preloadedPopupUrls.has(src))continue;
-  preloadedPopupUrls.add(src);
-  const loader=new Image();
-  loader.decoding='async';
-  loader.src=src;
-  if(typeof loader.decode==='function')loader.decode().catch(()=>{});
+function loadPreviewImages(slide){
+ const images=slide.tagName==='IMG'?[slide]:$$('img[data-preview-src]',slide);
+ for(const image of images){
+  if(!image.dataset.previewSrc)continue;
+  image.src=image.dataset.previewSrc;
+  delete image.dataset.previewSrc;
  }
-}
-function preloadProjectSlides(id){
- const scene=scenes[id];
- if(!scene)return;
- const imgs=[];
- for(const slide of scene.slides){
-  if(slide.tagName==='IMG')imgs.push(slide);
-  else imgs.push(...$$('img',slide));
- }
- preloadPopupImages(imgs);
-}
-function schedulePopupPreload(){
- const run=()=>{
-  const firstSlides=[],restSlides=[];
-  for(const {id} of projects){
-   scenes[id].slides.forEach((slide,idx)=>{
-    const list=slide.tagName==='IMG'?[slide]:$$('img',slide);
-    (idx===0?firstSlides:restSlides).push(...list);
-   });
-  }
-  preloadPopupImages(firstSlides);
-  setTimeout(()=>{preloadPopupImages(restSlides);},250);
- };
- const start=()=>{
-  if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:1500});
-  else setTimeout(run,120);
- };
- if(document.readyState==='complete')start();
- else addEventListener('load',start,{once:true});
-}
-schedulePopupPreload();
-for(const trigger of $$('.cat,.cat-note')){
- trigger.addEventListener('pointerenter',()=>preloadProjectSlides('vdoh'),{once:true});
 }
 function selectScreen(index,animate=true){
  const {slides}=scenes[activeProject.id];
  const next=(index+slides.length)%slides.length;
  if(animate&&next===screenIndex)return;
  screenIndex=next;
+ loadPreviewImages(slides[next]);
  slides.forEach((slide,i)=>{
   const selected=i===next;
   const tab=options.children[i];
@@ -310,6 +270,7 @@ function renderProject(p){
  swiped=false;
  activeProject=p;
  project.className=p.id;
+ if(p.id==='vdoh')loadPreviewImages($('.app-spark',project));
  $('#case-title').textContent=p.name;
  $('.preview-kicker').textContent=[p.title||p.type,p.domain].filter(Boolean).join(' · ');
  $('.preview-lead').textContent=p.lead||p.description;
