@@ -110,15 +110,15 @@ body:has(> .uz-page){background:#f8f8f1}
 .uz-case .uz-journey[data-group="1"]{--cloud:#e3ead6;--accent:#3f5931}
 .uz-case .uz-journey{--ridge:url('../../images/cases/uzunkol/ridge.jpg');--valley:url('../../images/cases/uzunkol/valley.jpg');--cabins:url('../../images/cases/uzunkol/cabins.webp');--badge:url('../../images/cases/uzunkol/badge.svg')}
 .uz-case .uz-landscape{width:100%;position:relative;isolation:isolate;container-type:inline-size;overflow:clip;border-radius:var(--radius);background:var(--cloud)}
-.uz-case .uz-journey[data-group="0"]{--paper:#eef2fc;--night:#203e56}
-.uz-case .uz-journey[data-group="1"]{--paper:#f0f2e5;--night:#293f2b}
+.uz-case .uz-journey[data-group="0"]{--night:#203e56}
+.uz-case .uz-journey[data-group="1"]{--night:#293f2b}
 .uz-case .uz-landscape .uz-focuscard{position:relative;min-height:max(356px,80.65cqw);font-size:max(14px,2.83cqw);line-height:1.26;letter-spacing:-.028em;animation:uz-unfold .38s ease-out}
 @keyframes uz-unfold{from{opacity:.35;transform:translateY(1.25cqw)}}
 .uz-case .uz-landscape h3{font-size:max(22px,5.9cqw);line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
 .uz-case .uz-landscape p{margin:0}
 .uz-case .uz-landscape .uz-pencil{font:400 max(21px,5cqw)/1 Caveat,cursive;letter-spacing:-.012em}
 .uz-case .uz-landscape .uz-seal{display:block;background:currentColor;aspect-ratio:199/202;width:13cqw;transform:rotate(11deg);-webkit-mask:var(--badge) center/contain no-repeat;mask:var(--badge) center/contain no-repeat}
-.uz-case .uz-focuscard{color:var(--night);background:var(--paper);font-variant-numeric:tabular-nums}
+.uz-case .uz-focuscard{color:var(--night);background:#ffffff;font-variant-numeric:tabular-nums}
 .uz-case .uz-landscape .uz-grid-paper{background-color:#faf9ee;background-image:linear-gradient(#65775417 1px,transparent 1px),linear-gradient(90deg,#65775417 1px,transparent 1px);background-size:4cqw 4cqw}
 .uz-case .uz-landscape .uz-snapshot{position:absolute;background:#fffef8;padding:1.6cqw;box-shadow:0 .75cqw 2cqw #1a2e3826,0 1px 2px #1a2e381a;transform:rotate(var(--tilt))}
 .uz-case .uz-snapshot:after{content:"";position:absolute;top:-2.2cqw;left:26%;width:47%;height:5cqw;background:#e0d3abc9;transform:rotate(-10deg);clip-path:polygon(0 0,100% 3%,98% 22%,100% 44%,98% 76%,100% 100%,0 97%,2% 64%,0 38%,2% 20%)}
