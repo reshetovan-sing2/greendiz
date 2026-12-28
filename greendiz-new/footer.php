@@ -25,9 +25,6 @@ if ( ! $is_front ) {
 if ( $is_contacts || $is_price || $is_404 ) {
 	$footer_classes[] = 'footer-contacts';
 }
-if ( $is_404 ) {
-	$footer_classes[] = 'footer-404';
-}
 $footer_class_attr = implode( ' ', $footer_classes );
 
 $telegram_href = ! empty( $settings['telegram_url'] ) ? greendiz_safe_url( $settings['telegram_url'] ) : esc_url( $contacts_url );

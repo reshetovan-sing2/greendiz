@@ -47,21 +47,82 @@
     const links = [...portfolioFilters.querySelectorAll('[data-cat]')];
     const cards = [...portfolioGrid.querySelectorAll('.portfolio-card')];
 
+    const marker = document.createElement('span');
+    marker.className = 'portfolio-marker';
+    marker.setAttribute('aria-hidden', 'true');
+    portfolioFilters.prepend(marker);
+    let glide, fade;
+
+    // Measure both axes: on phones the selected category can change rows.
+    function placeMarker(animate = false) {
+      const active = portfolioFilters.querySelector('.is-active');
+      if (!active) return;
+      const from = marker.getBoundingClientRect();
+      const to = active.getBoundingClientRect();
+      glide?.cancel();
+      Object.assign(marker.style, {
+        left: active.offsetLeft + 'px', top: active.offsetTop + 'px',
+        width: active.offsetWidth + 'px', height: active.offsetHeight + 'px'
+      });
+      portfolioFilters.classList.add('has-marker');
+      if (!animate || reducedMotion.matches || !marker.animate || !to.width) return;
+      const dx = from.left + from.width / 2 - to.left - to.width / 2;
+      const dy = from.top + from.height / 2 - to.top - to.height / 2;
+      const stretch = Math.min(.45, Math.abs(dx) / to.width * .26);
+      glide = marker.animate([
+        { transform: `translate(${dx}px,${dy}px) scale(${from.width/to.width},${from.height/to.height})` },
+        { transform: `translate(${dx*.46}px,${dy*.46}px) scale(${1+stretch},${dy ? 1.12 : .91})`, offset: .48 },
+        { transform: 'none' }
+      ], { duration: 420, easing: 'cubic-bezier(.35,0,.16,1)' });
+    }
+    placeMarker();
+    if ('ResizeObserver' in window) {
+      const resize = new ResizeObserver(() => placeMarker());
+      resize.observe(portfolioFilters);
+      links.forEach(link => resize.observe(link));
+    } else {
+      window.addEventListener('resize', () => placeMarker());
+      document.fonts?.ready.then(() => placeMarker());
+    }
+
     function filterProjects(selected) {
       const category = selected.dataset.cat;
-      cards.forEach(card => {
-        card.hidden = !!category && !card.dataset.cats.split(' ').includes(category);
-      });
       links.forEach(link => {
         link.classList.toggle('is-active', link === selected);
         if (link === selected) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       });
+      placeMarker(true);
+      const update = () => {
+        cards.forEach(card => {
+          card.hidden = !!category && !card.dataset.cats.split(' ').includes(category);
+        });
+      };
+      // A second selection supersedes the pending filter, including its animation.
+      const opacity = getComputedStyle(portfolioGrid).opacity;
+      if (fade) {
+        fade.onfinish = null;
+        fade.cancel();
+      }
+      if (reducedMotion.matches || !portfolioGrid.animate) {
+        update();
+        return;
+      }
+      fade = portfolioGrid.animate([{ opacity }, { opacity: 0 }], { duration: 125, easing: 'ease-in', fill: 'forwards' });
+      fade.onfinish = () => {
+        fade.cancel();
+        update();
+        fade = portfolioGrid.animate([
+          { opacity: 0, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 330, easing: 'cubic-bezier(.18,.72,.24,1)' });
+      };
     }
 
     links.forEach(link => link.addEventListener('click', event => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (link.classList.contains('is-active')) return;
       const url = new URL(location.href);
       url.searchParams.delete('cat');
       const category = new URL(link.href).searchParams.get('project_category');
@@ -76,7 +137,7 @@
   for (const more of document.querySelectorAll('.case-more-toggle, .featured-toggle')) {
     const grid = document.getElementById(more.getAttribute('aria-controls'));
     if (!grid) continue;
-    const limit = more.classList.contains('featured-toggle') ? 4 : 3;
+    const limit = Number(more.dataset.limit);
     const extra = [...grid.querySelectorAll('.portfolio-card')].slice(limit);
     if (!extra.length) continue;
     function toggleProjects(expanded) {

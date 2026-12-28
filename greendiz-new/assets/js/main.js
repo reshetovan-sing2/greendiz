@@ -264,10 +264,12 @@ for(const card of $$('a[data-project]',gallery)){
  projects.push(p);
  card.setAttribute('aria-haspopup','dialog');
  card.setAttribute('aria-controls','case');
+ warmOnIntent(card,()=>p);
  card.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
+  if(card.getAttribute('aria-busy')==='true'){e.preventDefault();return}
   showProject(p,card);
-  if(project.open)e.preventDefault();
+  e.preventDefault();
  });
 }
 art.addEventListener('error',event=>{
@@ -280,20 +282,88 @@ art.addEventListener('error',event=>{
 function showImageError(){
  $('.preview-note',project).textContent='Изображение не загрузилось. Откройте полный кейс по ссылке ниже.';
 }
-function loadPreviewImages(slide){
- const images=slide.tagName==='IMG'?[slide]:$$('img[data-preview-src]',slide);
+// Prime only the requested scene, including the hand cutout shared by several mockups.
+const hands=new Image();
+hands.dataset.previewSrc=project.dataset.hands;
+function prepareScreen(p,index){
+ const {scene,slides}=scenes.get(p.id);
+ const slide=slides[index];
+ const images=slide.tagName==='IMG'?[slide]:$$('img',slide);
+ if(slide.closest('.grip')||slide.querySelector('.grip,.postcard,.rose-paper'))images.push(hands);
+ if(p.id==='vdoh'&&index===0)images.push($('.app-spark',scene));
  for(const image of images){
-  if(!image.dataset.previewSrc)continue;
-  image.src=image.dataset.previewSrc;
-  delete image.dataset.previewSrc;
+  if(image.dataset.previewSrc&&!image.hasAttribute('src'))image.src=image.dataset.previewSrc;
  }
+ return images;
 }
-function selectScreen(index,animate=true){
+function warmOnIntent(control,getProject,index=0){
+ const warm=()=>{
+  const p=getProject();
+  if(p)prepareScreen(p,index);
+ };
+ let timer;
+ control.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse'&&!navigator.connection?.saveData)timer=setTimeout(warm,100);
+ });
+ control.addEventListener('pointerleave',()=>clearTimeout(timer));
+ control.addEventListener('pointerdown',warm);
+ control.addEventListener('focus',warm);
+}
+warmOnIntent(nextButton,()=>activeProject&&nextProject(activeProject));
+for(const trigger of $$('.stage .cat,.stage .cat-note')){
+ warmOnIntent(trigger,()=>projects.find(p=>p.id==='vdoh'));
+}
+
+// Keep the current card or slide visible until the replacement can be painted.
+let pending=null;
+function cancelPending(){
+ if(!pending)return;
+ pending.control.removeAttribute('aria-busy');
+ clearTimeout(pending.timeout);
+ pending=null;
+}
+function revealWhenReady(p,index,control,reveal){
+ cancelPending();
+ const images=prepareScreen(p,index);
+ if(!images.length||!images[0].decode){reveal();return}
+ const request={control};
+ pending=request;
+ control.setAttribute('aria-busy','true');
+ const finish=ready=>{
+  if(pending!==request)return;
+  cancelPending();
+  if(control.closest('[hidden]')||!control.isConnected)return;
+  if(ready)reveal();
+  else if(!project.open)location.assign(p.url);
+  else if(control===nextButton)$('.preview-note',project).textContent='Следующий проект не загрузился. Попробуйте ещё раз.';
+  else showImageError();
+ };
+ request.timeout=setTimeout(()=>finish(false),8000);
+ Promise.allSettled(images.map(image=>image.decode())).then(results=>{
+  // Decorative layers should never block a usable screen.
+  finish(results.every((result,i)=>result.status==='fulfilled'||!images[i].alt));
+ });
+}
+document.addEventListener('pointerdown',e=>{
+ if(pending&&!pending.control.contains(e.target))cancelPending();
+},true);
+window.addEventListener('scroll',()=>{
+ if(pending&&!project.open)cancelPending();
+},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(pending&&!project.open&&(e.key==='Escape'||e.key==='Tab'))cancelPending();
+});
+
+function selectScreen(index){
+ if(closing)return;
  const {slides}=scenes.get(activeProject.id);
  const next=(index+slides.length)%slides.length;
- if(animate&&next===screenIndex)return;
+ if(next===screenIndex){cancelPending();return}
+ revealWhenReady(activeProject,next,options.children[next],()=>displayScreen(next,true));
+}
+function displayScreen(next,animate){
+ const {slides}=scenes.get(activeProject.id);
  screenIndex=next;
- loadPreviewImages(slides[next]);
  slides.forEach((slide,i)=>{
   const selected=i===next;
   const tab=options.children[i];
@@ -320,7 +390,6 @@ function renderProject(p){
  const {scene,slides}=scenes.get(p.id);
  for(const item of scenes.values())item.scene.hidden=item.scene!==scene;
  for(const demo of $$('.screen-scan, .screen-insert',scene))demo.setAttribute('aria-pressed','false');
- if(p.id==='vdoh')loadPreviewImages($('.app-spark',project));
  $('#case-title').textContent=p.name;
  $('.preview-kicker').textContent=[p.title,p.domain].filter(Boolean).join(' · ');
  $('.preview-lead').textContent=p.lead;
@@ -338,10 +407,11 @@ function renderProject(p){
   b.id='case-tab-'+i;
   b.setAttribute('aria-controls',art.id);
   b.textContent=slide.dataset.label;
+  warmOnIntent(b,()=>p,i);
   b.onclick=()=>selectScreen(i);
   options.append(b);
  });
- selectScreen(0,false);
+ displayScreen(0,false);
  project.scrollTop=0;
 }
 function originClip(r){
@@ -349,6 +419,10 @@ function originClip(r){
  return 'inset('+r.top+'px '+(innerWidth-r.right)+'px '+(innerHeight-r.bottom)+'px '+r.left+'px round '+radius+')';
 }
 showProject=function(p,source){
+ if(project.open)return;
+ revealWhenReady(p,0,source,()=>openProject(p,source));
+};
+function openProject(p,source){
  if(project.open)return;
  opener=source;
  const start=source.getBoundingClientRect();
@@ -367,6 +441,7 @@ showProject=function(p,source){
 }
 async function exitProject(){
  if(closing||!project.open)return;
+ cancelPending();
  closing=true;
  if(motion()&&opener.offsetWidth){
   const dest=opener.getBoundingClientRect();
@@ -386,8 +461,11 @@ closeCase.onclick=exitProject;
 $('.preview-exit').onclick=exitProject;
 nextButton.onclick=()=>{
  if(closing||nextButton.hidden)return;
- renderProject(nextProject(activeProject));
- if(motion())$('.preview-body').animate([{transform:'translateX(4%)',opacity:.2},{transform:'none',opacity:1}],{duration:400,easing:'ease-out'});
+ const p=nextProject(activeProject);
+ revealWhenReady(p,0,nextButton,()=>{
+  renderProject(p);
+  if(motion())$('.preview-body').animate([{transform:'translateX(4%)',opacity:.2},{transform:'none',opacity:1}],{duration:400,easing:'ease-out'});
+ });
 };
 let wheelTotal,wheelTime,wheelDirection,wheelUsed;
 function resetWheel(){
@@ -423,8 +501,12 @@ project.addEventListener('wheel',e=>{
 project.onkeydown=e=>{
  if(options.hidden||e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
  e.preventDefault();
- selectScreen(screenIndex+((e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1));
- if(options.contains(e.target))options.children[screenIndex].focus({preventScroll:true});
+ const tabs=[...options.children];
+ const current=options.contains(e.target)?tabs.indexOf(e.target):screenIndex;
+ const direction=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;
+ const next=(current+direction+tabs.length)%tabs.length;
+ if(options.contains(e.target))tabs[next].focus({preventScroll:true});
+ selectScreen(next);
 };
 if('ResizeObserver' in window){
  const swipeArea=new ResizeObserver(()=>{

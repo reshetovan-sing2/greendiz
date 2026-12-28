@@ -25,7 +25,13 @@ $hero_intro_strong = (string) greendiz_field( 'hero_intro_strong', $front_id, "�
 $hero_intro_text   = (string) greendiz_field( 'hero_intro_text', $front_id, "дизайн и разработка\nсайта в одних руках." );
 $portrait_url      = $img_uri . '/portrait.webp';
 
-$project_ids = greendiz_home_project_ids();
+// Selected projects lead the grid. Keep an intentionally empty selection empty.
+$project_ids    = greendiz_home_project_ids();
+$featured_limit = min( 4, count( $project_ids ) );
+if ( $project_ids ) {
+	$archive_ids = array_map( 'intval', wp_list_pluck( greendiz_portfolio_projects(), 'ID' ) );
+	$project_ids = array_merge( $project_ids, array_diff( $archive_ids, $project_ids ) );
+}
 
 // 2. Services accordion + Specialty.
 $services = greendiz_field( 'services_list', $front_id, array() );
@@ -218,8 +224,8 @@ if ( empty( $featured_article_ids ) ) {
     <?php get_template_part( 'template-parts/case-card', null, array( 'post_id' => $project_id, 'preview' => true ) ); ?>
    <?php endforeach; ?>
   </div>
-  <?php if ( count( $project_ids ) > 4 ) : ?>
-   <button class="pill featured-toggle" type="button" hidden aria-controls="featured-grid" aria-expanded="false">Показать ещё</button>
+  <?php if ( count( $project_ids ) > $featured_limit ) : ?>
+   <button class="section-link featured-toggle" data-limit="<?php echo (int) $featured_limit; ?>" type="button" hidden aria-controls="featured-grid" aria-expanded="false">Показать ещё</button>
   <?php endif; ?>
  </section>
 

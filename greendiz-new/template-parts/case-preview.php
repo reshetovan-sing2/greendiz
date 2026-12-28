@@ -8,7 +8,7 @@ if ( ! $ids ) {
 $slugs   = array_combine( $ids, array_map( 'greendiz_card_slug', $ids ) );
 $img_uri = GREENDIZ_URI . '/assets/images';
 ?>
-<dialog id="case" aria-labelledby="case-title">
+<dialog id="case" aria-labelledby="case-title" data-hands="<?php echo esc_url( $img_uri . '/hands.webp' ); ?>">
  <div class="preview-bar">
   <button type="button" class="preview-exit"><svg aria-hidden="true"><use href="#chevron"/></svg><?php echo empty( $args['archive'] ) ? 'На главную' : 'В портфолио'; ?></button>
   <button type="button" class="preview-next" hidden><span>Следующий проект</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
@@ -35,15 +35,15 @@ $img_uri = GREENDIZ_URI . '/assets/images';
    <div class="lake-scene" data-scene="vetreno" hidden>
     <div class="lake-slide" data-label="Главная" data-caption="Гость сразу видит берег Рыбинского моря и может проверить свободные даты.">
      <img class="wave-lines" data-preview-src="<?php echo esc_url( $img_uri . '/wave-lines.svg' ); ?>" alt="">
-     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-booking.webp' ); ?>" alt="Главная страница глэмпинга с формой бронирования" width="1200" height="760" decoding="async"></div></div>
+     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/previews/vetreno-booking.webp' ); ?>" alt="Главная страница глэмпинга с формой бронирования" width="1200" height="760" decoding="async"></div></div>
     </div>
     <div class="lake-slide lake-phones" hidden data-label="Жильё" data-caption="Сфера с купелью или лодж у воды? На первом экране каждого домика — фото, цена и кнопка проверки дат.">
      <div class="lake-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-sphere.webp' ); ?>" alt="Сфера с купелью" width="678" height="1428" decoding="async"></div></div></div>
-     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-lodge.webp' ); ?>" alt="Страница лоджа Панорама Ривер" width="678" height="1428" decoding="async"></div>
+     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/previews/vetreno-lodge.webp' ); ?>" alt="Страница лоджа Панорама Ривер" width="678" height="1428" decoding="async"></div>
     </div>
     <div class="lake-slide lake-phones" hidden data-label="Досуг" data-caption="Карточки развлечений помогают выбрать занятие, а в разделе услуг можно сравнить цены на прокат.">
-     <div class="lake-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-entertainment.webp' ); ?>" alt="Каталог развлечений" width="678" height="1428" decoding="async"></div></div></div>
-     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/vetreno-rental.webp' ); ?>" alt="Услуги и цены на прокат" width="678" height="1428" decoding="async"></div>
+     <div class="lake-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/previews/vetreno-entertainment.webp' ); ?>" alt="Каталог развлечений" width="678" height="1428" decoding="async"></div></div></div>
+     <div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/previews/vetreno-rental.webp' ); ?>" alt="Услуги и цены на прокат" width="678" height="1428" decoding="async"></div>
     </div>
    </div>
    <?php endif; ?>
@@ -102,15 +102,15 @@ $img_uri = GREENDIZ_URI . '/assets/images';
    <?php if ( in_array( 'alpuzunkol', $slugs, true ) ) : ?>
    <div class="alpine-scene" data-scene="alpuzunkol" hidden>
     <div class="alpine-slide" data-label="Главная" data-caption="С главной страницы альпинисты переходят к учебным сменам и маршрутам, а туристы — к экскурсиям.">
-     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-desktop.webp' ); ?>" alt="Главная страница альплагеря «Узункол»" width="1200" height="760" decoding="async"></div></div>
-     <img class="alpine-mobile" data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-mobile.webp' ); ?>" alt="Мобильная версия главной страницы" width="760" height="1377" decoding="async">
+     <div class="postcard"><div><img data-preview-src="<?php echo esc_url( $img_uri . '/previews/alpuzunkol-desktop.webp' ); ?>" alt="Главная страница альплагеря «Узункол»" width="1200" height="760" decoding="async"></div></div>
+     <img class="alpine-mobile" data-preview-src="<?php echo esc_url( $img_uri . '/cards/camp.webp' ); ?>" alt="Мобильная версия главной страницы" width="480" height="870" decoding="async">
     </div>
     <div class="alpine-slide" hidden data-label="Жильё" data-caption="В карточке коттеджа видны вместимость, цена за сутки и условия проживания.">
-     <div class="app-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-lodging.webp' ); ?>" alt="Проживание в коттеджах" width="678" height="1428" decoding="async"></div></div></div>
+     <div class="app-stage"><div class="grip"><div class="device"><img data-preview-src="<?php echo esc_url( $img_uri . '/previews/alpuzunkol-lodging.webp' ); ?>" alt="Проживание в коттеджах" width="678" height="1428" decoding="async"></div></div></div>
     </div>
     <div class="alpine-slide" hidden data-label="Услуги" data-caption="В дороге удобно проверить, как организовано питание в лагере и где после похода принять горячий душ.">
      <img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-dining.webp' ); ?>" alt="Питание в лагере" width="644" height="1078" decoding="async">
-     <img data-preview-src="<?php echo esc_url( $img_uri . '/alpuzunkol-bath.webp' ); ?>" alt="Баня и горячий душ" width="624" height="1046" decoding="async">
+     <img data-preview-src="<?php echo esc_url( $img_uri . '/previews/alpuzunkol-bath.webp' ); ?>" alt="Баня и горячий душ" width="624" height="1046" decoding="async">
     </div>
    </div>
    <?php endif; ?>
