@@ -123,7 +123,7 @@ body:has(> .uz-page){background:#f8f8f1}
 .uz-case .uz-landscape .uz-snapshot{position:absolute;background:#fffef8;padding:1.6cqw;box-shadow:0 .75cqw 2cqw #1a2e3826,0 1px 2px #1a2e381a;transform:rotate(var(--tilt))}
 .uz-case .uz-snapshot:after{content:"";position:absolute;top:-2.2cqw;left:26%;width:47%;height:5cqw;background:#e0d3abc9;transform:rotate(-10deg);clip-path:polygon(0 0,100% 3%,98% 22%,100% 44%,98% 76%,100% 100%,0 97%,2% 64%,0 38%,2% 20%)}
 .uz-case .uz-snapshot .uz-crop{aspect-ratio:var(--ratio);height:auto}
-.uz-case .uz-landscape .uz-season{display:grid;grid-template-columns:37% 63%;background:#f8f8ee}
+.uz-case .uz-landscape .uz-season{display:grid;grid-template-columns:37% 63%}
 .uz-case .uz-season-cover{color:white;display:flex;flex-direction:column;justify-content:space-between;padding:6cqw 4.5cqw;background:linear-gradient(#0b2949c9,transparent 52%,#08192099),var(--cabins) center/cover}
 .uz-case .uz-season-cover h3{font-size:8.6cqw;letter-spacing:-.075em;line-height:.94}
 .uz-case .uz-season-cover .uz-seal{width:17cqw;transform:rotate(-12deg)}

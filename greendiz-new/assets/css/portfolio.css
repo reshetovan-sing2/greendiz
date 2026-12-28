@@ -64,8 +64,9 @@
 .card-art .notice{width:35%;left:53%;top:8%;transform-origin:50% 30%;transform:rotate(8deg)}
 .card-art .boat{top:9%;left:7%;width:36%;transform:rotate(-9deg)}
 .card-art .cabin{left:39%;top:9%;width:39%;transform:rotate(7deg)}
-.card-art .summit{height:100%;width:100%;object-fit:cover;mask-image:linear-gradient(transparent,#000 45%)}
-.card-art .climb{width:40%;top:5%;left:32%;transform:rotate(9deg)}
+.card-art .camp-route{position:absolute;top:0;left:0;width:100%;color:#274c6a}
+.card-art .camp-badge{width:32%;left:10%;top:18%;padding:2.2cqw;border-radius:50%;background:#203e56;box-shadow:0 0 0 .7cqw #f9f8ec,0 1.5cqw 3cqw #112a4433;transform:rotate(-13deg)}
+.card-art .climb{width:38%;top:8%;left:42%;transform:rotate(8deg);filter:drop-shadow(0 2cqw 2cqw #112a4433)}
 .card-art .paper{width:72%;left:14%;top:11%;transform:rotate(-8deg);border-radius:1.5cqw;box-shadow:0 1.5cqw 4cqw #140f212b}
 .card-art .parcel{width:60%;top:2%;right:0;mix-blend-mode:multiply}
 [data-cover="redexpress"] .card-art{background:var(--tone)}
@@ -90,8 +91,8 @@
  .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .notice{transform:translate(8%,-3%) rotate(3deg)}
  .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .boat{transform:rotate(-22deg) translateY(4%)}
  .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .cabin{transform:translate(9%,-3%) rotate(1deg)}
- .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .summit{transform:scale(1.15)}
- .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .climb{transform:rotate(-2deg) translateY(-4%)}
+ .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .camp-badge{transform:translate(-6%,6%) rotate(5deg)}
+ .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .climb{transform:translate(7%,-3%) rotate(-3deg)}
  .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .paper{transform:rotate(1deg) scale(1.07)}
  .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .parcel{transform:translateX(-13%)}
  .portfolio-card-btn:is(:focus-visible,.in-view,:hover) .sheet{transform:translateY(-6%);transition-duration:1.4s}

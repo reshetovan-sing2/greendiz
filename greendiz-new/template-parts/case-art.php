@@ -39,7 +39,12 @@ $image = static function ( string $class, string $path, int $width, int $height 
   <?php $image( 'boat', 'cases/vetreno/summer.webp', 480, 480 ); ?>
   <?php $image( 'card-phone cabin', 'cards/sphere.webp', 480, 1011 ); ?>
  <?php elseif ( 'alpuzunkol' === $slug ) : ?>
-  <?php $image( 'summit', 'cards/peaks.webp', 940, 625 ); ?>
+  <svg class="camp-route" viewBox="0 0 500 285" fill="none" aria-hidden="true">
+   <path d="M-5 230C60 232 36 145 112 145S237 245 265 165 410 119 455 68Q478 39 505 48" stroke="currentColor" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round"/>
+   <circle cx="455" cy="68" r="9" fill="#f9f8ec" stroke="currentColor" stroke-width="2"/>
+   <circle cx="455" cy="68" r="4" fill="#e75c32"/>
+  </svg>
+  <?php $image( 'camp-badge', 'cases/uzunkol/badge.svg', 199, 202 ); ?>
   <?php $image( 'climb', 'cards/camp.webp', 480, 870 ); ?>
  <?php elseif ( 'paymo' === $slug ) : ?>
   <?php $image( 'paper', 'cases/paymo/cards.webp', 1280, 783 ); ?>
