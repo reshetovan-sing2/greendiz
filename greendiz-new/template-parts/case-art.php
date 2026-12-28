@@ -63,9 +63,23 @@ $image = static function ( string $class, string $path, int $width, int $height 
   </svg>
   <?php $image( 'climb', 'cards/camp.webp', 480, 870 ); ?>
  <?php elseif ( 'paymo' === $slug ) : ?>
-  <?php $image( 'paper', 'cases/paymo/cards.webp', 1280, 783 ); ?>
+  <?php $image( 'pm-receipt', 'cases/paymo/receipt.webp', 596, 2000 ); ?>
+  <span class="pm-cards pm-cards-light"><?php $image( 'pm-mark', 'cases/paymo/logo.webp', 1800, 304 ); ?></span>
+  <span class="pm-cards pm-cards-dark"><?php $image( 'pm-mark', 'cases/paymo/logo-white.webp', 1235, 209 ); ?></span>
  <?php elseif ( 'redexpress' === $slug ) : ?>
-  <?php $image( 'parcel', 'cards/parcel.webp', 690, 690 ); ?>
+  <span class="rx-desktop">
+   <?php $image( 'rx-nav', 'cards/rx-nav.webp', 1080, 73 ); ?>
+   <span class="rx-heading"><small>География доставки</small>До двери в <span>60 городах</span></span>
+   <span class="rx-map">
+    <?php $image( 'rx-territory', 'cards/rx-map.webp', 720, 405 ); ?>
+   </span>
+   <span class="rx-places">
+    <span>Москва и Санкт-Петербург<small>Доставка на следующий день</small></span>
+    <span>В пределах 60 городов<small>До двери без наценки</small></span>
+    <span>В радиусе 100 км<small>Доставка за город</small></span>
+   </span>
+  </span>
+  <span class="rx-mobile"><?php $image( 'rx-home', 'cards/rx-phone.webp', 420, 845 ); ?></span>
  <?php elseif ( 'valuer' === $slug ) : ?>
   <?php $image( 'sheet', 'cards/valuer.webp', 937, 820 ); ?>
  <?php elseif ( 'payberry' === $slug ) : ?>
