@@ -445,8 +445,11 @@ function evaluateReadiness(state) {
 
   let level = 'medium';
   let verdictTitle = 'Рабочая база с узкими местами.';
-  let verdictText =
-    'Сайт можно использовать, но часть блоков (обычно мобильность, поиск или доверие) стоит доработать по списку ниже.';
+  let verdictText = [
+    firstPriority.length && 'Сначала устраните критические проблемы.',
+    nextWeek.length && 'На ближайшую неделю запланируйте доработки по списку ниже.',
+    verifyLater.length && 'Уточните, что осталось сделать по пунктам с ответом «Частично».',
+  ].filter(Boolean).join(' ') || 'По вашим ответам все пункты выполнены. Периодически проверяйте работу форм.';
 
   if (answeredCount === 0) {
     level = 'empty';
@@ -459,13 +462,9 @@ function evaluateReadiness(state) {
   } else if (percent <= 45 || criticalNoCount >= 2) {
     level = 'low';
     verdictTitle = 'Есть критические пробелы.';
-    verdictText =
-      'До запуска рекламы разберите пункты с ответами «Нет» и «Частично». Начните с критических.';
   } else if (percent >= 76 && criticalNoCount === 0) {
     level = 'high';
     verdictTitle = 'Хорошая готовность.';
-    verdictText =
-      'Базовые опоры на месте — достаточно пройтись по оставшимся пунктам «Частично» и периодически проверять работу форм.';
   }
 
   const scenarioObj =
@@ -1114,26 +1113,35 @@ function normalizeRoiState(raw) {
   };
 }
 
-function computeRoiFunnel({ visitors, siteCr, salesCr, avgCheck, margin, monthlyCost }) {
-  const leads = visitors * (siteCr / 100);
-  const clients = leads * (salesCr / 100);
-  const revenue = clients * avgCheck;
-  const profitPerClient = avgCheck * (margin / 100);
-  const grossProfit = revenue * (margin / 100);
-  const netMonthlyProfit = grossProfit - monthlyCost;
-  const cpl = leads > 0 ? monthlyCost / leads : null;
-  const cac = clients > 0 ? monthlyCost / clients : null;
+// Site conversion has one decimal place, sales and margin are whole percentages.
+// Subtract costs before dividing to preserve small gains near break-even.
+const ROI_PROFIT_SCALE = 1000 * 100 * 100;
 
+function computeRoiFunnel({ visitors, siteCr, salesCr, avgCheck, margin, monthlyCost }) {
+  const leadUnits = visitors * Math.round(siteCr * 10);
+  const leads = leadUnits / 1000;
+  const clients = leadUnits * salesCr / 100000;
+  const revenue = clients * avgCheck;
+  const profitPerClient = avgCheck * margin / 100;
+  const grossUnits = leadUnits * salesCr * avgCheck * margin;
+  const profitUnits = grossUnits - monthlyCost * ROI_PROFIT_SCALE;
   return {
-    leads: Math.round(leads * 10) / 10,
-    clients: Math.round(clients * 10) / 10,
-    revenue: Math.round(revenue),
-    profitPerClient: Math.round(profitPerClient),
-    grossProfit: Math.round(grossProfit),
-    netMonthlyProfit: Math.round(netMonthlyProfit),
-    cpl: cpl !== null ? Math.round(cpl) : null,
-    cac: cac !== null ? Math.round(cac) : null,
+    leads,
+    clients,
+    revenue,
+    profitPerClient,
+    grossProfit: grossUnits / ROI_PROFIT_SCALE,
+    profitUnits,
+    netMonthlyProfit: profitUnits / ROI_PROFIT_SCALE,
+    cpl: leads > 0 ? monthlyCost / leads : null,
+    cac: clients > 0 ? monthlyCost / clients : null,
   };
+}
+
+function roiGain(mode, current, projected) {
+  return mode === 'redesign'
+    ? (projected.profitUnits - current.profitUnits) / ROI_PROFIT_SCALE
+    : current.netMonthlyProfit;
 }
 
 function calcPaybackMetrics(siteCost, monthlyGain) {
@@ -1143,8 +1151,8 @@ function calcPaybackMetrics(siteCost, monthlyGain) {
   } else if (monthlyGain > 0) {
     paybackMonths = siteCost / monthlyGain;
   }
-  const annualNetAfterSite = Math.round(monthlyGain * 12 - siteCost);
-  const roi12m = siteCost > 0 ? Math.round(((monthlyGain * 12 - siteCost) / siteCost) * 100) : null;
+  const annualNetAfterSite = monthlyGain * 12 - siteCost;
+  const roi12m = siteCost > 0 ? Math.round((annualNetAfterSite / siteCost) * 100) : null;
   return { paybackMonths, annualNetAfterSite, roi12m };
 }
 
@@ -1171,10 +1179,7 @@ function evaluateRoi(rawState) {
         })
       : current;
 
-  const monthlyGain =
-    s.mode === 'redesign'
-      ? projected.netMonthlyProfit - current.netMonthlyProfit
-      : current.netMonthlyProfit;
+  const monthlyGain = roiGain(s.mode, current, projected);
 
   const { paybackMonths, annualNetAfterSite, roi12m } = calcPaybackMetrics(s.siteCost, monthlyGain);
 
@@ -1194,7 +1199,7 @@ function evaluateRoi(rawState) {
   let breakEvenMonth = null;
   const timeline = [];
   for (let m = 1; m <= 12; m += 1) {
-    const cumulative = Math.round(monthlyGain * m - s.siteCost);
+    const cumulative = monthlyGain * m - s.siteCost;
     const isBreakEven = s.siteCost > 0 && breakEvenMonth === null && cumulative >= 0 && monthlyGain > 0;
     if (isBreakEven) breakEvenMonth = m;
     timeline.push({ month: m, cumulative, isBreakEven });
@@ -1226,7 +1231,7 @@ function evaluateRoi(rawState) {
             monthlyCost: s.monthlyCost,
           })
         : curF;
-    const gain = s.mode === 'redesign' ? projF.netMonthlyProfit - curF.netMonthlyProfit : curF.netMonthlyProfit;
+    const gain = roiGain(s.mode, curF, projF);
     const m = calcPaybackMetrics(s.siteCost, gain);
     return {
       id: def.id,
@@ -1245,11 +1250,11 @@ function evaluateRoi(rawState) {
     current,
     projected,
     delta: {
-      leads: Math.round((projected.leads - current.leads) * 10) / 10,
-      clients: Math.round((projected.clients - current.clients) * 10) / 10,
+      leads: projected.leads - current.leads,
+      clients: projected.clients - current.clients,
       revenue: projected.revenue - current.revenue,
       grossProfit: projected.grossProfit - current.grossProfit,
-      netMonthlyProfit: projected.netMonthlyProfit - current.netMonthlyProfit,
+      netMonthlyProfit: roiGain('redesign', current, projected),
     },
     monthlyGain,
     paybackMonths,
@@ -1263,6 +1268,10 @@ function evaluateRoi(rawState) {
 }
 
 function formatRub(amount) {
+  if (amount && Math.abs(amount) < 1) {
+    const value = Math.abs(amount) < 0.01 ? '< 0,01' : formatRoiNum(Math.abs(amount), 2);
+    return `${amount < 0 ? '−' : ''}${value}\u00A0₽`;
+  }
   const n = Math.round(Number(amount) || 0);
   const sign = n < 0 ? '−' : '';
   const abs = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
@@ -1408,30 +1417,41 @@ function getToolUrls() {
   };
 }
 
-function loadState(key, normalizer, fallbackFn) {
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallbackFn();
-    return normalizer(JSON.parse(raw));
-  } catch {
-    return fallbackFn();
-  }
-}
+function createToolStorage(key) {
+  const notice = el('div', { className: 'gd-live-status gd-storage-warning', role: 'status' });
 
-function saveState(key, state) {
-  try {
-    window.localStorage.setItem(key, JSON.stringify(state));
-  } catch {
-    // Ignore private mode / quota errors silently
+  function warn(message) {
+    if (notice.textContent !== message) notice.textContent = message;
   }
-}
 
-function clearState(key) {
-  try {
-    window.localStorage.removeItem(key);
-  } catch {
-    // Ignore storage errors
+  function load(normalize, initial) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null) return initial();
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) return normalize(saved);
+    } catch {
+      // Storage may be blocked or the saved JSON may be damaged.
+    }
+    warn('Не удалось прочитать сохранённые данные. Можно начать заново.');
+    return initial();
   }
+
+  function persist(state) {
+    try {
+      if (state === null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, JSON.stringify(state));
+      warn('');
+      return true;
+    } catch {
+      warn(state === null
+        ? 'Не удалось удалить данные из браузера. После перезагрузки прежние ответы могут вернуться.'
+        : 'Изменения не сохранены. Скопируйте или скачайте результат перед уходом со страницы.');
+      return false;
+    }
+  }
+
+  return { notice, load, save: persist, clear: () => persist(null) };
 }
 
 async function copyTextToClipboard(text) {
@@ -1445,6 +1465,7 @@ async function copyTextToClipboard(text) {
     }
   }
   const ta = document.createElement('textarea');
+  ta.className = 'ym-disable-keys ym-hide-content';
   ta.value = text;
   ta.setAttribute('readonly', '');
   ta.style.position = 'fixed';
@@ -1498,7 +1519,17 @@ function createCopyButton(label, getText, liveEl) {
   return btn;
 }
 
-function createToolPanel(root, { metric, action, filename, getText, onReset, links, note }) {
+function toolLink(href, text) {
+  const contact = href === getToolUrls().contactsUrl;
+  return el('a', {
+    href, text,
+    'data-project-contact': contact ? '' : undefined,
+    'aria-haspopup': contact ? 'dialog' : undefined,
+    'aria-controls': contact ? 'project-contact' : undefined,
+  });
+}
+
+function createToolPanel(root, storage, { metric, action, filename, getText, onReset, links, note }) {
   const status = el('div', { className: 'gd-live-status', role: 'status' });
   const copy = createCopyButton(action, getText, status);
   const download = el('button', {
@@ -1527,6 +1558,7 @@ function createToolPanel(root, { metric, action, filename, getText, onReset, lin
     summary,
     el('div', { className: 'gd-actions' }, [copy, download]),
     status,
+    storage.notice,
   ]);
   const details = el('div', { className: 'gd-tool-details' });
   const sheet = el('div', { className: 'gd-tool-sheet gd-guide' }, [
@@ -1541,8 +1573,8 @@ function createToolPanel(root, { metric, action, filename, getText, onReset, lin
       ]),
     ]),
     details,
-    el('p', { className: 'gd-tool-note', text: note || 'Ответы сохраняются только в этом браузере.' }),
-    el('div', { className: 'gd-soft-links' }, links.map(([href, text]) => el('a', { href, text }))),
+    el('p', { className: 'gd-tool-note', text: note || 'Ответы обрабатываются только в этом браузере.' }),
+    el('div', { className: 'gd-soft-links' }, links.map(([href, text]) => toolLink(href, text))),
   ]);
   root.replaceChildren(sheet);
 
@@ -1590,15 +1622,16 @@ function toolOption(input, text) {
 }
 
 function mountBriefTool(root) {
-  let state = loadState(STORAGE_KEYS.brief, normalizeBriefState, createInitialBriefState);
+  const storage = createToolStorage(STORAGE_KEYS.brief);
+  let state = storage.load(normalizeBriefState, createInitialBriefState);
   const urls = getToolUrls();
-  const panel = createToolPanel(root, {
+  const panel = createToolPanel(root, storage, {
     metric: 'Заполнено разделов',
     action: 'Скопировать бриф',
     filename: 'brief-sajt.txt',
     getText: () => buildBriefText(state),
     onReset: () => {
-      clearState(STORAGE_KEYS.brief);
+      storage.clear();
       state = createInitialBriefState();
       renderStep();
     },
@@ -1627,13 +1660,13 @@ function mountBriefTool(root) {
   }
 
   function change() {
-    saveState(STORAGE_KEYS.brief, state);
+    storage.save(state);
     updatePreview();
   }
 
   function goToStep(step) {
     state.step = step;
-    saveState(STORAGE_KEYS.brief, state);
+    storage.save(state);
     renderStep();
     showToolSection(panel.form.querySelector('h3'));
   }
@@ -1871,13 +1904,14 @@ function mountAiCheckerTool(root) {
 }
 
 function mountDiagnostic(root, config) {
-  let state = loadState(config.key, config.normalize, config.initial);
-  const panel = createToolPanel(root, {
+  const storage = createToolStorage(config.key);
+  let state = storage.load(config.normalize, config.initial);
+  const panel = createToolPanel(root, storage, {
     ...config,
     getText: () => config.exportText(state),
     onReset: () => {
       state = config.initial();
-      clearState(config.key);
+      storage.clear();
       panel.details.querySelectorAll('details').forEach((group) => { group.open = false; });
       buildBlocks();
       refresh();
@@ -1911,7 +1945,7 @@ function mountDiagnostic(root, config) {
   ]);
 
   function change() {
-    saveState(config.key, state);
+    storage.save(state);
     refresh();
   }
 
@@ -1991,15 +2025,16 @@ function mountDiagnostic(root, config) {
 }
 
 function mountFz152Tool(root) {
-  let state = loadState(STORAGE_KEYS.fz152, normalizeFz152State, createInitialFz152State);
+  const storage = createToolStorage(STORAGE_KEYS.fz152);
+  let state = storage.load(normalizeFz152State, createInitialFz152State);
   const urls = getToolUrls();
-  const panel = createToolPanel(root, {
+  const panel = createToolPanel(root, storage, {
     metric: 'Выполнено пунктов',
     action: 'Скопировать чек-лист',
     filename: 'chek-list-152fz-sajt.txt',
     getText: () => buildFz152Text(state),
     onReset: () => {
-      clearState(STORAGE_KEYS.fz152);
+      storage.clear();
       state = createInitialFz152State();
       renderConfig();
       renderList();
@@ -2012,7 +2047,7 @@ function mountFz152Tool(root) {
   })), (id) => {
     state.ownerStatus = id;
     status.update(id);
-    saveState(STORAGE_KEYS.fz152, state);
+    storage.save(state);
     renderList();
   });
   panel.toolbar.prepend(el('strong', { text: 'Владелец сайта' }), status.bar);
@@ -2034,7 +2069,7 @@ function mountFz152Tool(root) {
       type: 'checkbox', value: id, checked: state.features.includes(id),
       onChange: (event) => {
         state.features = event.target.checked ? [...state.features, id] : state.features.filter((v) => v !== id);
-        saveState(STORAGE_KEYS.fz152, state);
+        storage.save(state);
         renderList();
       },
     }), label)));
@@ -2068,7 +2103,7 @@ function mountFz152Tool(root) {
           type: 'checkbox', value: item.id, checked: item.completed,
           onChange: (event) => {
             state.done[item.id] = event.target.checked;
-            saveState(STORAGE_KEYS.fz152, state);
+            storage.save(state);
             updateSummary(buildFz152Checklist(state));
           },
         }),
@@ -2093,7 +2128,8 @@ function mountFz152Tool(root) {
 
 function mountRoiTool(mount) {
   const urls = getToolUrls();
-  let state = loadState(STORAGE_KEYS.roi, normalizeRoiState, createInitialRoiState);
+  const storage = createToolStorage(STORAGE_KEYS.roi);
+  let state = storage.load(normalizeRoiState, createInitialRoiState);
   const inputRefs = new Map();
   const modeHint = el('p', { className: 'gd-roi-hint' });
   const modeButtons = ROI_MODES.map((mode) =>
@@ -2105,7 +2141,7 @@ function mountRoiTool(mount) {
       onClick: () => {
         if (state.mode === mode.id) return;
         state.mode = mode.id;
-        saveState(STORAGE_KEYS.roi, state);
+        storage.save(state);
         renderAll();
       },
     }),
@@ -2116,7 +2152,7 @@ function mountRoiTool(mount) {
       const preset = ROI_PRESETS.find((p) => p.id === e.target.value);
       if (!preset) return;
       state = normalizeRoiState({ ...state, ...preset.values, presetId: preset.id });
-      saveState(STORAGE_KEYS.roi, state);
+      storage.save(state);
       syncControls();
       renderResults();
     },
@@ -2143,7 +2179,7 @@ function mountRoiTool(mount) {
     className: 'gd-roi-reset',
     text: 'Сбросить',
     onClick: () => {
-      clearState(STORAGE_KEYS.roi);
+      storage.clear();
       state = createInitialRoiState();
       liveStatus.textContent = '';
       renderAll();
@@ -2180,7 +2216,7 @@ function mountRoiTool(mount) {
         el('div', { className: 'gd-roi-headline', role: 'status', 'aria-atomic': 'true' }, [
           el('span', { text: 'Срок окупаемости' }), payback,
         ]),
-        el('div', { className: 'gd-roi-report' }, [summary, actions, liveStatus]),
+        el('div', { className: 'gd-roi-report' }, [summary, actions, liveStatus, storage.notice]),
       ]),
     ]),
     el('div', { className: 'gd-roi-details' }, details.map((d) => d.section)),
@@ -2188,7 +2224,7 @@ function mountRoiTool(mount) {
     el('div', { className: 'gd-soft-links' }, [
       el('a', { href: urls.briefUrl, text: 'Собрать бриф' }),
       el('a', { href: urls.priceUrl, text: 'Стоимость работы' }),
-      el('a', { href: urls.contactsUrl, text: 'Обсудить проект' }),
+      toolLink(urls.contactsUrl, 'Обсудить проект'),
     ]),
   ]));
 
@@ -2219,7 +2255,7 @@ function mountRoiTool(mount) {
       state = normalizeRoiState({ ...state, presetId: '', [key]: source.value });
       presetSelect.value = '';
       syncField(key, source);
-      saveState(STORAGE_KEYS.roi, state);
+      storage.save(state);
       renderResults();
     }
     const numberEl = el('input', {

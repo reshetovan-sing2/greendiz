@@ -221,7 +221,7 @@ function greendiz_render_tool_shortcode( string $tool_key ): string {
 	$meta = $registry[ $tool_key ];
 
 	return sprintf(
-		'<section id="tool-widget" class="gd-tool-mount" data-gd-tool="%1$s" aria-label="%2$s"><noscript><p class="gd-noscript">Для работы интерактивного инструмента включите JavaScript в браузере. Все расчёты выполняются локально и не передаются на сервер.</p></noscript></section>',
+		'<section id="tool-widget" class="gd-tool-mount ym-hide-content" data-gd-tool="%1$s" aria-label="%2$s"><noscript><p class="gd-noscript">Для работы интерактивного инструмента включите JavaScript в браузере. Все расчёты выполняются локально и не передаются на сервер.</p></noscript></section>',
 		esc_attr( $meta['data_attr'] ),
 		esc_attr( $meta['aria_label'] )
 	);

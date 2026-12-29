@@ -263,6 +263,8 @@
  color:#235c3d;
 }
 
+.gd-storage-warning{color:var(--rust)}
+
 @media(max-width:860px){
  .tools-hub-grid{
   grid-template-columns:minmax(0,1fr);
