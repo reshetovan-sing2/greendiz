@@ -27,8 +27,13 @@ $img_uri = GREENDIZ_URI . '/assets/images';
    <?php if ( in_array( 'redexpress', $slugs, true ) ) : ?>
    <div class="rx-preview" data-scene="redexpress" hidden>
     <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/desktop.webp' ); ?>" width="1920" height="1340" alt="Первый экран лендинга RedExpress" data-label="Лендинг" data-caption="На первом экране магазин сразу видит предложение — первые 10 отправлений бесплатно." decoding="async">
-    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/mobile.webp' ); ?>" width="780" height="2071" alt="Мобильная версия лендинга" data-label="Телефон" data-caption="На телефоне под фотографией посылки собраны условия доставки." decoding="async" hidden>
-    <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/slide-4.webp' ); ?>" width="1600" height="900" alt="Слайд о примерке и частичном выкупе" data-label="Слайды" data-caption="В презентации объясняем частичный выкуп. Покупатель примеряет две пары, оплачивает одну, а вторую курьер возвращает магазину." decoding="async" hidden>
+    <img class="rx-preview-phone" data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/mobile.webp' ); ?>" width="780" height="2071" alt="Мобильная версия лендинга" data-label="Телефон" data-caption="На телефоне под фотографией посылки собраны условия доставки." decoding="async" hidden>
+    <div class="rx-preview-stack" data-label="Слайды" data-caption="В презентации объясняем частичный выкуп. Покупатель примеряет две пары, оплачивает одну, а вторую курьер возвращает магазину." hidden>
+     <?php foreach ( array( 1, 2, 3 ) as $rx_page ) : ?>
+      <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/slide-' . $rx_page . '.webp' ); ?>" width="1600" height="900" alt="" decoding="async">
+     <?php endforeach; ?>
+     <img data-preview-src="<?php echo esc_url( $img_uri . '/cases/redexpress/slide-4.webp' ); ?>" width="1600" height="900" alt="Слайд о примерке и частичном выкупе" decoding="async">
+    </div>
    </div>
    <?php endif; ?>
    <?php if ( in_array( 'vetreno', $slugs, true ) ) : ?>
