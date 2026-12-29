@@ -3,7 +3,7 @@
  * SEO, GEO (Generative Engine Optimization) & Yoast / Rank Math Compatibility.
  *
  * - Never duplicates <title>, meta description, canonical, or OG tags when Yoast SEO or Rank Math SEO is active.
- * - Integrates Person, ProfessionalService, FAQPage, CreativeWork + Review, and BreadcrumbList schemas cleanly
+ * - Integrates Person, Service, FAQPage, CreativeWork + Review, and BreadcrumbList schemas cleanly
  *   with Rank Math's @graph filter (`rank_math/json_ld`) or outputs safe standalone JSON-LD when needed.
  * - Serves a dynamic, cached `/llms.txt` Markdown brief for AI search crawlers (GEO).
  *
@@ -127,7 +127,7 @@ function greendiz_fallback_seo_meta(): void {
 add_action( 'wp_head', 'greendiz_fallback_seo_meta', 4 );
 
 /**
- * Build the authoritative Person + ProfessionalService schema entities (GEO + E-E-A-T).
+ * Build the authoritative Person + Service schema entities (GEO + E-E-A-T).
  *
  * @return array<string, array<string, mixed>>
  */
@@ -163,24 +163,18 @@ function greendiz_build_core_entities(): array {
 	}
 
 	$service = array(
-		'@type'       => 'ProfessionalService',
+		'@type'       => 'Service',
 		'@id'         => $home . '#service',
 		'name'        => $settings['person_name'] . ' — дизайн и разработка сайтов',
 		'url'         => $home,
 		'description' => $settings['person_bio'],
-		'founder'     => array( '@id' => $home . '#person' ),
+		'provider'    => array( '@id' => $home . '#person' ),
+		'serviceType' => 'Дизайн и разработка сайтов',
 		'areaServed'  => array(
 			'@type' => 'Country',
 			'name'  => 'Россия',
 		),
-		'availableLanguage' => array( 'Russian' ),
 	);
-	if ( ! empty( $settings['email'] ) ) {
-		$service['email'] = $settings['email'];
-	}
-	if ( ! empty( $same_as ) ) {
-		$service['sameAs'] = $same_as;
-	}
 
 	return array(
 		'greendizPerson'  => $person,
@@ -239,7 +233,8 @@ function greendiz_collect_current_faq_entities(): array {
 
 	$entities = array();
 	foreach ( $pairs as $pair ) {
-		if ( '' === $pair['q'] || '' === $pair['a'] ) {
+		if ( ! preg_match( '/\S/u', html_entity_decode( $pair['q'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) )
+			|| ! preg_match( '/\S/u', html_entity_decode( $pair['a'], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ) {
 			continue;
 		}
 		$entities[] = array(
@@ -374,7 +369,31 @@ function greendiz_extend_rank_math_schema( array $data ): array {
 				break;
 			}
 		}
+		if ( 'Person' === $entity['@type'] ) {
+			unset( $entity['logo'] );
+		}
 		$data[ $key ] = $entity;
+	}
+
+	// The posts index may contain just the home crumb. Respect complete plugin trails.
+	if ( is_home() && ! is_front_page() ) {
+		foreach ( $data as $key => $node ) {
+			if ( 'BreadcrumbList' !== ( $node['@type'] ?? '' ) || ! is_array( $node['itemListElement'] ?? null ) || 1 !== count( $node['itemListElement'] ) ) {
+				continue;
+			}
+			$first = reset( $node['itemListElement'] );
+			$url   = $first['item']['@id'] ?? $first['item'] ?? '';
+			if ( is_string( $url ) && untrailingslashit( $url ) === untrailingslashit( home_url( '/' ) ) ) {
+				$data[ $key ]['itemListElement'][] = array(
+					'@type'    => 'ListItem',
+					'position' => 2,
+					'item'     => array(
+						'@id'  => greendiz_get_url( 'blog' ),
+						'name' => 'Статьи',
+					),
+				);
+			}
+		}
 	}
 
 	$faq_items = greendiz_collect_current_faq_entities();
@@ -390,6 +409,8 @@ function greendiz_extend_rank_math_schema( array $data ): array {
 	} elseif ( is_singular( array( 'post', 'page' ) ) ) {
 		$tool_schema = greendiz_build_tool_schema( get_queried_object_id() );
 		if ( null !== $tool_schema ) {
+			// Rank Math serializes true as the string "1". The zero-price Offer remains.
+			unset( $tool_schema['isAccessibleForFree'] );
 			$data['greendizTool'] = $tool_schema;
 		}
 	}

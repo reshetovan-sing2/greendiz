@@ -2,24 +2,8 @@
 defined( 'ABSPATH' ) || exit;
 
 foreach ( $args['posts'] as $rel ) :
-	$rid          = (int) $rel->ID;
-	$rcats        = get_the_category( $rid );
-	$rcat         = ! empty( $rcats ) ? $rcats[0]->name : 'Статья';
-	$rctor        = greendiz_get_construktor_parts( $rid );
-	$rcontent     = trim( (string) get_post_field( 'post_content', $rid ) . "\n" . $rctor['html'] );
-	$rexcerpt     = (string) greendiz_field( 'post_lead', $rid, '' );
-	if ( '' === $rexcerpt ) {
-		$rexcerpt = wp_trim_words( wp_strip_all_tags( get_the_excerpt( $rid ) ), 22, '…' );
-	}
-	if ( '' === $rexcerpt && '' !== $rctor['html'] ) {
-		$rexcerpt = wp_trim_words( wp_strip_all_tags( $rctor['html'] ), 22, '…' );
-	}
-	$rread = (string) greendiz_field( 'post_reading_time', $rid, '' );
-	if ( '' === $rread ) {
-		$rread = greendiz_reading_time( $rcontent, true );
-	} else {
-		$rread = trim( (string) preg_replace( '/\s+чтения$/u', '', $rread ) );
-	}
+	$rid = (int) $rel->ID;
+	list( $rcat, $rexcerpt, $rread ) = greendiz_article_card_data( $rid );
 ?>
 <article class="blog-card">
  <a class="blog-card-link" href="<?php echo esc_url( (string) get_permalink( $rid ) ); ?>">

@@ -42,7 +42,9 @@ if ( $is_cat_archive ) {
 }
 
 $total_posts = (int) $wp_query->found_posts;
-$count_label = greendiz_plural( $total_posts, 'статья', 'статьи', 'статей' );
+$count_label = $is_search_view && 'post' !== get_query_var( 'post_type' )
+	? greendiz_plural( $total_posts, 'результат', 'результата', 'результатов' )
+	: greendiz_plural( $total_posts, 'статья', 'статьи', 'статей' );
 if ( $has_filters ) {
 	$count_label = 'Найдено: ' . $count_label;
 }
@@ -130,26 +132,9 @@ if ( $has_filters ) {
      $card_index = 0;
      while ( have_posts() ) :
      	the_post();
-     	$pid              = get_the_ID();
-     	$post_cats        = get_the_category( $pid );
-     	$cat_label        = ! empty( $post_cats ) ? $post_cats[0]->name : 'Статья';
-     	$construktor      = greendiz_get_construktor_parts( $pid );
-     	$raw_post_content = (string) get_post_field( 'post_content', $pid );
-     	$full_content     = trim( $raw_post_content . "\n" . $construktor['html'] );
-     	$excerpt          = (string) greendiz_field( 'post_lead', $pid, '' );
-     	if ( '' === $excerpt ) {
-     		$excerpt = wp_trim_words( wp_strip_all_tags( get_the_excerpt( $pid ) ), 22, '…' );
-     	}
-     	if ( '' === $excerpt && '' !== $construktor['html'] ) {
-     		$excerpt = wp_trim_words( wp_strip_all_tags( $construktor['html'] ), 22, '…' );
-     	}
-     	$read_time = (string) greendiz_field( 'post_reading_time', $pid, '' );
-     	if ( '' === $read_time ) {
-     		$read_time = greendiz_reading_time( $full_content, true );
-     	} else {
-     		$read_time = trim( (string) preg_replace( '/\s+чтения$/u', '', $read_time ) );
-     	}
-     	$is_featured = ! $has_filters && 1 === $current_page && 0 === $card_index && has_post_thumbnail( $pid );
+     	$pid = get_the_ID();
+    	list( $cat_label, $excerpt, $read_time ) = greendiz_article_card_data( $pid );
+    	$is_featured = ! $has_filters && 1 === $current_page && 0 === $card_index && has_post_thumbnail( $pid );
      	++$card_index;
      	?>
       <article class="blog-card<?php echo $is_featured ? ' blog-card--featured' : ''; ?>">

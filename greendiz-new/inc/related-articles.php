@@ -7,6 +7,40 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Use the same labels, summary and reading time in archives and REST batches.
+ */
+function greendiz_article_card_data( int $id ): array {
+	$type = get_post_type( $id );
+	if ( 'post' === $type ) {
+		$categories = get_the_category( $id );
+		$label      = $categories[0]->name ?? 'Статья';
+	} else {
+		$label = get_post_type_object( $type )->labels->singular_name ?? 'Материал';
+	}
+
+	if ( post_password_required( $id ) ) {
+		return array( $label, '', '' );
+	}
+	$excerpt = (string) greendiz_field( 'post_lead', $id, '' );
+	if ( '' === $excerpt ) {
+		$excerpt = wp_trim_words( wp_strip_all_tags( get_the_excerpt( $id ) ), 22, '…' );
+	}
+
+	$read_time = (string) greendiz_field( 'post_reading_time', $id, '' );
+	if ( '' === $excerpt || '' === $read_time ) {
+		$parts = greendiz_get_construktor_parts( $id );
+		if ( '' === $excerpt ) {
+			$excerpt = wp_trim_words( wp_strip_all_tags( $parts['html'] ), 22, '…' );
+		}
+		if ( '' === $read_time ) {
+			$content = trim( (string) get_post_field( 'post_content', $id ) . "\n" . $parts['html'] );
+			$read_time = greendiz_reading_time( $content, true );
+		}
+	}
+	return array( $label, $excerpt, trim( (string) preg_replace( '/\s+чтения$/u', '', $read_time ) ) );
+}
+
 function greendiz_related_articles( int $source, int $seed, int $page = 1 ): array {
 	$size  = 3;
 	$terms = wp_get_object_terms( $source, array( 'category', 'post_tag' ), array( 'fields' => 'tt_ids' ) );
