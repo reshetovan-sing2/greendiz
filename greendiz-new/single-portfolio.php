@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$case_id = get_queried_object_id();
+$case_id      = get_queried_object_id();
 $selected_tpl = greendiz_case_template( $case_id );
 
 if ( '' !== $selected_tpl ) {
@@ -43,13 +43,10 @@ while ( have_posts() ) :
 	the_post();
 	$case_id = get_the_ID();
 
-	if ( '' !== $selected_tpl && 'default' !== $selected_tpl ) {
-		$cases_dir = realpath( GREENDIZ_DIR . '/template-parts/cases' );
-		$candidate = $cases_dir ? realpath( $cases_dir . '/case-' . $selected_tpl . '.php' ) : false;
-		if ( $cases_dir && $candidate && str_starts_with( $candidate, $cases_dir . DIRECTORY_SEPARATOR ) && is_readable( $candidate ) ) {
-			include $candidate;
-			continue;
-		}
+	if ( '' !== $selected_tpl ) {
+		// The resolver checks the allowed names, real path and both assets before enqueueing.
+		include GREENDIZ_DIR . '/template-parts/cases/case-' . $selected_tpl . '.php';
+		continue;
 	}
 
 	// 2. Universal Case Study Template (reads original ACF fields first, with fallbacks).
@@ -105,8 +102,35 @@ while ( have_posts() ) :
 		),
 		''
 	);
-	$result     = (string) greendiz_field( 'case_result', $case_id, '' );
-	$screens    = greendiz_field( 'case_screens', $case_id, array() );
+	$result        = trim( (string) greendiz_field( 'case_result', $case_id, '' ) );
+	$has_facts     = '' !== $case_type || '' !== $deliverables || '' !== $site_url;
+	$has_blocks    = '' !== $task || '' !== $solution || '' !== $result;
+	$has_narrative = $has_blocks || '' !== trim( (string) get_the_content() );
+	$screens       = array();
+	// Filter missing attachments before counting screens and choosing the wide item.
+	foreach ( (array) greendiz_field( 'case_screens', $case_id, array() ) as $row ) {
+		if ( ! is_array( $row ) || empty( $row['image'] ) ) {
+			continue;
+		}
+		$raw = $row['image'];
+		$id  = is_array( $raw ) ? (int) ( $raw['ID'] ?? 0 ) : ( is_numeric( $raw ) ? (int) $raw : 0 );
+		$src = $id ? wp_get_attachment_image_src( $id, 'large' ) : false;
+		$url = $src[0] ?? greendiz_resolve_image_url( $raw, 'large' );
+		if ( '' === esc_url( $url ) ) {
+			continue;
+		}
+		$label = trim( (string) ( $row['label'] ?? '' ) );
+		$alt   = $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : (string) ( $raw['alt'] ?? '' );
+		$screens[] = array(
+			'url'     => $url,
+			'width'   => (int) ( $src[1] ?? $raw['width'] ?? 1200 ),
+			'height'  => (int) ( $src[2] ?? $raw['height'] ?? 800 ),
+			'alt'     => '' !== $alt ? $alt : $h1 . ( '' !== $label ? ' — ' . $label : '' ),
+			'label'   => $label,
+			'caption' => trim( (string) ( $row['caption'] ?? '' ) ),
+			'is_wide' => ! empty( $row['is_wide'] ),
+		);
+	}
 	?>
 <main id="case-page" class="wrap">
  <?php
@@ -129,6 +153,7 @@ while ( have_posts() ) :
  ?>
 
  <header class="case-single-head">
+  <?php if ( '' !== $case_type || '' !== $site_label ) : ?>
   <div class="case-single-kicker">
    <?php if ( '' !== $case_type ) : ?>
     <span class="case-type"><?php echo esc_html( $case_type ); ?></span>
@@ -137,17 +162,22 @@ while ( have_posts() ) :
     <span class="case-single-domain"><?php echo esc_html( $site_label ); ?></span>
    <?php endif; ?>
   </div>
+  <?php endif; ?>
   <h1><?php echo esc_html( $h1 ); ?></h1>
   <?php if ( '' !== $lead_html ) : ?>
    <div class="case-single-lead"><?php echo wp_kses_post( $lead_html ); ?></div>
   <?php endif; ?>
  </header>
 
+ <?php if ( '' !== esc_url( $cover['url'] ) ) : ?>
  <figure class="case-hero-cover" style="--tint:<?php echo esc_attr( $tint ); ?>">
   <img src="<?php echo esc_url( $cover['url'] ); ?>" width="<?php echo esc_attr( (string) $cover['width'] ); ?>" height="<?php echo esc_attr( (string) $cover['height'] ); ?>" alt="<?php echo esc_attr( $cover['alt'] ); ?>" fetchpriority="high">
  </figure>
+ <?php endif; ?>
 
+ <?php if ( $has_facts || $has_narrative ) : ?>
  <section class="case-overview" aria-label="О проекте">
+  <?php if ( $has_facts ) : ?>
   <aside class="case-facts">
    <dl>
     <?php if ( '' !== $case_type ) : ?>
@@ -175,7 +205,9 @@ while ( have_posts() ) :
     <?php endif; ?>
    </dl>
   </aside>
+  <?php endif; ?>
 
+  <?php if ( $has_narrative ) : ?>
   <div class="case-narrative">
    <?php if ( '' !== $task ) : ?>
     <div class="case-narrative-block">
@@ -195,13 +227,15 @@ while ( have_posts() ) :
      <div><?php echo wp_kses_post( $result ); ?></div>
     </div>
    <?php endif; ?>
-   <?php if ( '' === $task && '' === $solution && '' === $result && '' !== trim( (string) get_the_content() ) ) : ?>
+   <?php if ( ! $has_blocks ) : ?>
     <div class="article-prose"><?php the_content(); ?></div>
    <?php endif; ?>
   </div>
+  <?php endif; ?>
  </section>
+ <?php endif; ?>
 
- <?php if ( is_array( $screens ) && ! empty( $screens ) ) : ?>
+ <?php if ( $screens ) : ?>
   <section class="case-screens-section" aria-labelledby="case-screens-title">
    <div class="case-section-head">
     <h2 id="case-screens-title">Экраны и детали</h2>
@@ -209,33 +243,14 @@ while ( have_posts() ) :
    <div class="case-screens-grid">
     <?php foreach ( $screens as $idx => $scr ) : ?>
      <?php
-     $raw_scr_img = $scr['image'] ?? null;
-     $img_id      = is_array( $raw_scr_img ) ? (int) ( $raw_scr_img['ID'] ?? 0 ) : ( is_numeric( $raw_scr_img ) ? (int) $raw_scr_img : 0 );
-     $img_src     = $img_id ? wp_get_attachment_image_src( $img_id, 'large' ) : false;
-     if ( is_array( $img_src ) && ! empty( $img_src[0] ) ) {
-     	$img_url = (string) $img_src[0];
-     	$img_w   = (int) $img_src[1];
-     	$img_h   = (int) $img_src[2];
-     } else {
-     	$img_url = greendiz_resolve_image_url( $raw_scr_img, 'large' );
-     	$img_w   = is_array( $raw_scr_img ) ? (int) ( $raw_scr_img['width'] ?? 1200 ) : 1200;
-     	$img_h   = is_array( $raw_scr_img ) ? (int) ( $raw_scr_img['height'] ?? 800 ) : 800;
-     }
-     if ( '' === $img_url ) {
-     	continue;
-     }
-     $is_portrait = $img_h > $img_w;
-     $is_wide     = ! empty( $scr['is_wide'] ) || ( 0 === $idx && count( $screens ) % 2 === 1 );
-     $label       = (string) ( $scr['label'] ?? '' );
-     $caption     = (string) ( $scr['caption'] ?? '' );
-     $alt         = $img_id ? (string) get_post_meta( $img_id, '_wp_attachment_image_alt', true ) : ( is_array( $raw_scr_img ) ? (string) ( $raw_scr_img['alt'] ?? '' ) : '' );
-     if ( '' === $alt ) {
-     	$alt = $h1 . ( '' !== $label ? ' — ' . $label : '' );
-     }
+     $is_portrait = $scr['height'] > $scr['width'];
+     $is_wide     = $scr['is_wide'] || ( 0 === $idx && count( $screens ) % 2 === 1 );
+     $label       = $scr['label'];
+     $caption     = $scr['caption'];
      ?>
      <figure class="case-screen-item<?php echo $is_wide ? ' is-wide' : ''; ?>">
       <div class="case-screen-frame<?php echo $is_portrait ? ' is-portrait' : ''; ?>">
-       <img src="<?php echo esc_url( $img_url ); ?>" width="<?php echo esc_attr( (string) $img_w ); ?>" height="<?php echo esc_attr( (string) $img_h ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async">
+       <img src="<?php echo esc_url( $scr['url'] ); ?>" width="<?php echo esc_attr( (string) $scr['width'] ); ?>" height="<?php echo esc_attr( (string) $scr['height'] ); ?>" alt="<?php echo esc_attr( $scr['alt'] ); ?>" loading="lazy" decoding="async">
       </div>
       <?php if ( '' !== $label || '' !== $caption ) : ?>
        <figcaption>

@@ -71,7 +71,8 @@ function greendiz_card_seeds(): array {
 	);
 }
 
-function greendiz_case_template( int $id ): string {
+function greendiz_case_template_for_slug( string $slug ): string {
+	static $available = array();
 	$templates = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress', 'yves-rocher', 'paycards', 'payberry' );
 	$aliases   = array(
 		'alpuzunkol'   => 'uzunkol',
@@ -79,20 +80,37 @@ function greendiz_case_template( int $id ): string {
 		'pay-cards'    => 'paycards',
 		'pay-berry'    => 'payberry',
 	);
-	$slug = (string) get_post_field( 'post_name', $id );
 	$slug = $aliases[ $slug ] ?? $slug;
-	if ( in_array( $slug, $templates, true ) ) {
+	if ( ! in_array( $slug, $templates, true ) ) {
+		return '';
+	}
+	// A partial deployment must fall back consistently in the editor, schema and HTML.
+	if ( ! isset( $available[ $slug ] ) ) {
+		$dir  = realpath( GREENDIZ_DIR . '/template-parts/cases' );
+		$file = $dir ? realpath( $dir . '/case-' . $slug . '.php' ) : false;
+		$available[ $slug ] = $file && str_starts_with( $file, $dir . DIRECTORY_SEPARATOR )
+			&& is_file( $file ) && is_readable( $file )
+			&& is_file( GREENDIZ_DIR . "/assets/css/cases/{$slug}.css" )
+			&& is_readable( GREENDIZ_DIR . "/assets/css/cases/{$slug}.css" )
+			&& is_file( GREENDIZ_DIR . "/assets/js/cases/{$slug}.js" )
+			&& is_readable( GREENDIZ_DIR . "/assets/js/cases/{$slug}.js" );
+	}
+	return $available[ $slug ] ? $slug : '';
+}
+
+function greendiz_case_template( int $id ): string {
+	$slug = greendiz_case_template_for_slug( (string) get_post_field( 'post_name', $id ) );
+	if ( '' !== $slug ) {
 		return $slug;
 	}
-	$tpl  = (string) get_post_meta( $id, 'shablon_stranicy', true );
+	$tpl = (string) get_post_meta( $id, 'shablon_stranicy', true );
 	if ( '' === $tpl ) {
 		$tpl = (string) get_post_meta( $id, 'case_template', true );
 		if ( 'custom' === $tpl ) {
 			$tpl = (string) get_post_meta( $id, 'case_custom_slug', true );
 		}
 	}
-	$tpl = $aliases[ $tpl ] ?? $tpl;
-	return in_array( $tpl, $templates, true ) ? $tpl : '';
+	return greendiz_case_template_for_slug( $tpl );
 }
 
 function greendiz_card_slug( int $id ): string {
@@ -258,5 +276,18 @@ add_filter( 'acf/prepare_field', static function ( $field ) {
 	if ( ! is_numeric( $id ) ) {
 		$id = get_the_ID();
 	}
-	return $id && 'portfolio' === get_post_type( $id ) && greendiz_case_template( (int) $id ) ? false : $field;
+	if ( ! $id || 'portfolio' !== get_post_type( $id ) ) {
+		return $field;
+	}
+	// Keep the template tab and selector reachable when the choice was manual.
+	if ( in_array( $field['key'], array( 'field_6a6204a7f21bc', 'field_6a652502d7432' ), true ) ) {
+		if ( greendiz_case_template_for_slug( (string) get_post_field( 'post_name', $id ) ) ) {
+			return false;
+		}
+		if ( 'field_6a652502d7432' === $field['key'] ) {
+			$field['instructions'] = 'Для новой работы используйте универсальный шаблон. Индивидуальные шаблоны содержат тексты и графику конкретных проектов. Чтобы вернуться к своим полям, выберите default, сохраните запись и откройте её снова.';
+		}
+		return $field;
+	}
+	return greendiz_case_template( (int) $id ) ? false : $field;
 } );
