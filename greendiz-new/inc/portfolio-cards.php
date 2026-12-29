@@ -73,7 +73,7 @@ function greendiz_card_seeds(): array {
 
 function greendiz_case_template_for_slug( string $slug ): string {
 	static $available = array();
-	$templates = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress', 'yves-rocher', 'paycards', 'payberry' );
+	$templates = array( 'vdoh', 'vetreno', 'valuer', 'uzunkol', 'paymo', 'redexpress', 'yves-rocher', 'paycards', 'payberry', 'wallet-one' );
 	$aliases   = array(
 		'alpuzunkol'   => 'uzunkol',
 		'my-valuer-ru' => 'valuer',
