@@ -24,7 +24,10 @@ $all_cases = greendiz_portfolio_projects();
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only archive filter.
 $requested = $_GET['project_category'] ?? $_GET['cat'] ?? '';
 $requested = is_string( $requested ) ? sanitize_title( wp_unslash( $requested ) ) : '';
-$filters   = array( '' => 'Все проекты' ) + wp_list_pluck( $terms, 'name', 'slug' );
+$order     = array_flip( array( 'brending', 'lending', 'sajt', 'prilozhenie', 'graficheskij-dizajn' ) );
+$filters   = wp_list_pluck( $terms, 'name', 'slug' );
+uksort( $filters, static fn( $a, $b ) => ( $order[ $a ] ?? PHP_INT_MAX ) <=> ( $order[ $b ] ?? PHP_INT_MAX ) );
+$filters   = array( '' => 'Все проекты' ) + $filters;
 $active    = isset( $filters[ $requested ] ) ? $requested : '';
 $archive   = greendiz_get_url( 'portfolio' );
 ?>
