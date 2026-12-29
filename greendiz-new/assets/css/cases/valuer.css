@@ -9,8 +9,11 @@ body:has(> .mv-case){background:#f4f5f9}
 }
 .mv-intro{grid-template-columns:4fr 6fr;gap:3vw;padding-top:2vw}
 .mv-intro h1{font-size:8.4cqw}
+.mv-case .case-summary{padding-block:clamp(18px,2vw,26px)}
 .mv-section{margin-block:calc(var(--rhythm) * 1.4)}
 .mv-section h2{font-size:clamp(2.15rem,4.65cqw,5rem);text-wrap:balance}
+.mv-data-head h2{max-width:10em}
+.mv-section:not(.mv-task)>h2{max-width:8em}
 .mv-section h3{font-size:clamp(1.6rem,2.6cqw,3rem);letter-spacing:-.05em}
 .mv-section p,.mv-intro p{font-size:clamp(1.06rem,1.6vw,1.55rem);line-height:1.45;max-width:55ch;margin-top:1.15em}
 .mv-stage{position:relative;aspect-ratio:1.55}
@@ -21,7 +24,7 @@ body:has(> .mv-case){background:#f4f5f9}
  grid-template-columns:1.5fr 1fr;
  border-block:1px solid #c7cdd9;
  padding-block:var(--rhythm);
- margin-block:var(--rhythm)
+ margin-block:0 var(--rhythm)
 }
 .mv-task p,.mv-mobile-head p{margin:0}
 .mv-identity{margin-top:var(--rhythm)}
@@ -92,6 +95,7 @@ body:has(> .mv-case){background:#f4f5f9}
  .mv-forms .mv-zoom{aspect-ratio:auto}
  .mv-tour li{gap:22px}
  .mv-section{margin-block:64px}
+ .mv-task{margin-top:0}
  .mv-desktop{border-width:1vw}
 
 }
