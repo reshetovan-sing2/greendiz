@@ -58,16 +58,18 @@ $image = static function ( string $path, string $alt, int $width, int $height, s
  </div>
 <?php endif; ?>
 <?php if ( in_array( 'valuer', $slugs, true ) ) : ?>
- <div class="screen-deck" data-scene="valuer" hidden>
-  <div class="screen-pair" data-label="Сайт" data-caption="На главной собственник выбирает услугу и может сразу подать заявку. Рядом с первым экраном показана мобильная версия.">
-   <?php $image( 'valuer/main_desc', 'Главная страница «Мой оценщик»', 937, 3928 ); ?>
-   <?php $image( 'valuer/img_0', 'Главная на телефоне', 567, 1159 ); ?>
+ <div class="valuer-scene" data-scene="valuer" hidden>
+  <div class="valuer-site" data-label="Сайт" data-caption="С главной страницы можно выбрать услугу и сразу оставить заявку на бесплатный расчёт.">
+   <div><?php $image( 'cases/valuer/main_desc', 'Главная страница «Мой оценщик»', 937, 3928 ); ?></div>
+   <?php $image( 'cases/valuer/img_0', 'Главная на телефоне', 567, 1159 ); ?>
   </div>
-  <div data-label="Данные" data-caption="Насколько может снизиться кадастровая стоимость? Чтобы собственник мог сравнить результаты за несколько лет, собрала статистику Росреестра на одном графике." hidden>
-   <?php $image( 'valuer/reduction', 'Снижение кадастровой стоимости по годам', 824, 340 ); ?>
+  <div class="valuer-phones" data-label="Данные" data-caption="Два графика показывают, насколько снижалась стоимость и как часто решение принимали в пользу собственника." hidden>
+   <?php $image( 'cases/valuer/img_3', 'Снижение кадастровой стоимости по годам', 567, 1159 ); ?>
+   <?php $image( 'cases/valuer/img_4', 'Решения в пользу собственников по годам', 567, 1159 ); ?>
   </div>
-  <div data-label="Этапы" data-caption="На телефоне шесть этапов работы идут сверху вниз. Рядом с каждым шагом указан срок." hidden>
-   <?php $image( 'valuer/img_1', 'Этапы работы оценщика на телефоне', 567, 1159, 'screen-phone' ); ?>
+  <div class="valuer-phones" data-label="Этапы" data-caption="Собственник выбирает услугу в меню и видит шесть этапов работы со сроками для каждого шага." hidden>
+   <?php $image( 'cases/valuer/img_2', 'Меню услуг оценщика', 567, 1159 ); ?>
+   <?php $image( 'cases/valuer/img_1', 'Шесть этапов работы оценщика', 567, 1159 ); ?>
   </div>
  </div>
 <?php endif; ?>

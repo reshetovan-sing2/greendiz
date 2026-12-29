@@ -155,7 +155,7 @@
 #case.paycards{background:#fff0e5;color:#301f1d;--contrast:#a73412}
 #case.paymo{background:#c7eff1;color:#282e46;--contrast:#282e46}
 #case.payberry{background:#e4eae7;color:#183537;--contrast:#183537}
-#case.valuer{background:#eee3d0;color:#1c293a;--contrast:#1c293a}
+#case.valuer{background:#e1e6f1;color:#182a4c;--contrast:#263b66}
 #case.default{--contrast:#142f41}
 #case:is(.paycards,.paymo,.payberry,.valuer,.default){--case-muted:color-mix(in srgb,currentColor 75%,transparent)}
 #case:is(.paycards,.payberry,.valuer,.default) #case-title{font-size:min(7.4cqw,13cqh);letter-spacing:-.072em;overflow-wrap:anywhere}
@@ -181,9 +181,18 @@
 .screen-insert[aria-pressed=true]{transform:none}
 .screen-insert[aria-pressed=true] .insert{transform:translateX(49.28%)}
 .screen-insert[aria-pressed=true] span{clip-path:inset(0)}
-.screen-deck .screen-pair{position:relative;width:min(94%,100cqh);aspect-ratio:1.42;display:block}
-.screen-deck .screen-pair img:first-child{width:91%;height:86%;object-fit:cover;object-position:top}
-.screen-deck .screen-pair img:last-child{position:absolute;right:0;bottom:0;width:30%;border:3px solid #1c293a;border-radius:14% / 7%}
+.valuer-scene{width:min(100%,96cqh);aspect-ratio:1.25;position:relative}
+.valuer-scene img{display:block;width:100%;height:auto}
+.valuer-site,.valuer-phones{position:absolute;inset:0}
+.valuer-site>div{
+ position:absolute;top:15%;left:0;width:87%;aspect-ratio:2.42;overflow:hidden;
+ border:clamp(3px,.5vw,10px) solid #192138;border-radius:1vw;box-shadow:0 2vw 4vw #14244a38
+}
+.valuer-site>div img{width:123.6%;max-width:none;margin-left:-11.8%;transform:translateY(-1.05%)}
+.valuer-site>img{position:absolute;width:30%;right:0;bottom:4%}
+.valuer-phones{display:flex;justify-content:center;align-items:center;gap:4%}
+.valuer-phones img{width:39%}
+#case.valuer .preview-note{text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){
  .screen-scan .scan-line{animation:card-scan 2.4s ease-in-out 2}
  .screen-insert,.screen-insert .insert,.screen-insert span{transition:transform .85s,clip-path .85s}
@@ -191,7 +200,7 @@
 @media(max-width:760px),(max-aspect-ratio:4/5){
  #case:is(.paycards,.payberry,.valuer,.default) #case-title{font-size:clamp(40px,11vw,72px)}
  .screen-deck{--max-height:46svh}
- .screen-deck .screen-pair{width:min(94%,62svh)}
+ .valuer-scene{width:min(100%,52svh)}
  #case .screen-options .case-tab{padding-inline:.6em}
 }
 @media(max-width:370px){

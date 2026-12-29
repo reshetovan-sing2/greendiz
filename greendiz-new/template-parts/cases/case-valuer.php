@@ -1,11 +1,11 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-$mv_dir = GREENDIZ_URI . '/assets/images/valuer/';
+$mv_dir = GREENDIZ_URI . '/assets/images/cases/valuer/';
 $mv_steps = array(
-	array( 'Почему оценка завышена?', 'Я показала, что при массовой оценке могут упустить особенности конкретного участка. На примерах с подъездными путями и инфраструктурой собственнику проще узнать свою ситуацию.', 'reasons', 280, 'Факторы, влияющие на кадастровую стоимость' ),
-	array( 'Как пройдёт пересмотр?', 'Я разложила работу на шесть шагов. Сразу видно, что начать можно с бесплатного анализа за один–три дня. Договор и предоплата появятся позже, когда станет понятна перспектива дела.', 'process', 374, 'Этапы работы от первой заявки до заседания' ),
-	array( 'Куда обращаться?', 'У частного собственника и компании могут быть разные вопросы. Я собрала ответы о порядке обращения, сроках и документах в одном месте. Посетитель раскрывает только нужный ему ответ.', 'questions', 482, 'Раздел вопросов и ответов с открытым пояснением для физических и юридических лиц' ),
+	array( 'Почему оценка завышена?', 'Я показала, что при массовой оценке могут упустить особенности конкретного участка. На примерах с подъездными путями и инфраструктурой собственнику проще узнать свою ситуацию.', 'reasons', 1280, 441, 'Факторы, влияющие на кадастровую стоимость' ),
+	array( 'Как пройдёт пересмотр?', 'Я разложила работу на шесть шагов. Сразу видно, что начать можно с бесплатного анализа за один–три дня. Договор и предоплата появятся позже, когда станет понятна перспектива дела.', 'process', 1280, 591, 'Этапы работы от первой заявки до заседания' ),
+	array( 'Куда обращаться?', 'У частного собственника и компании могут быть разные вопросы. Я собрала ответы о порядке обращения, сроках и документах в одном месте. Посетитель раскрывает только нужный ему ответ.', 'questions', 1255, 648, 'Раздел вопросов и ответов с открытым пояснением для физических и юридических лиц' ),
 );
 ?>
 <main class="mv-case">
@@ -71,12 +71,12 @@ $mv_steps = array(
      </button>
     </div>
     <div class="mv-tablet">
-     <a class="mv-zoom" id="mv-reduction" href="<?php echo esc_url( $mv_dir . 'reduction.webp' ); ?>">
-      <img src="<?php echo esc_url( $mv_dir . 'reduction.webp' ); ?>" width="824" height="340" loading="lazy" alt="Снижение кадастровой стоимости по годам с 2022 по 2025">
-     </a>
-     <a class="mv-zoom" id="mv-decisions" href="<?php echo esc_url( $mv_dir . 'decisions.webp' ); ?>">
-      <img src="<?php echo esc_url( $mv_dir . 'decisions.webp' ); ?>" width="824" height="458" loading="lazy" alt="Статистика решений по России с 2022 по 2025 год">
-     </a>
+     <div class="mv-shot" id="mv-reduction">
+      <img src="<?php echo esc_url( $mv_dir . 'reduction.webp' ); ?>" width="1280" height="533" loading="lazy" alt="Снижение кадастровой стоимости по годам с 2022 по 2025">
+     </div>
+     <div class="mv-shot" id="mv-decisions">
+      <img src="<?php echo esc_url( $mv_dir . 'decisions.webp' ); ?>" width="1280" height="716" loading="lazy" alt="Статистика решений по России с 2022 по 2025 год">
+     </div>
     </div>
    </div>
    <p class="mv-note">Показатели за 2025 год по России. Под графиками я разместила анкету для тех, кто хочет узнать возможную экономию по своему объекту.</p>
@@ -92,9 +92,9 @@ $mv_steps = array(
       <h3><?php echo esc_html( $step[0] ); ?></h3>
       <p><?php echo esc_html( $step[1] ); ?></p>
      </div>
-     <a class="mv-zoom" href="<?php echo esc_url( $mv_dir . $step[2] . '.webp' ); ?>">
-      <img loading="lazy" src="<?php echo esc_url( $mv_dir . $step[2] . '.webp' ); ?>" width="824" height="<?php echo (int) $step[3]; ?>" alt="<?php echo esc_attr( $step[4] ); ?>">
-     </a>
+     <div class="mv-shot">
+      <img loading="lazy" src="<?php echo esc_url( $mv_dir . $step[2] . '.webp' ); ?>" width="<?php echo (int) $step[3]; ?>" height="<?php echo (int) $step[4]; ?>" alt="<?php echo esc_attr( $step[5] ); ?>">
+     </div>
     </li>
    <?php endforeach; ?>
   </ol>
@@ -105,23 +105,19 @@ $mv_steps = array(
    <div>
     <h3>Задать вопрос</h3>
     <p>Если документов под рукой нет, достаточно описать ситуацию и оставить контакты. Так можно начать разговор без поиска кадастрового номера.</p>
-    <a class="mv-zoom" href="<?php echo esc_url( $mv_dir . 'contact.webp' ); ?>">
-     <img loading="lazy" src="<?php echo esc_url( $mv_dir . 'contact.webp' ); ?>" width="526" height="288" alt="Короткая форма обратной связи">
-    </a>
+    <div class="mv-shot">
+     <img loading="lazy" src="<?php echo esc_url( $mv_dir . 'contact.webp' ); ?>" width="900" height="493" alt="Короткая форма обратной связи">
+    </div>
    </div>
    <div>
     <h3>Запросить расчёт</h3>
     <p>Для тех, кто готов к расчёту, я добавила анкету об объекте. Оценщик получает площадь, стоимость и другие исходные данные уже с первой заявкой.</p>
-    <a class="mv-zoom" href="<?php echo esc_url( $mv_dir . 'request.webp' ); ?>">
-     <img loading="lazy" src="<?php echo esc_url( $mv_dir . 'request.webp' ); ?>" width="744" height="369" alt="Подробная анкета для бесплатного расчёта">
-    </a>
+    <div class="mv-shot">
+     <img loading="lazy" src="<?php echo esc_url( $mv_dir . 'request.webp' ); ?>" width="1158" height="577" alt="Подробная анкета для бесплатного расчёта">
+    </div>
    </div>
   </div>
  </section>
- <dialog class="mv-view" aria-label="Увеличенный фрагмент сайта">
-  <button type="button" autofocus>Закрыть ×</button>
-  <div tabindex="0" role="region" aria-label="Просмотр фрагмента"></div>
- </dialog>
  <section class="wrap mv-section">
   <div class="mv-mobile-head">
    <h2>На экране телефона</h2>
