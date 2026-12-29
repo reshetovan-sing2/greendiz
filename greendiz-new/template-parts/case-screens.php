@@ -46,15 +46,22 @@ $image = static function ( string $path, string $alt, int $width, int $height, s
  </div>
 <?php endif; ?>
 <?php if ( in_array( 'payberry', $slugs, true ) ) : ?>
- <div class="screen-deck" data-scene="payberry" hidden>
-  <div data-label="Заказ" data-caption="Продавец собирает заказ на телефоне. Он может добавить упаковку и доставку, а рядом с кнопкой оплаты сразу видит итоговую сумму.">
-   <?php $image( 'cases/payberry/phone0', 'Состав заказа в приложении PayBerry', 700, 1396 ); ?>
+ <div class="berry-preview" data-scene="payberry" hidden>
+  <div class="berry-bouquet" data-label="Заказ" data-caption="Курьер привёз тюльпаны. Вместе с упаковкой и доставкой вышло 1 250 ₽. Как принять оплату у двери?">
+   <?php $image( 'cases/payberry/flowers', '', 1983, 793 ); ?>
+   <?php $image( 'cases/payberry/phone0', 'Заказ № 009 в приложении PayBerry на 1 250 ₽', 700, 1396 ); ?>
   </div>
-  <div data-label="Подпись" data-caption="Теперь телефон переходит покупателю. На экране остались только данные его заказа и поле для подписи." hidden>
-   <?php $image( 'cases/payberry/phone1', 'Подпись покупателя', 700, 1396 ); ?>
-  </div>
-  <div data-label="Чек" data-caption="После оплаты покупатель выбирает, как получить чек. Для этого продавцу не нужен переносной принтер." hidden>
-   <?php $image( 'cases/payberry/phone2', 'Способы отправки чека', 700, 1396 ); ?>
+  <button type="button" class="berry-payment" data-label="Оплата" data-caption="На лендинге можно попробовать терминал в работе. Нажмите на карту, чтобы оплатить букет в демоверсии." aria-pressed="false" hidden>
+   <span class="berry-device">
+    <img data-preview-src="<?php echo esc_url( GREENDIZ_URI . '/assets/images/cases/payberry/card.svg' ); ?>" alt="" width="1026" height="648" decoding="async">
+    <?php $image( 'cases/payberry/reader', '', 663, 973 ); ?>
+    <?php $image( 'cases/payberry/paid', '', 663, 973, 'berry-paid' ); ?>
+   </span>
+   <span class="berry-action"><span>Вставить карту</span><span>Вернуть карту</span></span>
+  </button>
+  <div class="berry-report" data-label="Отчёт" data-caption="Букет стал девятой продажей за день. Владелец магазина видит выручку 19 700 ₽ и может открыть состав заказа № 009." hidden>
+   <?php $image( 'cases/payberry/sales', 'Отчёт магазина за день с девятью продажами', 1958, 1365 ); ?>
+   <?php $image( 'cases/payberry/opened-small', 'Оплаченный заказ № 009 с букетом, упаковкой и доставкой', 848, 1421 ); ?>
   </div>
  </div>
 <?php endif; ?>

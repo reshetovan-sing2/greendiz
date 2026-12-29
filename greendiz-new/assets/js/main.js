@@ -222,7 +222,7 @@ for(const scene of $$('[data-scene]',art)){
  const slides=$$('[data-label]',scene);
  if(slides.length)scenes.set(scene.dataset.scene,{scene,slides});
 }
-for(const demo of $$('.screen-scan, .screen-insert',art)){
+for(const demo of $$('.screen-scan, .screen-insert, .berry-payment',art)){
  demo.onclick=e=>{
   if(swiped&&e.detail!==0)return;
   demo.setAttribute('aria-pressed',String(demo.getAttribute('aria-pressed')!=='true'));
@@ -371,7 +371,7 @@ function renderProject(p){
  project.className=p.card.dataset.cover;
  const {scene,slides}=scenes.get(p.id);
  for(const item of scenes.values())item.scene.hidden=item.scene!==scene;
- for(const demo of $$('.screen-scan, .screen-insert',scene))demo.setAttribute('aria-pressed','false');
+ for(const demo of $$('.screen-scan, .screen-insert, .berry-payment',scene))demo.setAttribute('aria-pressed','false');
  $('#case-title').textContent=p.name;
  $('.preview-kicker').textContent=[p.title,p.domain].filter(Boolean).join(' · ');
  $('.preview-lead').textContent=p.lead;
