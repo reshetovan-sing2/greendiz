@@ -77,6 +77,7 @@ $image = static function ( string $class, string $path, int $width, int $height 
   <?php $image( 'valuer-home', 'cases/valuer/img_0.webp', 567, 1159 ); ?>
   <?php $image( 'valuer-menu', 'cases/valuer/img_2.webp', 567, 1159 ); ?>
  <?php elseif ( 'payberry' === $slug ) : ?>
+  <?php $image( 'berry-order', 'cases/payberry/phone0.webp', 700, 1396 ); ?>
   <span class="terminal">
    <?php $image( 'bank-card', 'cases/payberry/card.svg', 1026, 648 ); ?>
    <?php $image( 'reader', 'cases/payberry/reader.webp', 663, 973 ); ?>

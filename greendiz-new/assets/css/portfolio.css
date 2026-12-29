@@ -19,7 +19,7 @@
 [data-cover="paymo"]{--tone:#55bfc9;--fg:#112339}
 [data-cover="redexpress"]{--tone:#fff;--fg:#c20f13}
 [data-cover="valuer"]{--tone:#e1e6f1;--fg:#263b66}
-[data-cover="payberry"]{--tone:#e4eae7;--fg:#183537}
+[data-cover="payberry"]{--tone:#d4e9e5;--fg:#183537}
 .card-heading{padding:5.3cqw max(16cqw,64px) 0 5.8cqw}
 .card-heading strong{display:block;font-size:8.05cqw;font-weight:700;line-height:1.03;letter-spacing:-.061em}
 .card-label{display:block;margin-top:1.1cqw;font-size:clamp(14px,3cqw,24px);letter-spacing:-.025em;line-height:1.3;opacity:.93}
@@ -96,9 +96,14 @@
 .card-art .valuer-data{right:9%;transform:translateY(-48%) rotate(7deg)}
 .card-art .valuer-home,.card-art .valuer-menu{width:27%;left:36.5%;top:50%;transform:translateY(-50%)}
 .card-art .valuer-menu{display:none}
-.card-art .terminal{position:absolute;width:28%;aspect-ratio:663/973;left:31%;bottom:44%;transform-origin:center bottom;transform:rotate(53deg)}
-.card-art .reader{width:100%;filter:drop-shadow(1.7cqw 2cqw 1.65cqw #12161038)}
-.card-art .bank-card{width:109%;max-width:none;top:100%;left:-4.5%;transform:translateY(-50%) rotate(-90deg) translateX(-59%)}
+.card-art .berry-order,.card-art .terminal{filter:drop-shadow(0 1.3cqw 1.2cqw #15263836)}
+.card-art .berry-order{width:24%;top:50%;left:20%;transform:translateY(-50%) rotate(-8deg)}
+.card-art .terminal{
+ position:absolute;width:20.5%;aspect-ratio:663/973;left:52.75%;bottom:calc(50% - 6.5cqw);
+ transform-origin:center bottom;transform:rotate(25deg)
+}
+.card-art .reader{width:100%;inset:0}
+.card-art .bank-card{width:112%;max-width:none;top:100%;left:-6%;transform:translateY(-50%) rotate(-90deg) translateX(-26%)}
 @keyframes card-scan{0%,100%{top:54%}25%{top:16%}75%{top:90%}}
 @media(min-width:721px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .portfolio-card-btn:not([data-cover="paymo"]):is(:focus-visible,:hover) .card-arrow{transform:rotate(45deg)}
@@ -130,7 +135,7 @@
  .portfolio-card-btn:is(:focus-visible,:hover) .rx-points circle{opacity:1;transition-delay:calc(var(--i) * .14s)}
  .card-art .valuer-menu{display:block;clip-path:inset(0 0 0 100%);transition:clip-path .55s cubic-bezier(.4,0,.2,1)}
  .portfolio-card-btn:is(:focus-visible,:hover) .valuer-menu{clip-path:inset(0 0 0 0)}
- .portfolio-card-btn:is(:focus-visible,:hover) .bank-card{transform:translateY(-50%) rotate(-90deg) translateX(-5%)}
+ .portfolio-card-btn:is(:focus-visible,:hover) .bank-card{transform:translateY(-50%) rotate(-90deg) translateX(0)}
 }
 @container (max-width:440px){
  .portfolio-card-btn{border-radius:7cqw}

@@ -71,14 +71,13 @@ body:has(.payberry-case) {background:#faf9f6}
 }
 .payberry-case [data-pb-gallery] a {display:block;cursor:zoom-in}
 .payberry-case .pb-web {
- position:relative;background:#c9e5eb;padding:5.5cqw 17% 6.5cqw 5%;
+ display:grid;grid-template-columns:minmax(0,3.11fr) minmax(0,1fr);align-items:center;gap:2.4cqw;
+ background:#c9e5eb;padding:5.5cqw 4cqw;
  border-radius:var(--card-radius);
 }
 .payberry-case .pb-web img,.payberry-case .pb-reports img {
  border-radius:1.15cqw;box-shadow:0 1.35cqw 2.2cqw #212c3c22,0 2px 4px #19181912;
 }
-.payberry-case .pb-web a:last-child {position:absolute;right:5%;bottom:5%;width:19.5%}
-.payberry-case .pb-web a:last-child img {border:.48cqw solid #191b1c;border-radius:2.4cqw}
 .payberry-case .pb-florist {background:#161819;color:#fff;border-radius:var(--card-radius);overflow:hidden}
 .payberry-case .pb-flowers {height:clamp(120px,16cqw,245px);object-fit:cover;object-position:50% 48%}
 .payberry-case .pb-app {
