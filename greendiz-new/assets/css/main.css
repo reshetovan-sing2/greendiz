@@ -573,9 +573,13 @@ footer :focus-visible,#contacts:focus-visible h2{outline-color:currentColor}
  .preview-prev+.preview-next{margin-left:0}
  .show-scroll-hint .preview-scroll{
   display:block;position:absolute;top:calc(50% + var(--close-size)/2 + 12px);right:0;
-  width:var(--close-size);height:clamp(30px,4.5dvh,40px);opacity:.75;pointer-events:none;
+  width:var(--close-size);height:clamp(36px,5.4dvh,48px);overflow:visible;opacity:.75;pointer-events:none;
  }
 }
+@media(prefers-reduced-motion:no-preference){
+ .show-scroll-hint .preview-scroll-arrow{animation:scroll-hint 1.2s ease-in-out 3}
+}
+@keyframes scroll-hint{50%{transform:translateY(4px)}}
 .preview-body{height:calc(100% - var(--bar));container-type:size;margin-inline:var(--margin);display:grid;align-items:center;grid-template-columns:55% 39%;grid-template-rows:minmax(0,1fr);justify-content:space-between}
 .preview-info{grid-area:1/2;align-self:safe center;min-width:0;padding-bottom:5cqh}
 .preview-art{grid-area:1/1;position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;height:100%;padding-bottom:5cqh;touch-action:pan-y pinch-zoom;user-select:none}

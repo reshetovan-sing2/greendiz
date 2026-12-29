@@ -217,7 +217,30 @@ function syncVdohDemo(){
  updateVdoh?.();
 }
 const prevButton=$('.preview-prev',project),nextButton=$('.preview-next',project);
-let firstPreview=true;
+const hintDesktop=matchMedia('(min-width:761px) and (aspect-ratio > 4/5)');
+const hintKey='greendiz:scroll-hint';
+let hintState,hintStorageFailed=false;
+function readHintState(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(hintKey));
+  if(!saved)return null;
+  if((saved.count===1||saved.count===2)&&Number.isFinite(saved.expires)&&saved.expires>Date.now())return saved;
+  localStorage.removeItem(hintKey);
+  return null;
+ }catch{return hintState}
+}
+function shouldShowScrollHint(){
+ if(!hintDesktop.matches)return false;
+ const now=Date.now();
+ if(!hintStorageFailed)hintState=readHintState();
+ if(!hintState||hintState.expires<=now){
+  hintState={count:0,expires:now+7*24*60*60*1000};
+ }
+ if(hintState.count>=2)return false;
+ hintState.count++;
+ try{localStorage.setItem(hintKey,JSON.stringify(hintState))}catch{hintStorageFailed=true}
+ return true;
+}
 function adjacentProject(p,direction){
  const visible=projects.filter(item=>!item.card.closest('[hidden]'));
  return visible[(visible.indexOf(p)+direction+visible.length)%visible.length];
@@ -394,8 +417,7 @@ function renderProject(p){
  if(next)nextButton.setAttribute('aria-label','Следующий проект — '+next.name);
  options.replaceChildren();
  options.hidden=slides.length<2;
- project.classList.toggle('show-scroll-hint',firstPreview&&!options.hidden);
- firstPreview=false;
+ project.classList.toggle('show-scroll-hint',!options.hidden&&shouldShowScrollHint());
  slides.forEach((slide,i)=>{
   const b=document.createElement('button');
   b.type='button';

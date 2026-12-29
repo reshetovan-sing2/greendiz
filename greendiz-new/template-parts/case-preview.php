@@ -16,7 +16,8 @@ $img_uri = GREENDIZ_URI . '/assets/images';
   <button type="button" class="case-close circle" aria-label="Закрыть предпросмотр" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
   <svg class="preview-scroll" aria-hidden="true" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
    <rect x="3" y="1" width="18" height="27" rx="9"/>
-   <path d="M12 7v6m-5 20 5 5 5-5"/>
+   <path d="M12 7v6"/>
+   <path class="preview-scroll-arrow" d="M7 33l5 5 5-5"/>
   </svg>
  </div>
  <div class="preview-body">
