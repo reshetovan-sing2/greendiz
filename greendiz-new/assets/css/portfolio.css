@@ -166,6 +166,21 @@
 .screen-deck{width:100%;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);--max-height:76cqh}
 .screen-deck>div{width:100%;display:grid;place-items:center}
 .screen-deck>div>img{display:block;width:auto;height:auto;max-width:96%;max-height:var(--max-height);border-radius:12px;box-shadow:0 1.4cqw 4cqw #21151226}
+.screen-deck .paymo-expo>img{border-radius:0;background:none;box-shadow:none;filter:none}
+.screen-deck .paymo-booklet{
+ width:min(96%,calc(var(--max-height) * 1.24));grid-template-columns:minmax(0,1fr);container-type:inline-size
+}
+.paymo-booklet>div{
+ position:relative;width:89%;transform:rotate(-6deg);
+ box-shadow:0 .25cqw #fff,0 .45cqw #a9b7c2,0 .65cqw #fff,0 .85cqw #91a0ab,0 2cqw 3cqw #14294140
+}
+.paymo-booklet>div:first-child{justify-self:start;margin-block:5cqw 3cqw}
+.paymo-booklet>div:last-child{justify-self:end;margin-bottom:5cqw}
+.paymo-booklet img{display:block;width:100%;height:auto}
+.paymo-booklet>div::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,transparent 40%,#fff1 46%,#10162942 49.8%,#10162966 50%,#fff2 50.6%,transparent 57%)
+}
 .screen-deck[data-scene="payberry"] img{box-shadow:none;filter:drop-shadow(0 1.4cqw 2.5cqw #18353730)}
 .screen-deck .screen-phone,.screen-scan{border:4px solid #201d1b;border-radius:16% / 8%;overflow:hidden}
 .screen-scan{position:relative;display:block;box-shadow:0 1.4cqw 4cqw #21151226}
