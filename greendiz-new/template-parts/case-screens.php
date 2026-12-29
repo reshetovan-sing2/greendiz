@@ -36,10 +36,11 @@ $image = static function ( string $path, string $alt, int $width, int $height, s
    <span></span>
    <?php $image( 'cases/paymo/sleeve', 'Обложка визитки PAYMO', 780, 432, 'sleeve' ); ?>
   </button>
-  <div data-label="Буклет" data-caption="В буклете PAYMO.Air показала, что увидит покупатель, когда перейдёт из интернет-магазина к оплате." hidden>
-   <?php $image( 'cases/paymo/air-6-7', 'Разворот буклета с платёжными страницами', 2480, 874 ); ?>
+  <div class="paymo-booklet" data-label="Буклет" data-caption="В буклете PAYMO.Air я представила платформу и показала, как покупатель выбирает способ оплаты в интернет-магазине." hidden>
+   <div><?php $image( 'cases/paymo/air-2-3', 'Возможности платёжной платформы PAYMO', 2480, 874 ); ?></div>
+   <div><?php $image( 'cases/paymo/air-6-7', 'Разворот буклета с платёжными страницами', 2480, 874 ); ?></div>
   </div>
-  <div data-label="Стенд" data-caption="Для ECOM Expo увеличила кассовый чек до высоты стенда. Вместо списка покупок на нём напечатаны услуги PAYMO." hidden>
+  <div class="paymo-expo" data-label="Стенд" data-caption="Для ECOM Expo увеличила кассовый чек до высоты стенда. Вместо списка покупок на нём напечатаны услуги PAYMO." hidden>
    <?php $image( 'cases/paymo/expo', 'Выставочный стенд PAYMO с кассовым чеком', 2400, 1098 ); ?>
   </div>
  </div>
