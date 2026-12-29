@@ -32,6 +32,10 @@ body:has(> .redexpress-case) { background: #fff }
   position: absolute; width: 46%; top: 27.95%; left: 9.7%;
   mix-blend-mode: multiply; transform: rotate(7.55deg);
 }
+.redexpress-case .case-summary {
+  padding-block: clamp(18px, 2vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
 .redexpress-case .rx-block { margin-top: clamp(64px, 8cqw, 132px) }
 .redexpress-case .rx-intro {
   display: grid; grid-template-columns: 49% 47%; justify-content: space-between;
@@ -75,6 +79,11 @@ body:has(> .redexpress-case) { background: #fff }
 .redexpress-case .rx-stage .rx-phone {
   width: 19.7%; position: absolute; right: 5%; bottom: 6.1%;
   border: max(3px, .47cqw) solid #202024; border-radius: 2.1cqw;
+}
+.redexpress-case .rx-stage .rx-phone img {
+  aspect-ratio: 13 / 29;
+  object-fit: cover;
+  object-position: top;
 }
 .redexpress-case [data-rx-zoom] { cursor: zoom-in }
 .redexpress-case .rx-route {
