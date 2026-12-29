@@ -216,10 +216,11 @@ function syncVdohDemo(){
  if(!updateVdoh&&activeProject?.id==='vdoh')updateVdoh=setupVdohDemo();
  updateVdoh?.();
 }
-const nextButton=$('.preview-next',project);
-function nextProject(p){
+const prevButton=$('.preview-prev',project),nextButton=$('.preview-next',project);
+let firstPreview=true;
+function adjacentProject(p,direction){
  const visible=projects.filter(item=>!item.card.closest('[hidden]'));
- return visible[(visible.indexOf(p)+1)%visible.length];
+ return visible[(visible.indexOf(p)+direction+visible.length)%visible.length];
 }
 for(const group of $$('.rose-mail,.rose-phones',art)){
  const buttons=$$('button',group);
@@ -293,7 +294,6 @@ function warmOnIntent(control,getProject,index=0){
  control.addEventListener('pointerdown',warm);
  control.addEventListener('focus',warm);
 }
-warmOnIntent(nextButton,()=>activeProject&&nextProject(activeProject));
 const vdoh=projects.find(p=>p.id==='vdoh');
 if(vdoh)for(const trigger of $$('.stage .cat,.stage .cat-note')){
  trigger.setAttribute('aria-haspopup','dialog');
@@ -328,7 +328,7 @@ function revealWhenReady(p,index,control,reveal){
   if(control.closest('[hidden]')||!control.isConnected)return;
   if(ready)reveal();
   else if(!project.open)location.assign(p.url);
-  else if(control===nextButton)$('.preview-note',project).textContent='Следующий проект не загрузился. Попробуйте ещё раз.';
+  else if(control===prevButton||control===nextButton)$('.preview-note',project).textContent=(control===prevButton?'Предыдущий':'Следующий')+' проект не загрузился. Попробуйте ещё раз.';
   else showImageError();
  };
  request.timeout=setTimeout(()=>finish(false),8000);
@@ -387,11 +387,15 @@ function renderProject(p){
  $('.preview-kicker').textContent=[p.title,p.domain].filter(Boolean).join(' · ');
  $('.preview-lead').textContent=p.lead;
  $('.preview-link').href=p.url;
- const next=nextProject(p);
+ const prev=adjacentProject(p,-1),next=adjacentProject(p,1);
+ prevButton.hidden=!prev||prev===p;
+ if(prev)prevButton.setAttribute('aria-label','Предыдущий проект — '+prev.name);
  nextButton.hidden=!next||next===p;
  if(next)nextButton.setAttribute('aria-label','Следующий проект — '+next.name);
  options.replaceChildren();
  options.hidden=slides.length<2;
+ project.classList.toggle('show-scroll-hint',firstPreview&&!options.hidden);
+ firstPreview=false;
  slides.forEach((slide,i)=>{
   const b=document.createElement('button');
   b.type='button';
@@ -451,14 +455,17 @@ async function exitProject(){
 project.oncancel=e=>{e.preventDefault();exitProject()};
 closeCase.onclick=exitProject;
 $('.preview-exit').onclick=exitProject;
-nextButton.onclick=()=>{
- if(closing||nextButton.hidden)return;
- const p=nextProject(activeProject);
- revealWhenReady(p,0,nextButton,()=>{
-  renderProject(p);
-  if(motion())$('.preview-body').animate([{transform:'translateX(4%)',opacity:.2},{transform:'none',opacity:1}],{duration:400,easing:'ease-out'});
- });
-};
+for(const [button,direction] of [[prevButton,-1],[nextButton,1]]){
+ warmOnIntent(button,()=>activeProject&&adjacentProject(activeProject,direction));
+ button.onclick=()=>{
+  if(closing||button.hidden)return;
+  const p=adjacentProject(activeProject,direction);
+  revealWhenReady(p,0,button,()=>{
+   renderProject(p);
+   if(motion())$('.preview-body').animate([{transform:'translateX('+direction*4+'%)',opacity:.2},{transform:'none',opacity:1}],{duration:400,easing:'ease-out'});
+  });
+ };
+}
 let wheelTotal,wheelTime,wheelDirection,wheelUsed;
 function resetWheel(){
  wheelTotal=0;

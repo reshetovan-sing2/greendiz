@@ -11,8 +11,13 @@ $img_uri = GREENDIZ_URI . '/assets/images';
 <dialog id="case" aria-labelledby="case-title" data-hands="<?php echo esc_url( $img_uri . '/hands.webp' ); ?>">
  <div class="preview-bar">
   <button type="button" class="preview-exit"><svg aria-hidden="true"><use href="#chevron"/></svg><?php echo empty( $args['archive'] ) ? 'На главную' : 'В портфолио'; ?></button>
+  <button type="button" class="preview-prev" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12H3m8-8-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Предыдущий</span></button>
   <button type="button" class="preview-next" hidden><span>Следующий проект</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
   <button type="button" class="case-close circle" aria-label="Закрыть предпросмотр" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  <svg class="preview-scroll" aria-hidden="true" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="3" y="1" width="18" height="27" rx="9"/>
+   <path d="M12 7v6m-5 20 5 5 5-5"/>
+  </svg>
  </div>
  <div class="preview-body">
   <div class="preview-info">

@@ -279,7 +279,7 @@
  border-radius:50%;opacity:0;animation:preview-wait .72s linear .18s infinite;
 }
 #case .screen-options .case-tab[aria-busy]{color:inherit;border-color:var(--case-line)}
-#case .preview-next[aria-busy] svg{animation:preview-wait .72s linear .18s infinite}
+#case :is(.preview-prev,.preview-next)[aria-busy] svg{animation:preview-wait .72s linear .18s infinite}
 @keyframes preview-wait{from{opacity:1;transform:rotate(0)}to{opacity:1;transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){
  .portfolio-card-btn[aria-busy] .card-arrow svg{opacity:1}
