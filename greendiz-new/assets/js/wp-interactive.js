@@ -5,24 +5,23 @@
 
   const contact = document.getElementById('project-contact');
   if (contact && contact.showModal) {
-    const contactsUrl = new URL(contact.dataset.contactUrl, document.baseURI);
-    const isContactLink = (link) => {
-      if (link.origin !== location.origin || link.hasAttribute('download')) return false;
-      if (link.hash === '#contacts') return true;
-      return link.pathname.replace(/\/$/, '') === contactsUrl.pathname.replace(/\/$/, '')
-        && link.search === contactsUrl.search && !link.hash;
-    };
+    const contactSelector = 'a[data-project-contact], a[href$="#contacts"]';
+    const isContactLink = link => link && link.origin === location.origin
+      && !link.hasAttribute('download') && (!link.target || link.target === '_self');
 
-    document.querySelectorAll('a[href]').forEach((link) => {
+    document.querySelectorAll(contactSelector).forEach(link => {
       if (!isContactLink(link)) return;
       link.setAttribute('aria-haspopup', 'dialog');
       link.setAttribute('aria-controls', contact.id);
-      link.addEventListener('click', (event) => {
-        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        contact.showModal();
-        contact.scrollTop = 0;
-      });
+    });
+    // Tools add their CTA links after this script has run.
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest(contactSelector);
+      if (!isContactLink(link)) return;
+      event.preventDefault();
+      contact.showModal();
+      contact.scrollTop = 0;
     });
     contact.querySelector('button').addEventListener('click', () => contact.close());
     contact.addEventListener('click', (event) => {
@@ -410,6 +409,7 @@
         showToast('Почта: ' + email);
       }
     });
+    btn.hidden = false;
   });
 
   // 4. 404 Interactive Tuxedo Cat (cursor tracking + petting)

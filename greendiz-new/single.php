@@ -157,7 +157,7 @@ while ( have_posts() ) :
     <div class="article-byline">
      <div class="article-byline-author">
       <div class="article-byline-avatar">
-       <img src="<?php echo esc_url( greendiz_get_author_photo_url() ); ?>" width="112" height="112" alt="<?php echo esc_attr( $settings['person_name'] ); ?>" loading="lazy" decoding="async">
+       <img src="<?php echo esc_url( GREENDIZ_URI . '/assets/images/portrait-192.webp' ); ?>" width="112" height="112" alt="<?php echo esc_attr( $settings['person_name'] ); ?>" loading="lazy" decoding="async">
       </div>
       <div class="article-byline-text">
        <strong><?php echo esc_html( $settings['person_name'] ); ?></strong>

@@ -262,7 +262,7 @@ function greendiz_get_page_id_by_template( string $template_file ): int {
 /**
  * Resolve key site URLs dynamically without breaking existing WordPress slugs.
  *
- * @param string $key Key: 'home', 'portfolio', 'blog', 'price', 'faq', 'contacts', 'sitemap'.
+ * @param string $key Key: 'home', 'portfolio', 'blog', 'price', 'faq', 'contacts'.
  * @return string
  */
 function greendiz_get_url( string $key ): string {
@@ -290,13 +290,6 @@ function greendiz_get_url( string $key ): string {
 		case 'contacts':
 			$id = greendiz_get_page_id_by_template( 'page-contact.php' );
 			return $id ? (string) get_permalink( $id ) : home_url( '/contacts/' );
-
-		case 'sitemap':
-			$page = get_page_by_path( 'karta-sajta' );
-			if ( ! $page ) {
-				$page = get_page_by_path( 'sitemap' );
-			}
-			return $page ? (string) get_permalink( $page ) : home_url( '/sitemap_index.xml' );
 
 		default:
 			return home_url( '/' );
@@ -377,33 +370,50 @@ function greendiz_wrap_prose_tables( string $html ): string {
  * @return array{content: string, toc: array<int, array{id: string, title: string}>}
  */
 function greendiz_extract_article_toc( string $html ): array {
-	$toc   = array();
-	$index = 0;
+	$toc      = array();
+	$index    = 0;
+	$used     = array( 'article-faq' => true, 'article-faq-title' => true );
+	$reserved = $used;
 
+	// A hand-written anchor further down the page must win over a generated ID.
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag() ) {
+		$id = $tags->get_attribute( 'id' );
+		if ( is_string( $id ) && '' !== $id ) {
+			$reserved[ $id ] = true;
+			if ( 'H2' !== $tags->get_tag() ) {
+				$used[ $id ] = true;
+			}
+		}
+	}
+
+	// WP 6.4 has no text-token API. Match heading content, parse attributes via core.
 	$updated = preg_replace_callback(
-		'/<h2([^>]*)>(.*?)<\/h2>/is',
-		static function ( array $matches ) use ( &$toc, &$index ): string {
-			$attrs = $matches[1];
-			$inner = $matches[2];
-			$title = trim( wp_strip_all_tags( html_entity_decode( $inner, ENT_QUOTES, 'UTF-8' ) ) );
-			if ( '' === $title ) {
+		'~(?:<!--.*?-->|<(script|style|textarea)\b[^>]*>.*?</\1\s*>)(*SKIP)(*F)|<h2\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>(.*?)</h2\s*>~is',
+		static function ( array $matches ) use ( &$toc, &$index, &$used, &$reserved ): string {
+			$title = trim( html_entity_decode( wp_strip_all_tags( $matches[2] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			$tag   = new WP_HTML_Tag_Processor( $matches[0] );
+			if ( ! preg_match( '/\S/u', $title ) || ! $tag->next_tag( 'H2' ) ) {
 				return $matches[0];
 			}
 
 			++$index;
-			if ( preg_match( '/\bid=["\']([^"\']+)["\']/i', $attrs, $id_match ) ) {
-				$id = sanitize_html_class( $id_match[1] );
-			} else {
-				$id    = 'section-' . $index;
-				$attrs = rtrim( $attrs ) . ' id="' . esc_attr( $id ) . '"';
+			$id = $tag->get_attribute( 'id' );
+			if ( ! is_string( $id ) || '' === $id || preg_match( '/\s/', $id ) || isset( $used[ $id ] ) ) {
+				$id     = 'section-' . $index;
+				$suffix = 2;
+				while ( isset( $reserved[ $id ] ) ) {
+					$id = 'section-' . $index . '-' . $suffix++;
+				}
+				$tag->set_attribute( 'id', $id );
 			}
-
-			$toc[] = array(
+			$used[ $id ]     = true;
+			$reserved[ $id ] = true;
+			$toc[]           = array(
 				'id'    => $id,
 				'title' => $title,
 			);
-
-			return '<h2' . $attrs . '>' . $inner . '</h2>';
+			return $tag->get_updated_html();
 		},
 		$html
 	);
@@ -530,6 +540,34 @@ function greendiz_collect_case_reviews( array $case_ids ): array {
 }
 
 /**
+ * Filter after choosing the source, so clearing an answer cannot revive a legacy row.
+ * A media-only answer is useful in the page even without plain text for JSON-LD.
+ */
+function greendiz_complete_faq_items( array $items ): array {
+	return array_values( array_filter( $items, static function ( array $item ): bool {
+		$question = html_entity_decode( $item['question'], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		if ( ! preg_match( '/[^\s\p{Cf}]/u', $question ) ) {
+			return false;
+		}
+		$text = html_entity_decode( wp_strip_all_tags( $item['answer'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		if ( preg_match( '/[^\s\p{Cf}]/u', $text ) ) {
+			return true;
+		}
+		if ( ! str_contains( $item['answer'], '<' ) ) {
+			return false;
+		}
+		$tags = new WP_HTML_Tag_Processor( wp_kses_post( $item['answer'] ) );
+		while ( $tags->next_tag() ) {
+			if ( in_array( $tags->get_tag(), array( 'IMG', 'VIDEO', 'AUDIO', 'SOURCE' ), true )
+				&& trim( (string) $tags->get_attribute( 'src' ) ) !== '' ) {
+				return true;
+			}
+		}
+		return false;
+	} ) );
+}
+
+/**
  * Retrieve normalized FAQ sections for a FAQ page (`page-faq.php`).
  * Reads original `faq` nested repeater (`vopros` + `faq_list` -> `vopros` / `otvet`) first,
  * falling back to `faq_sections`.
@@ -644,7 +682,13 @@ function greendiz_get_faq_sections( int $page_id ): array {
 		}
 	}
 
-	return $sections;
+	foreach ( $sections as $index => $section ) {
+		$sections[ $index ]['items'] = greendiz_complete_faq_items( $section['items'] );
+		if ( ! $sections[ $index ]['items'] ) {
+			unset( $sections[ $index ] );
+		}
+	}
+	return array_values( $sections );
 }
 
 /**
@@ -703,7 +747,32 @@ function greendiz_get_front_faq( int $front_id ): array {
 		}
 	}
 
-	return $items;
+	if ( empty( $items ) ) {
+		$items = array(
+			array(
+				'question' => 'С чего начать работу над сайтом?',
+				'answer'   => '<p>Расскажите, чем вы занимаетесь, кто придёт на сайт и что человек должен на нём сделать. Например, выбрать букет и оформить подписку. Этого хватит для первого разговора.</p>',
+			),
+			array(
+				'question' => 'От чего зависят стоимость и сроки?',
+				'answer'   => '<p>От количества разных страниц, готовности материалов и функций сайта. Например, для записи на занятие можно оставить ссылку на календарь или сделать выбор времени и оплату прямо на сайте. Оценю оба варианта, если вы ещё выбираете.</p>',
+			),
+			array(
+				'question' => 'Можно начать без текстов и фотографий?',
+				'answer'   => '<p>Да. Для прототипа подойдут черновики и примеры. Когда определим структуру страниц, я составлю список нужных текстов и подскажу, какие фотографии подготовить.</p>',
+			),
+			array(
+				'question' => 'Что делать, если сайт уже есть?',
+				'answer'   => '<p>Пришлите ссылку и опишите, что хотите изменить. Посмотрим, где посетители сталкиваются с трудностями. Иногда достаточно упростить меню или переработать одну страницу.</p>',
+			),
+			array(
+				'question' => 'Как самостоятельно обновлять сайт?',
+				'answer'   => '<p>Заранее обсудим, что вы хотите менять сами. Для цен, статей или новых проектов я настрою редактирование и покажу, как публиковать изменения.</p>',
+			),
+		);
+	}
+
+	return greendiz_complete_faq_items( $items );
 }
 
 /**
@@ -879,7 +948,7 @@ function greendiz_get_construktor_parts( int $post_id ): array {
 
 	return array(
 		'html' => implode( "\n", $html_parts ),
-		'faq'  => $faq_items,
+		'faq'  => greendiz_complete_faq_items( $faq_items ),
 	);
 }
 
@@ -947,17 +1016,8 @@ function greendiz_get_repeater_rows( string $field_name, int $post_id, array $su
  * @return array<int, array{question: string, answer: string}>
  */
 function greendiz_get_price_faq( int $page_id ): array {
-	$rows  = greendiz_get_repeater_rows( 'price_faq', $page_id, array( 'question', 'answer' ) );
-	$items = array();
-	foreach ( $rows as $row ) {
-		if ( '' !== $row['question'] && '' !== $row['answer'] ) {
-			$items[] = array(
-				'question' => $row['question'],
-				'answer'   => $row['answer'],
-			);
-		}
-	}
-	return $items;
+	$rows = greendiz_get_repeater_rows( 'price_faq', $page_id, array( 'question', 'answer' ) );
+	return greendiz_complete_faq_items( $rows );
 }
 
 

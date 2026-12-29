@@ -28,7 +28,6 @@ $intro_lines = static function ( string $text ): string {
 	return trim( wp_strip_all_tags( preg_replace( '~<br\s*/?>\s*~i', "\n", $text ) ) );
 };
 $vdoh_url     = greendiz_get_case_url_by_slug( 'vdoh' );
-$portrait_url = $img_uri . '/portrait.webp';
 
 // Selected projects lead the grid. Keep an intentionally empty selection empty.
 $project_ids    = greendiz_home_project_ids();
@@ -99,30 +98,6 @@ $reviews = greendiz_collect_case_reviews( $reviews_case_ids );
 
 // 4. Front-page FAQ (original `faq` -> `front_faq` -> FAQ page -> built-in defaults).
 $front_faq = greendiz_get_front_faq( $front_id );
-if ( empty( $front_faq ) ) {
-	$front_faq = array(
-		array(
-			'question' => 'С чего начать работу над сайтом?',
-			'answer'   => '<p>Расскажите, чем вы занимаетесь, кто придёт на сайт и что человек должен на нём сделать. Например, выбрать букет и оформить подписку. Этого хватит для первого разговора.</p>',
-		),
-		array(
-			'question' => 'От чего зависят стоимость и сроки?',
-			'answer'   => '<p>От количества разных страниц, готовности материалов и функций сайта. Например, для записи на занятие можно оставить ссылку на календарь или сделать выбор времени и оплату прямо на сайте. Оценю оба варианта, если вы ещё выбираете.</p>',
-		),
-		array(
-			'question' => 'Можно начать без текстов и фотографий?',
-			'answer'   => '<p>Да. Для прототипа подойдут черновики и примеры. Когда определим структуру страниц, я составлю список нужных текстов и подскажу, какие фотографии подготовить.</p>',
-		),
-		array(
-			'question' => 'Что делать, если сайт уже есть?',
-			'answer'   => '<p>Пришлите ссылку и опишите, что хотите изменить. Посмотрим, где посетители сталкиваются с трудностями. Иногда достаточно упростить меню или переработать одну страницу.</p>',
-		),
-		array(
-			'question' => 'Как самостоятельно обновлять сайт?',
-			'answer'   => '<p>Заранее обсудим, что вы хотите менять сами. Для цен, статей или новых проектов я настрою редактирование и покажу, как публиковать изменения.</p>',
-		),
-	);
-}
 
 // 5. Featured articles (`featured_articles` -> original `poleznye_stati` -> latest 6 posts).
 $featured_article_ids = greendiz_field( 'featured_articles', $front_id, array() );
@@ -163,7 +138,9 @@ if ( empty( $featured_article_ids ) ) {
      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 979" aria-hidden="true" class="gd-back">
       <path fill="#161515" d="M681 554Q702 473 803 460C903 446 936 548 859 617L850 700Z"/>
      </svg>
-     <img src="<?php echo esc_url( $portrait_url ); ?>" width="976" height="979" alt="<?php echo esc_attr( $hero_heading ); ?>" fetchpriority="high">
+     <img src="<?php echo esc_url( $img_uri . '/portrait-640.webp' ); ?>"
+          srcset="<?php echo esc_url( $img_uri . '/portrait-360.webp' ); ?> 360w, <?php echo esc_url( $img_uri . '/portrait-640.webp' ); ?> 640w, <?php echo esc_url( $img_uri . '/portrait-976.webp' ); ?> 976w"
+          sizes="(max-width: 800px) min(75vw, 452px), min(43vw, 750px)" width="976" height="979" alt="<?php echo esc_attr( $hero_heading ); ?>" fetchpriority="high">
      <a class="cat" href="<?php echo esc_url( $vdoh_url ); ?>" aria-label="Кот из кейса «Вдох». Открыть проект">
       <span class="cat-speech" aria-hidden="true">
        <span>Там можно<br>посмотреть кейс</span>
@@ -207,7 +184,7 @@ if ( empty( $featured_article_ids ) ) {
      </a>
     </div>
    </div>
-   <a class="cat-note" href="<?php echo esc_url( $vdoh_url ); ?>" aria-label="Открыть кейс «Вдох»">
+   <a class="cat-note" href="<?php echo esc_url( $vdoh_url ); ?>" aria-label="Кот из кейса «Вдох». Открыть проект">
     <span>кот из кейса</span> <u>«Вдох»</u>
     <svg viewBox="0 0 300 160" fill="none" aria-hidden="true">
      <path d="M282 5C310 57 219 113 204 77C191 44 247 17 244 57C240 110 137 179 7 143M24 137L7 143L21 155" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -252,7 +229,7 @@ if ( empty( $featured_article_ids ) ) {
       <summary><?php echo esc_html( $s_title ); ?></summary>
       <div class="disclosure-body">
        <p><?php echo esc_html( $s_desc ); ?></p>
-       <a href="<?php echo $s_href; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped via greendiz_safe_url/esc_url. ?>"><?php echo esc_html( $s_cta ); ?></a>
+       <a<?php echo '' === $s_url || $s_href === esc_url( $contacts_url ) ? ' data-project-contact' : ''; ?> href="<?php echo $s_href; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped via greendiz_safe_url/esc_url. ?>"><?php echo esc_html( $s_cta ); ?></a>
       </div>
      </details>
     <?php endforeach; ?>
@@ -308,12 +285,11 @@ if ( empty( $featured_article_ids ) ) {
    </div>
 
    <?php if ( ! empty( $reviews ) ) : ?>
-    <section id="reviews" aria-label="Отзывы клиентов" aria-roledescription="карусель" tabindex="-1">
+    <section id="reviews" aria-label="Отзывы клиентов" tabindex="-1">
      <div class="review-stack">
       <div class="review-cards" id="review-cards">
-       <?php foreach ( $reviews as $idx => $rev ) : ?>
-        <?php $pos = $idx < 3 ? (string) $idx : 'rest'; ?>
-        <figure class="review-card" data-pos="<?php echo esc_attr( $pos ); ?>"<?php echo $idx > 0 ? ' inert' : ''; ?>>
+       <?php foreach ( $reviews as $rev ) : ?>
+        <figure class="review-card">
          <blockquote><?php echo esc_html( $rev['text'] ); ?></blockquote>
          <figcaption>
           <?php if ( '' !== $rev['photo_url'] ) : ?>
@@ -336,7 +312,7 @@ if ( empty( $featured_article_ids ) ) {
        <?php endforeach; ?>
       </div>
       <?php if ( count( $reviews ) > 1 ) : ?>
-       <div class="review-controls">
+       <div class="review-controls" hidden>
         <span class="review-counter" aria-live="polite">1 / <?php echo esc_html( (string) count( $reviews ) ); ?></span>
         <div class="review-nav">
          <button type="button" class="circle prev" aria-controls="review-cards" aria-label="Предыдущий отзыв"><svg aria-hidden="true"><use href="#chevron"/></svg></button>

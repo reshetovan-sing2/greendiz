@@ -16,7 +16,6 @@ $portfolio_url = greendiz_get_url( 'portfolio' );
 $blog_url      = greendiz_get_url( 'blog' );
 $faq_url       = greendiz_get_url( 'faq' );
 $contacts_url  = greendiz_get_url( 'contacts' );
-$sitemap_url   = greendiz_get_url( 'sitemap' );
 
 $footer_classes = array();
 if ( ! $is_front ) {
@@ -56,7 +55,6 @@ $current_year  = (string) gmdate( 'Y' );
    <a href="<?php echo esc_url( $portfolio_url ); ?>"<?php echo ( is_post_type_archive( 'portfolio' ) || is_singular( 'portfolio' ) ) ? ' aria-current="page"' : ''; ?>>Портфолио</a>
    <a href="<?php echo esc_url( $faq_url ); ?>"<?php echo is_page_template( 'page-faq.php' ) ? ' aria-current="page"' : ''; ?>>FAQ</a>
    <a href="<?php echo esc_url( $blog_url ); ?>"<?php echo ( is_home() || is_singular( 'post' ) || is_category() || is_tag() ) ? ' aria-current="page"' : ''; ?>>Статьи</a>
-   <a href="<?php echo esc_url( $sitemap_url ); ?>">Карта сайта</a>
    <a href="<?php echo esc_url( $contacts_url ); ?>"<?php echo $is_contacts ? ' aria-current="page"' : ''; ?>>Контакты</a>
   </nav>
 
@@ -79,7 +77,7 @@ $current_year  = (string) gmdate( 'Y' );
 </footer>
 
 <?php $prompts = greendiz_contact_prompts( greendiz_get_page_id_by_template( 'page-contact.php' ) ); ?>
-<dialog id="project-contact" aria-labelledby="project-contact-title" data-contact-url="<?php echo esc_url( $contacts_url ); ?>">
+<dialog id="project-contact" aria-labelledby="project-contact-title">
  <div class="project-contact-body">
   <button type="button" class="circle" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
   <h2 id="project-contact-title">Обсудить проект</h2>

@@ -122,17 +122,17 @@ function greendiz_enqueue_assets(): void {
 add_action( 'wp_enqueue_scripts', 'greendiz_enqueue_assets' );
 
 /**
- * Preload local Inter font files for fast First Contentful Paint and zero CLS.
+ * Preload local Inter font files used above the fold.
  */
 function greendiz_preload_fonts(): void {
 	$fonts = array(
-		'inter-regular.woff',
-		'inter-bold.woff',
+		'inter-regular.woff2',
+		'inter-bold.woff2',
 	);
 	foreach ( $fonts as $font ) {
 		if ( file_exists( GREENDIZ_DIR . '/assets/fonts/' . $font ) ) {
 			printf(
-				'<link rel="preload" href="%s" as="font" type="font/woff" crossorigin>' . "\n",
+				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 				esc_url( GREENDIZ_URI . '/assets/fonts/' . $font )
 			);
 		}

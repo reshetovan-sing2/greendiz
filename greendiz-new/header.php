@@ -16,7 +16,6 @@ $price_url       = greendiz_get_url( 'price' );
 $blog_url        = greendiz_get_url( 'blog' );
 $faq_url         = greendiz_get_url( 'faq' );
 $contacts_url    = greendiz_get_url( 'contacts' );
-$sitemap_url     = greendiz_get_url( 'sitemap' );
 $header_class    = $is_front ? 'wrap' : 'wrap header-inner';
 $extra_body_cls  = $is_404 ? array( 'page-404-body' ) : array();
 $services_anchor = $is_front ? '#services' : $home_url . '#services';
@@ -55,10 +54,27 @@ $reviews_anchor  = $is_front ? '#reviews' : $home_url . '#reviews';
 <?php if ( is_page_template( 'page-contact.php' ) ) : ?>
  <a class="contact-link" href="<?php echo esc_url( $portfolio_url ); ?>">Портфолио</a>
 <?php else : ?>
- <a class="contact-link<?php echo $is_front ? '' : ' contact-cta'; ?>" href="<?php echo esc_url( $is_front ? '#contacts' : $contacts_url ); ?>">Обсудить проект</a>
+ <a data-project-contact class="contact-link<?php echo $is_front ? '' : ' contact-cta'; ?>" href="<?php echo esc_url( $is_front ? '#contacts' : $contacts_url ); ?>">Обсудить проект</a>
 <?php endif; ?>
  <div class="menu-slot">
-  <button type="button" class="menu menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
+  <details class="menu-fallback">
+   <summary class="menu-toggle" aria-label="Меню"><i></i><i></i></summary>
+    <nav aria-label="Навигация">
+     <div class="menu-main">
+      <a href="<?php echo esc_url( $portfolio_url ); ?>"<?php echo ( is_post_type_archive( 'portfolio' ) || is_singular( 'portfolio' ) ) ? ' aria-current="page"' : ''; ?>><span>Проекты</span></a>
+      <a href="<?php echo esc_url( $services_anchor ); ?>"><span>Услуги</span></a>
+      <a href="<?php echo esc_url( $about_anchor ); ?>"><span>Обо мне</span></a>
+     </div>
+     <div class="menu-more">
+      <a href="<?php echo esc_url( $price_url ); ?>"<?php echo ( is_page_template( 'page-price.php' ) || is_page( 'price' ) ) ? ' aria-current="page"' : ''; ?>><span>Стоимость</span></a>
+      <a href="<?php echo esc_url( $reviews_anchor ); ?>"><span>Отзывы</span></a>
+      <a href="<?php echo esc_url( $faq_url ); ?>"<?php echo is_page_template( 'page-faq.php' ) ? ' aria-current="page"' : ''; ?>><span>FAQ</span></a>
+      <a href="<?php echo esc_url( $blog_url ); ?>"<?php echo ( is_home() || is_singular( 'post' ) || is_category() || is_tag() ) ? ' aria-current="page"' : ''; ?>><span>Статьи</span></a>
+      <a href="<?php echo esc_url( $contacts_url ); ?>"<?php echo is_page_template( 'page-contact.php' ) ? ' aria-current="page"' : ''; ?>><span>Контакты</span></a>
+     </div>
+    </nav>
+  </details>
+  <button type="button" hidden class="menu menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
  </div>
 </header>
 
@@ -71,21 +87,6 @@ $reviews_anchor  = $is_front ? '#reviews' : $home_url . '#reviews';
    <?php endif; ?>
    <button type="button" class="menu-dismiss menu-toggle" aria-label="Закрыть меню" autofocus><i></i><i></i></button>
   </div>
-  <nav aria-label="Навигация">
-   <div class="menu-main">
-    <a href="<?php echo esc_url( $portfolio_url ); ?>"<?php echo ( is_post_type_archive( 'portfolio' ) || is_singular( 'portfolio' ) ) ? ' aria-current="page"' : ''; ?>><span>Проекты</span></a>
-    <a href="<?php echo esc_url( $services_anchor ); ?>"><span>Услуги</span></a>
-    <a href="<?php echo esc_url( $about_anchor ); ?>"><span>Обо мне</span></a>
-   </div>
-   <div class="menu-more">
-    <a href="<?php echo esc_url( $price_url ); ?>"<?php echo ( is_page_template( 'page-price.php' ) || is_page( 'price' ) ) ? ' aria-current="page"' : ''; ?>><span>Стоимость</span></a>
-    <a href="<?php echo esc_url( $reviews_anchor ); ?>"><span>Отзывы</span></a>
-    <a href="<?php echo esc_url( $faq_url ); ?>"<?php echo is_page_template( 'page-faq.php' ) ? ' aria-current="page"' : ''; ?>><span>FAQ</span></a>
-    <a href="<?php echo esc_url( $blog_url ); ?>"<?php echo ( is_home() || is_singular( 'post' ) || is_category() || is_tag() ) ? ' aria-current="page"' : ''; ?>><span>Статьи</span></a>
-    <a href="<?php echo esc_url( $sitemap_url ); ?>"><span>Карта сайта</span></a>
-    <a href="<?php echo esc_url( $contacts_url ); ?>"<?php echo is_page_template( 'page-contact.php' ) ? ' aria-current="page"' : ''; ?>><span>Контакты</span></a>
-   </div>
-  </nav>
   <div class="menu-foot">
    <span><?php echo esc_html( $settings['person_name'] ); ?> · дизайн и веб-разработка</span>
    <div>

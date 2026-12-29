@@ -23,6 +23,6 @@ $cta_url     = '' !== $custom_url ? $custom_url : greendiz_get_url( 'contacts' )
   <p><?php echo esc_html( $text ); ?></p>
  </div>
  <div class="article-cta-actions">
-  <a class="pill" href="<?php echo esc_url( $cta_url ); ?>"><?php echo esc_html( $button_text ); ?><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  <a class="pill"<?php echo '' === $custom_url ? ' data-project-contact' : ''; ?> href="<?php echo esc_url( $cta_url ); ?>"><?php echo esc_html( $button_text ); ?><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
  </div>
 </section>

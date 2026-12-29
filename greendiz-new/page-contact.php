@@ -109,7 +109,7 @@ $tg_sub = '' !== $settings['telegram_handle']
       <span class="channel-sub">Для брифов, файлов и документов</span>
      </div>
      <div class="channel-actions">
-      <button type="button" class="copy-chip" id="copy-email" data-copy-email="<?php echo esc_attr( $settings['email'] ); ?>">Скопировать</button>
+      <button type="button" class="copy-chip" hidden id="copy-email" data-copy-email="<?php echo esc_attr( $settings['email'] ); ?>">Скопировать</button>
      </div>
     </div>
    <?php endif; ?>
@@ -118,7 +118,7 @@ $tg_sub = '' !== $settings['telegram_handle']
   <aside class="contact-info-card" aria-label="О работе и первом сообщении">
    <div class="contact-author-top">
     <span class="contact-author-avatar">
-     <img src="<?php echo esc_url( greendiz_get_author_photo_url() ); ?>" width="74" height="74" alt="<?php echo esc_attr( $settings['person_name'] ); ?>" loading="lazy" decoding="async">
+     <img src="<?php echo esc_url( GREENDIZ_URI . '/assets/images/portrait-192.webp' ); ?>" width="74" height="74" alt="<?php echo esc_attr( $settings['person_name'] ); ?>" loading="lazy" decoding="async">
     </span>
     <div class="contact-author-meta">
      <strong><?php echo esc_html( $settings['person_name'] ); ?></strong>
