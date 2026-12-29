@@ -12,6 +12,39 @@
 
 defined( 'ABSPATH' ) || exit;
 
+function greendiz_redirect_portfolio_category(): void {
+	if ( is_feed() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+		return;
+	}
+
+	if ( ! is_tax( 'portfolio_category' ) ) {
+		// WordPress clears the taxonomy flag for out-of-range archive pages.
+		if ( ! is_404() || (int) get_query_var( 'paged' ) < 2 ) {
+			return;
+		}
+		$slug = get_query_var( 'portfolio_category' );
+		if ( ! is_string( $slug ) || '' === $slug || ! get_term_by( 'slug', $slug, 'portfolio_category' ) ) {
+			return;
+		}
+	}
+
+	if ( wp_safe_redirect( greendiz_get_url( 'portfolio' ), 301 ) ) {
+		exit;
+	}
+}
+add_action( 'template_redirect', 'greendiz_redirect_portfolio_category', 1 );
+
+add_filter( 'wp_sitemaps_taxonomies', static function ( array $taxonomies ): array {
+	unset( $taxonomies['portfolio_category'] );
+	return $taxonomies;
+} );
+
+function greendiz_exclude_portfolio_category_sitemap( $excluded, $taxonomy ): bool {
+	return 'portfolio_category' === $taxonomy || $excluded;
+}
+add_filter( 'rank_math/sitemap/exclude_taxonomy', 'greendiz_exclude_portfolio_category_sitemap', 10, 2 );
+add_filter( 'wpseo_sitemap_exclude_taxonomy', 'greendiz_exclude_portfolio_category_sitemap', 10, 2 );
+
 /**
  * Detect whether Yoast SEO or Rank Math SEO is currently active.
  */
