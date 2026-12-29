@@ -59,7 +59,7 @@ $image = static function ( string $path, string $alt, int $width, int $height, s
    </span>
    <span class="berry-action"><span>Вставить карту</span><span>Вернуть карту</span></span>
   </button>
-  <div class="berry-report" data-label="Отчёт" data-caption="Букет стал девятой продажей за день. Владелец магазина видит выручку 19 700 ₽ и может открыть состав заказа № 009." hidden>
+  <div class="berry-report" data-label="Отчёт" data-caption="В отчёте видны выручка, число продаж и средний чек за смену. Открыв операцию, можно проверить статус оплаты и состав заказа." hidden>
    <?php $image( 'cases/payberry/sales', 'Отчёт магазина за день с девятью продажами', 1958, 1365 ); ?>
    <?php $image( 'cases/payberry/opened-small', 'Оплаченный заказ № 009 с букетом, упаковкой и доставкой', 848, 1421 ); ?>
   </div>

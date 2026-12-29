@@ -36,9 +36,9 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
     <h2 id="pb-web">Терминал<br> на сайте<span>.</span></h2>
     <p>Продавец может оценить, подойдёт ли терминал его курьерам, ещё до&nbsp;встречи с&nbsp;менеджером. Для этого я вынесла на&nbsp;первый экран пробную оплату, а&nbsp;следом показала, когда понадобится телефон и&nbsp;как отправить покупателю чек.</p>
    </div>
-   <div class="pb-web" data-pb-gallery="Лендинг">
-    <a href="<?php echo esc_url( $pb_base . 'intro.webp' ); ?>"><img src="<?php echo esc_url( $pb_base . 'intro.webp' ); ?>" width="1440" height="810" loading="lazy" alt="Первый экран лендинга на компьютере"></a>
-    <a href="<?php echo esc_url( $pb_base . 'sign.webp' ); ?>"><img src="<?php echo esc_url( $pb_base . 'sign.webp' ); ?>" width="414" height="724" loading="lazy" alt="Мобильная версия лендинга. Как покупатель подтверждает оплату"></a>
+   <div class="pb-web">
+    <img src="<?php echo esc_url( $pb_base . 'intro.webp' ); ?>" width="1440" height="810" loading="lazy" alt="Первый экран лендинга на компьютере">
+    <img src="<?php echo esc_url( $pb_base . 'sign.webp' ); ?>" width="414" height="724" loading="lazy" alt="Мобильная версия лендинга. Как покупатель подтверждает оплату">
    </div>
   </section>
 
@@ -55,10 +55,10 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
      </div>
      <p class="pb-hint" aria-live="polite">Продавец видит состав заказа и&nbsp;может добавить упаковку или доставку. Итоговая сумма всегда рядом с&nbsp;кнопкой оплаты.</p>
     </div>
-    <div class="pb-phones" data-pb-gallery="Приложение">
-     <a href="<?php echo esc_url( $pb_base . 'phone0.webp' ); ?>"><img loading="lazy" width="336" height="670" src="<?php echo esc_url( $pb_base . 'phone0.webp' ); ?>" alt="Заказ № 009 на 1 250 ₽"></a>
-     <a href="<?php echo esc_url( $pb_base . 'phone1.webp' ); ?>"><img loading="lazy" width="336" height="670" src="<?php echo esc_url( $pb_base . 'phone1.webp' ); ?>" alt="Подпись покупателя на экране телефона"></a>
-     <a href="<?php echo esc_url( $pb_base . 'phone2.webp' ); ?>"><img loading="lazy" width="336" height="670" src="<?php echo esc_url( $pb_base . 'phone2.webp' ); ?>" alt="Выбор способа отправки чека"></a>
+    <div class="pb-phones">
+     <img loading="lazy" width="336" height="670" src="<?php echo esc_url( $pb_base . 'phone0.webp' ); ?>" alt="Заказ № 009 на 1 250 ₽">
+     <img loading="lazy" width="336" height="670" src="<?php echo esc_url( $pb_base . 'phone1.webp' ); ?>" alt="Подпись покупателя на экране телефона">
+     <img loading="lazy" width="336" height="670" src="<?php echo esc_url( $pb_base . 'phone2.webp' ); ?>" alt="Выбор способа отправки чека">
     </div>
    </div>
   </section>
@@ -77,10 +77,10 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
      </div>
      <div aria-live="polite" aria-atomic="true"><strong>19 700 ₽</strong><span>Выручка за смену · 9 продаж</span></div>
     </div>
-    <div class="pb-reports" data-pb-gallery="Личный кабинет">
-     <a href="<?php echo esc_url( $pb_base . 'prior.webp' ); ?>"><picture><source media="(max-width: 640px)" srcset="<?php echo esc_url( $pb_base . 'prior-small.webp' ); ?>" width="370" height="620"><img width="940" height="655" loading="lazy" src="<?php echo esc_url( $pb_base . 'prior.webp' ); ?>" alt="До оплаты букета, 8 продаж на 18 450 ₽"></picture></a>
-     <a href="<?php echo esc_url( $pb_base . 'sales.webp' ); ?>"><picture><source media="(max-width: 640px)" srcset="<?php echo esc_url( $pb_base . 'sales-small.webp' ); ?>" width="370" height="620"><img width="940" height="655" loading="lazy" src="<?php echo esc_url( $pb_base . 'sales.webp' ); ?>" alt="После оплаты, 9 продаж на 19 700 ₽"></picture></a>
-     <a href="<?php echo esc_url( $pb_base . 'opened.webp' ); ?>"><picture><source media="(max-width: 640px)" srcset="<?php echo esc_url( $pb_base . 'opened-small.webp' ); ?>" width="370" height="620"><img width="940" height="655" loading="lazy" src="<?php echo esc_url( $pb_base . 'opened.webp' ); ?>" alt="Оплаченный заказ № 009, состав и сумма"></picture></a>
+    <div class="pb-reports">
+     <picture><source media="(max-width: 640px)" srcset="<?php echo esc_url( $pb_base . 'prior-small.webp' ); ?>" width="370" height="620"><img width="940" height="655" loading="lazy" src="<?php echo esc_url( $pb_base . 'prior.webp' ); ?>" alt="До оплаты букета, 8 продаж на 18 450 ₽"></picture>
+     <picture><source media="(max-width: 640px)" srcset="<?php echo esc_url( $pb_base . 'sales-small.webp' ); ?>" width="370" height="620"><img width="940" height="655" loading="lazy" src="<?php echo esc_url( $pb_base . 'sales.webp' ); ?>" alt="После оплаты, 9 продаж на 19 700 ₽"></picture>
+     <picture><source media="(max-width: 640px)" srcset="<?php echo esc_url( $pb_base . 'opened-small.webp' ); ?>" width="370" height="620"><img width="940" height="655" loading="lazy" src="<?php echo esc_url( $pb_base . 'opened.webp' ); ?>" alt="Оплаченный заказ № 009, состав и сумма"></picture>
     </div>
    </div>
   </section>
@@ -90,11 +90,11 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
     <h2 id="pb-talk">Презентация<br> для переговоров<span>.</span></h2>
     <p>Для команды продаж я подготовила короткую презентацию. На&nbsp;четырёх слайдах видно, какое оборудование нужно курьеру, что делает покупатель и&nbsp;как владелец магазина проверяет выручку. После встречи менеджер может отправить эти слайды клиенту для обсуждения с&nbsp;коллегами.</p>
    </div>
-   <div class="pb-deck" data-pb-gallery="Презентация">
-    <a href="<?php echo esc_url( $pb_base . 'slide1.webp' ); ?>"><img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide1.webp' ); ?>" alt="Оплата картой на выезде"></a>
-    <a href="<?php echo esc_url( $pb_base . 'slide2.webp' ); ?>"><img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide2.webp' ); ?>" alt="Как проходит платёж"></a>
-    <a href="<?php echo esc_url( $pb_base . 'slide3.webp' ); ?>"><img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide3.webp' ); ?>" alt="Заказ в приложении"></a>
-    <a href="<?php echo esc_url( $pb_base . 'slide4.webp' ); ?>"><img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide4.webp' ); ?>" alt="Продажи за день"></a>
+   <div class="pb-deck">
+    <img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide1.webp' ); ?>" alt="Оплата картой на выезде">
+    <img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide2.webp' ); ?>" alt="Как проходит платёж">
+    <img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide3.webp' ); ?>" alt="Заказ в приложении">
+    <img loading="lazy" width="1440" height="810" src="<?php echo esc_url( $pb_base . 'slide4.webp' ); ?>" alt="Продажи за день">
    </div>
   </section>
   <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
@@ -104,10 +104,5 @@ $pb_base = GREENDIZ_URI . '/assets/images/cases/payberry/';
    <a class="pill" href="#contacts">Обсудить задачу <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </article>
  </div>
- <dialog class="pb-viewer" aria-label="Просмотр макетов">
-  <form method="dialog"><button type="submit" aria-label="Закрыть" autofocus>×</button></form>
-  <img alt="">
-  <div><button type="button" aria-label="Предыдущий макет">←</button><span aria-live="polite"></span><button type="button" aria-label="Следующий макет">→</button></div>
- </dialog>
  <?php get_template_part( 'template-parts/case-more' ); ?>
 </main>
