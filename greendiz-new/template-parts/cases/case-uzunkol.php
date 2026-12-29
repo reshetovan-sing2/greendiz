@@ -16,7 +16,9 @@ $uz_images = GREENDIZ_URI . '/assets/images/cases/uzunkol/';
 </div>
 <div class="uz-stage">
 <div class="uz-postcard">
-<img src="<?php echo esc_url( $uz_images . 'desktop.webp' ); ?>" width="1200" height="760" alt="Главная Узункола с тремя разделами для гостей"></div>
+<img fetchpriority="high" src="<?php echo esc_url( $uz_images . 'desktop.webp' ); ?>"
+ srcset="<?php echo esc_url( GREENDIZ_URI . '/assets/images/cards/uzunkol-640.webp' ); ?> 640w, <?php echo esc_url( GREENDIZ_URI . '/assets/images/previews/alpuzunkol-desktop.webp' ); ?> 1200w"
+ sizes="(max-width: 760px) 76vw, min(44vw, 780px)" width="1200" height="760" alt="Главная Узункола с тремя разделами для гостей"></div>
 <img class="uz-mobile" src="<?php echo esc_url( $uz_images . 'mobile.webp' ); ?>" width="760" height="1377" alt="Мобильная версия сайта">
 </div></div>
 <dl class="uz-summary">

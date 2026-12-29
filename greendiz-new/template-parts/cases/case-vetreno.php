@@ -22,7 +22,9 @@ $review = greendiz_get_case_review( $case_id );
 <div><strong>14+</strong>вариантов проживания</div></div>
 <div class="links"><a href="#vt-story">О проекте ↓</a><a href="https://vetrenocamp.ru/">Открыть сайт ↗</a></div></div>
 <div class="vt-stage">
-<img decoding="async" fetchpriority="high" src="<?php echo esc_url( $vt_images . '/vetreno-booking.webp' ); ?>" alt="Главная с формой подбора номеров">
+<img decoding="async" fetchpriority="high" src="<?php echo esc_url( $vt_images . '/vetreno-booking.webp' ); ?>"
+ srcset="<?php echo esc_url( $vt_images . '/cards/vetreno-640.webp' ); ?> 640w, <?php echo esc_url( $vt_images . '/previews/vetreno-booking.webp' ); ?> 1200w"
+ sizes="(max-width: 740px) 78vw, min(46vw, 810px)" width="1200" height="760" alt="Главная с формой подбора номеров">
 <img decoding="async" src="<?php echo esc_url( $vt_images . '/vetreno-sphere.webp' ); ?>" alt="Мобильная карточка сферы"></div></div>
 <dl class="case-summary">
  <div>

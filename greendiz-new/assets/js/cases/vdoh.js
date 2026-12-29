@@ -44,6 +44,13 @@
 
   let elapsed=1.6,lastNow=0,raf=0,playing=!reducedMotion.matches;
 
+  let inView=!('IntersectionObserver' in window);
+  let pausedByUser=false;
+
+  function setText(node,text){
+   if(node.textContent!==text)node.textContent=text;
+  }
+
   function drawReel(){
    const cycle=elapsed%20;
    const dark=cycle>=10;
@@ -58,9 +65,9 @@
    catBody.setAttribute('transform',`translate(120 242) scale(${(1+0.1*level).toFixed(4)} ${(1+0.13*level).toFixed(4)}) translate(-120 -242)`);
    catCh.classList.toggle('sleepy',playing&&level>0.35);
    applyFlower(level,(elapsed*2.4)%360);
-   phaseEl.textContent=inhale?'Вдох носом':'Выдох ртом';
-   countEl.textContent=String(Math.max(1,Math.ceil(remain)));
-   hintEl.textContent=inhale?'живот наполняется':'живот сдувается';
+   setText(phaseEl,inhale?'Вдох носом':'Выдох ртом');
+   setText(countEl,String(Math.max(1,Math.ceil(remain))));
+   setText(hintEl,inhale?'живот наполняется':'живот сдувается');
   }
 
   function step(now){
@@ -74,9 +81,9 @@
   function syncReel(){
    if(reelToggle){
     reelToggle.setAttribute('aria-pressed',String(!playing));
-    reelToggle.textContent=playing?'Пауза':'Продолжить';
+    setText(reelToggle,playing?'Пауза':'Продолжить');
    }
-   if(playing){
+   if(playing&&inView&&!document.hidden){
     if(!raf){lastNow=0;raf=requestAnimationFrame(step);}
    }else{
     if(raf){cancelAnimationFrame(raf);raf=0;}
@@ -85,7 +92,22 @@
    }
   }
 
-  reelToggle?.addEventListener('click',()=>{playing=!playing;syncReel();});
+  reelToggle?.addEventListener('click',()=>{
+   playing=!playing;
+   pausedByUser=!playing;
+   syncReel();
+  });
+  reducedMotion.addEventListener('change',()=>{
+   playing=!pausedByUser&&!reducedMotion.matches;
+   syncReel();
+  });
+  document.addEventListener('visibilitychange',syncReel);
+  if('IntersectionObserver' in window){
+   new IntersectionObserver(entries=>{
+    inView=entries[entries.length-1].isIntersecting;
+    syncReel();
+   }).observe(heroReel);
+  }
   drawReel();
   syncReel();
  }

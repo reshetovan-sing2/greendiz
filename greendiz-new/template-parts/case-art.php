@@ -3,11 +3,16 @@
 defined( 'ABSPATH' ) || exit;
 
 $slug  = $args['slug'];
-$image = static function ( string $class, string $path, int $width, int $height ) use ( $args ): void {
+$image = static function ( string $class, string $path, int $width, int $height, string $small = '' ) use ( $args ): void {
 	printf(
-		'<img class="%s" src="%s" width="%d" height="%d" loading="%s" alt="" decoding="async" draggable="false">',
+		'<img class="%s" src="%s"%s width="%d" height="%d" loading="%s" alt="" decoding="async" draggable="false">',
 		esc_attr( $class ),
 		esc_url( GREENDIZ_URI . '/assets/images/' . $path ),
+		$small ? sprintf(
+			' srcset="%s 640w, %s 1200w" sizes="(max-width: 720px) 67vw, min(33vw, 580px)"',
+			esc_url( GREENDIZ_URI . '/assets/images/cards/' . $small ),
+			esc_url( GREENDIZ_URI . '/assets/images/' . $path )
+		) : '',
 		$width,
 		$height,
 		esc_attr( $args['loading'] )
@@ -35,11 +40,11 @@ $image = static function ( string $class, string $path, int $width, int $height 
   <?php $image( 'letter', 'yves-rocher-email-body.webp', 542, 1084 ); ?>
   <?php $image( 'card-phone notice', 'cards/privee.webp', 440, 885 ); ?>
  <?php elseif ( 'vetreno' === $slug ) : ?>
-  <?php $image( 'vt-booking', 'vetreno-booking.webp', 1200, 760 ); ?>
+  <?php $image( 'vt-booking', 'previews/vetreno-booking.webp', 1200, 760, 'vetreno-640.webp' ); ?>
   <?php $image( 'vt-lodge', 'cases/vetreno/autumn.webp', 480, 480 ); ?>
   <?php $image( 'vt-board', 'cases/vetreno/summer.webp', 480, 480 ); ?>
  <?php elseif ( 'alpuzunkol' === $slug ) : ?>
-  <?php $image( 'camp-desktop', 'cases/uzunkol/desktop.webp', 1200, 760 ); ?>
+  <?php $image( 'camp-desktop', 'previews/alpuzunkol-desktop.webp', 1200, 760, 'uzunkol-640.webp' ); ?>
   <?php $image( 'camp-mobile', 'cards/camp.webp', 480, 870 ); ?>
  <?php elseif ( 'paymo' === $slug ) : ?>
   <?php $image( 'pm-receipt', 'cases/paymo/receipt.webp', 596, 2000 ); ?>
@@ -72,10 +77,10 @@ $image = static function ( string $class, string $path, int $width, int $height 
   </span>
   <span class="rx-mobile"><?php $image( 'rx-home', 'cards/rx-phone.webp', 420, 845 ); ?></span>
  <?php elseif ( 'valuer' === $slug ) : ?>
-  <?php $image( 'valuer-steps', 'cases/valuer/img_1.webp', 567, 1159 ); ?>
-  <?php $image( 'valuer-data', 'cases/valuer/img_3.webp', 567, 1159 ); ?>
-  <?php $image( 'valuer-home', 'cases/valuer/img_0.webp', 567, 1159 ); ?>
-  <?php $image( 'valuer-menu', 'cases/valuer/img_2.webp', 567, 1159 ); ?>
+  <?php $image( 'valuer-steps', 'cards/valuer-1.webp', 440, 899 ); ?>
+  <?php $image( 'valuer-data', 'cards/valuer-3.webp', 440, 899 ); ?>
+  <?php $image( 'valuer-home', 'cards/valuer-0.webp', 440, 899 ); ?>
+  <?php $image( 'valuer-menu', 'cards/valuer-2.webp', 440, 899 ); ?>
  <?php elseif ( 'payberry' === $slug ) : ?>
   <?php $image( 'berry-order', 'cases/payberry/phone0.webp', 700, 1396 ); ?>
   <span class="terminal">
