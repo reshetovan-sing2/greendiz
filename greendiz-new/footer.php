@@ -123,13 +123,16 @@ $current_year  = (string) gmdate( 'Y' );
  data-ym-id="<?php echo esc_attr( $settings['yandex_metrika_id'] ); ?>"
  data-endpoint="<?php echo esc_url( rest_url( 'greendiz/v1/consent' ) ); ?>"
  data-version="<?php echo esc_attr( greendiz_consent_version() ); ?>" hidden>
- <p class="cookie-banner-text">Сайт использует cookie и Яндекс.Метрику</p>
- <p class="cookie-banner-links"><a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие</a> · <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика</a></p>
- <p id="cookie-notice" role="status" hidden></p>
- <div class="cookie-banner-actions">
-  <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Принять</button>
-  <button type="button" class="cookie-btn cookie-btn-decline" data-cookie-decline>Отказаться</button>
+ <div>
+  <p class="cookie-banner-text">Сайт использует cookie и Яндекс.Метрику</p>
+  <p class="cookie-banner-links">
+   <a href="<?php echo esc_url( $settings['analytics_consent_url'] ); ?>">Согласие</a> ·
+   <a href="<?php echo esc_url( $settings['privacy_policy_url'] ); ?>">Политика</a> ·
+   <button type="button" data-cookie-decline>Отказаться</button>
+  </p>
+  <p id="cookie-notice" role="status" hidden></p>
  </div>
+ <button type="button" class="cookie-btn cookie-btn-accept" data-cookie-accept>Принять</button>
 </aside>
 
 <?php wp_footer(); ?>

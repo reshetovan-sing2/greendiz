@@ -3177,20 +3177,15 @@ body.page-404-body{
  font-size:13.5px;
  color:#5e5950;
 }
-.cookie-banner-links a{
+.cookie-banner-links :is(a,button){
  color:var(--ink);
  text-decoration:underline;
  text-underline-offset:.22em;
  text-decoration-thickness:1px;
 }
-.cookie-banner-actions{
- display:flex;
- align-items:center;
- gap:8px;
- margin-top:14px;
-}
 .cookie-btn{
- flex:1;
+ width:100%;
+ margin-top:14px;
  min-height:40px;
  padding:.56em 1em;
  border-radius:999px;
@@ -3204,15 +3199,20 @@ body.page-404-body{
  background:var(--ink);
  color:var(--paper);
 }
-.cookie-btn-decline{
- border:1px solid rgba(22,22,21,.22);
- background:transparent;
- color:var(--ink);
+@media(min-width:761px){
+ .cookie-banner{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:24px;
+  width:fit-content;
+  max-width:calc(100vw - 56px);
+ }
+ .cookie-btn{margin-top:0;padding-inline:1.5em}
 }
 @media(hover:hover){
- .cookie-banner-links a:hover{color:var(--rust)}
+ .cookie-banner-links :is(a,button):hover{color:var(--rust)}
  .cookie-btn-accept:hover{background:var(--rust);color:#fff}
- .cookie-btn-decline:hover{background:#ece6da;border-color:rgba(22,22,21,.34)}
 }
 
 /* Pricing & Formats page (price.html / page-price.php) */
