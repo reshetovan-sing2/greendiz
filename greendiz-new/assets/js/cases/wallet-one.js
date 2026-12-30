@@ -24,6 +24,7 @@
     const items = gallery.querySelectorAll('a');
     current = (index + items.length) % items.length;
     const item = items[current];
+    canvas.classList.toggle('is-long', gallery.matches('.w1-letters, .w1-sites'));
     setZoom(false);
     image.alt = item.querySelector('img').alt;
     image.src = item.href;
@@ -33,7 +34,6 @@
   }
 
   for (const group of root.querySelectorAll('[data-gallery]')) {
-    const track = group.classList.contains('w1-track');
     const links = [...group.querySelectorAll('a')];
     if (typeof viewer.showModal === 'function') {
       links.forEach((link, i) => {
@@ -47,34 +47,70 @@
         });
       });
     }
-    if (!track) continue;
-
-    const controls = group.parentElement.querySelector('.w1-pager, .w1-switch');
-    const counter = controls.querySelector('span');
-    const buttons = [...controls.querySelectorAll('button')];
-    let active = -1;
-    function update() {
-      const index = Math.round(group.scrollLeft / group.clientWidth) || 0;
-      if (active === index) return;
-      active = Math.max(0, Math.min(index, links.length - 1));
-      if (counter) {
-        counter.textContent = (active + 1) + ' / ' + links.length;
-      } else {
-        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
-      }
-    }
-    buttons.forEach((button, i) => {
-      button.addEventListener('click', () => {
-        const step = Number(button.dataset.step);
-        const index = step ? (active + step + links.length) % links.length : i;
-        group.scrollTo({ left: index * group.clientWidth, behavior: reduced.matches ? 'instant' : 'smooth' });
-      });
-    });
-    group.addEventListener('scroll', update, { passive: true });
-    controls.hidden = false;
-    group.classList.add('is-ready');
-    update();
   }
+
+  const spreads = root.querySelector('.w1-spreads');
+  const pages = [...spreads.querySelectorAll('a')];
+  const pager = root.querySelector('.w1-pager');
+  const count = pager.querySelector('span');
+  const play = pager.querySelector('.w1-play');
+  let page = 0;
+  let timer;
+  let inView = false;
+  let playing = !reduced.matches;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing || !inView || document.hidden || viewer.open) return;
+    timer = setTimeout(() => selectPage(page + 1), 5000);
+  }
+
+  function selectPage(index) {
+    page = (index + pages.length) % pages.length;
+    pages.forEach((link, i) => {
+      link.classList.toggle('is-active', i === page);
+      link.inert = i !== page;
+    });
+    count.textContent = (page + 1) + ' / ' + pages.length;
+    schedule();
+  }
+
+  function setPlaying(enabled) {
+    playing = enabled;
+    play.setAttribute('aria-label', playing ? 'Остановить смену разворотов' : 'Включить смену разворотов');
+    play.children[0].toggleAttribute('hidden', !playing);
+    play.children[1].toggleAttribute('hidden', playing);
+    count.setAttribute('aria-live', playing ? 'off' : 'polite');
+    schedule();
+  }
+
+  play.addEventListener('click', () => setPlaying(!playing));
+  for (const button of pager.querySelectorAll('[data-step]')) {
+    button.addEventListener('click', () => {
+      setPlaying(false);
+      selectPage(page + Number(button.dataset.step));
+    });
+  }
+  spreads.addEventListener('focusin', () => setPlaying(false));
+  spreads.addEventListener('click', () => setPlaying(false));
+  document.addEventListener('visibilitychange', schedule);
+  viewer.addEventListener('close', schedule);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) setPlaying(false);
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.15 });
+    observer.observe(spreads);
+  } else {
+    inView = true;
+  }
+  setPlaying(playing);
+  selectPage(0);
+  spreads.classList.add('is-ready');
+  pager.hidden = false;
 
   for (const button of arrows) {
     button.addEventListener('click', () => show(current + Number(button.dataset.step)));

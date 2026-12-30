@@ -11,12 +11,14 @@ $w1_book = array(
 	22 => 'Офисы Единой кассы и контакты',
 );
 $w1_sites = array(
-	'partner' => 'Партнёрская программа',
-	'promo'   => 'Совместные акции',
+	'partner' => array( 'Партнёрская программа', 1275 ),
+	'promo'   => array( 'Совместные акции', 1275 ),
+	'ride'    => array( 'Голосование за видеоролики с велопарада', 1118 ),
+	'ring'    => array( 'Конкурс озвучки с Wrestle-1', 1154 ),
 );
 $w1_slides = array(
 	'Единая касса для интернет-магазинов. Цифра один из пиктограмм и логотипов',
-	'Оплата картой или электронным кошельком через одну форму',
+	'Личный кабинет «Единой кассы» на экране ноутбука',
 	'График продаж в личном кабинете магазина',
 	'Партнёрская программа для тех, кто подключает магазины к Единой кассе',
 );
@@ -28,28 +30,79 @@ $w1_slides = array(
     <a class="case-back" href="<?php echo esc_url( greendiz_get_url( 'portfolio' ) ); ?>"><svg aria-hidden="true"><use href="#chevron"/></svg>Все проекты</a>
     <h1 id="w1-title">Wallet One</h1>
     <?php greendiz_case_tags( $case_id ); ?>
-    <p>Как интернет-магазину принимать платежи? Для Wallet One я показала это на&nbsp;стенде, в&nbsp;буклете и&nbsp;на&nbsp;сайте.</p>
-    <a class="pill" href="#w1-book">О проекте <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
+    <p>Wallet One — платёжная система, с&nbsp;командой которой я работала долгое время. Вместе мы выпустили шесть лендингов и&nbsp;серию рассылок, подготовили презентации и&nbsp;материалы для трёх выставок.</p>
+    <a class="pill" href="#w1-web">К лендингам <svg aria-hidden="true"><use href="#arrow-down"/></svg></a>
    </div>
-   <img src="<?php echo esc_url( $w1_base . 'booklets.webp' ); ?>" width="1402" height="1122" fetchpriority="high" alt="Чёрные буклеты Wallet One с глянцевым знаком и оранжевой единицей">
+   <a class="w1-showcase" href="#w1-web" aria-label="Смотреть лендинги Wallet One">
+    <span><img src="<?php echo esc_url( $w1_base . 'partner-screen.webp' ); ?>" width="1000" height="1275" fetchpriority="high" alt="Лендинг партнёрской программы «Прибыль пополам!»"></span>
+    <span><img src="<?php echo esc_url( $w1_base . 'ride-screen.webp' ); ?>" width="1000" height="1118" alt="Конкурс видеороликов с велопарада"></span>
+   </a>
   </section>
   <dl class="case-summary">
-   <div><dt>Клиент</dt><dd>Платёжная система Wallet One</dd></div>
-   <div><dt>Полиграфия</dt><dd>Более 15 работ, включая буклеты, листовки, промоматериалы и выставочные стенды</dd></div>
-   <div><dt>Веб-дизайн</dt><dd>Лендинги для партнёрской программы, франшизы, акций и двух конкурсов, письма и&nbsp;презентации</dd></div>
+   <div><dt>Веб-дизайн</dt><dd>6 лендингов и&nbsp;5 HTML-писем для&nbsp;рассылок</dd></div>
+   <div><dt>Презентации и выставки</dt><dd>8 презентаций, оформление для&nbsp;3&nbsp;выставок</dd></div>
+   <div><dt>Полиграфия и промопродукция</dt><dd>2 буклета, 4 листовки и&nbsp;8&nbsp;промопродуктов</dd></div>
   </dl>
 
-  <section id="w1-book" class="w1-section w1-book" aria-labelledby="w1-print">
+  <section class="w1-section" id="w1-web" aria-labelledby="w1-web-title">
+   <div class="w1-intro">
+    <h2 id="w1-web-title">От партнёрской<br> программы<br> до конкурсов</h2>
+    <p>Для партнёрской программы, франшизы и&nbsp;совместных акций с&nbsp;магазинами я делала отдельные страницы. Ещё два лендинга посвятили конкурсам. В&nbsp;одном зрители голосовали за&nbsp;лучшее видео с&nbsp;велопарада, в&nbsp;другом участники придумывали озвучку для роликов с&nbsp;японским рестлингом.</p>
+   </div>
+   <div class="w1-sites" data-gallery="Лендинги">
+    <?php foreach ( $w1_sites as $w1_file => list( $w1_label, $w1_height ) ) : ?>
+     <a href="<?php echo esc_url( $w1_base . $w1_file . '.webp' ); ?>">
+      <span><?php echo esc_html( $w1_label ); ?><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
+      <img src="<?php echo esc_url( $w1_base . $w1_file . '-screen.webp' ); ?>" width="1000" height="<?php echo (int) $w1_height; ?>" loading="lazy" decoding="async" alt="<?php echo esc_attr( 'Открыть лендинг «' . $w1_label . '» целиком' ); ?>">
+     </a>
+    <?php endforeach; ?>
+   </div>
+  </section>
+ </div>
+
+ <section class="w1-section w1-mail" aria-labelledby="w1-email">
+  <div class="wrap">
    <div class="w1-copy">
-    <h2 id="w1-print">Внутри<br> буклета</h2>
-    <p>Покупатель видит форму оплаты, а&nbsp;продавец — поступления в&nbsp;личном кабинете. В&nbsp;буклете о&nbsp;«Единой кассе» я поставила эти экраны рядом, а&nbsp;пояснения вынесла на&nbsp;поля.</p>
-    <div class="w1-pager" hidden>
-     <button type="button" aria-label="Предыдущий разворот" aria-controls="w1-spreads" data-step="-1"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
-     <span aria-live="polite" aria-atomic="true"></span>
-     <button type="button" aria-label="Следующий разворот" aria-controls="w1-spreads" data-step="1"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+    <h2 id="w1-email">Письма<br> Wallet One</h2>
+    <p>Для владельцев кошелька я сделала письмо с&nbsp;пошаговой инструкцией по&nbsp;привязке карты. Для владельцев магазинов — приглашение на&nbsp;тренинг по&nbsp;продажам в&nbsp;интернете.</p>
+   </div>
+   <div class="w1-letters" data-gallery="Письма">
+    <a href="<?php echo esc_url( $w1_base . 'card.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . 'card.webp' ); ?>" width="900" height="3297" loading="lazy" decoding="async" alt="Письмо о привязке банковской карты к Единому кошельку"></a>
+    <a href="<?php echo esc_url( $w1_base . 'webinar.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . 'webinar.webp' ); ?>" width="900" height="1937" loading="lazy" decoding="async" alt="Приглашение на онлайн-тренинг по продажам в интернете"></a>
+   </div>
+  </div>
+ </section>
+
+ <div class="wrap">
+  <section class="w1-section" aria-labelledby="w1-deck">
+   <div class="w1-intro">
+    <h2 id="w1-deck">«Единая касса»<br> на слайдах</h2>
+    <p>Для продуктов Wallet One я оформила восемь презентаций. На&nbsp;титульном слайде «Единой кассы» единица из&nbsp;логотипа складывается из&nbsp;пиктограмм и&nbsp;знаков платёжных систем. На&nbsp;слайдах о&nbsp;личном кабинете можно рассмотреть детали интерфейса под лупой.</p>
+   </div>
+   <div class="w1-slides" data-gallery="Презентация">
+    <?php foreach ( $w1_slides as $w1_index => $w1_alt ) : ?>
+     <a href="<?php echo esc_url( $w1_base . 'slide-' . $w1_index . '.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . 'slide-' . $w1_index . '.webp' ); ?>" width="1440" height="1018" loading="lazy" decoding="async" alt="<?php echo esc_attr( $w1_alt ); ?>"></a>
+    <?php endforeach; ?>
+   </div>
+  </section>
+
+  <section id="w1-book" class="w1-section w1-book" aria-labelledby="w1-print">
+   <div class="w1-intro">
+    <h2 id="w1-print">Буклет<br> о Wallet One</h2>
+    <div>
+     <p>В одном из двух буклетов собраны продукты Wallet One. На&nbsp;развороте о&nbsp;«Единой кассе» я поставила рядом форму оплаты для покупателя и&nbsp;личный кабинет магазина. Пояснения к&nbsp;обоим экранам вынесла на&nbsp;поля.</p>
+     <div class="w1-pager" hidden>
+      <button type="button" class="w1-play" aria-controls="w1-spreads" aria-label="Остановить смену разворотов">
+       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M6 3v18l15-9z"/></svg>
+      </button>
+      <button type="button" aria-label="Предыдущий разворот" aria-controls="w1-spreads" data-step="-1"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <span aria-atomic="true"></span>
+      <button type="button" aria-label="Следующий разворот" aria-controls="w1-spreads" data-step="1"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+     </div>
     </div>
    </div>
-   <div class="w1-track" id="w1-spreads" data-gallery="Буклет">
+   <div class="w1-spreads" id="w1-spreads" data-gallery="Буклет">
     <?php $w1_index = 2; ?>
     <?php foreach ( $w1_book as $w1_page => $w1_alt ) : ?>
      <a href="<?php echo esc_url( $w1_base . 'pages-' . $w1_page . '.webp' ); ?>" aria-label="<?php echo esc_attr( 'Увеличить разворот. ' . $w1_alt ); ?>">
@@ -61,62 +114,19 @@ $w1_slides = array(
 
   <section class="w1-section" aria-labelledby="w1-expo">
    <div class="w1-intro">
-    <h2 id="w1-expo">На ECOM Expo</h2>
-    <p>Для выставки я оформила стенды и&nbsp;роллапы. Белый стенд рассказывает о&nbsp;приёме платежей вместе с&nbsp;доставкой, чёрный — о&nbsp;способах оплаты через «Единую кассу». Из&nbsp;пиктограмм я собрала узор для оранжевых стоек.</p>
+    <h2 id="w1-expo">Стенды для<br> ECOM Expo</h2>
+    <p>За время сотрудничества я оформила материалы для трёх выставок. Здесь — два стенда для ECOM Expo. На&nbsp;белом представили приём платежей вместе с&nbsp;доставкой, на&nbsp;чёрном — «Единую кассу». Кроме стендов, для выставки я сделала роллапы.</p>
    </div>
    <div class="w1-expo" data-gallery="ECOM Expo">
     <a href="<?php echo esc_url( $w1_base . 'expo.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . 'expo.webp' ); ?>" width="1529" height="775" loading="lazy" decoding="async" alt="Два стенда Wallet One с экранами и оранжевыми стойками для ECOM Expo"></a>
    </div>
   </section>
 
-  <section class="w1-section" aria-labelledby="w1-web">
-   <div class="w1-intro">
-    <h2 id="w1-web">Два лендинга<br> для партнёров</h2>
-    <p>Первый лендинг объяснял веб-студиям, как получать процент с&nbsp;оборота магазинов, которые они подключили к&nbsp;«Единой кассе». Второй предлагал магазинам провести акцию для владельцев электронного кошелька.</p>
-   </div>
-   <div class="w1-switch" role="group" aria-label="Выбрать лендинг" hidden>
-    <?php foreach ( $w1_sites as $w1_label ) : ?>
-     <button type="button" aria-controls="w1-landings"><?php echo esc_html( $w1_label ); ?></button>
-    <?php endforeach; ?>
-   </div>
-   <div class="w1-track w1-sites" id="w1-landings" data-gallery="Лендинги">
-    <?php foreach ( $w1_sites as $w1_file => $w1_label ) : ?>
-     <a href="<?php echo esc_url( $w1_base . $w1_file . '.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . $w1_file . '.webp' ); ?>" width="1440" height="1491" loading="lazy" decoding="async" alt="<?php echo esc_attr( 'Лендинг «' . $w1_label . '»' ); ?>"></a>
-    <?php endforeach; ?>
-   </div>
-  </section>
- </div>
-
- <section class="w1-section w1-mail" aria-labelledby="w1-email">
-  <div class="wrap">
-   <div class="w1-copy">
-    <h2 id="w1-email">Письма<br> Wallet One</h2>
-    <p>В одном письме я объяснила, зачем привязывать карту к&nbsp;кошельку. В&nbsp;другом пригласила владельцев магазинов на&nbsp;тренинг по&nbsp;продажам. В&nbsp;обоих случаях главное действие выделила оранжевым.</p>
-   </div>
-   <div class="w1-letters" data-gallery="Письма">
-    <a href="<?php echo esc_url( $w1_base . 'card.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . 'card.webp' ); ?>" width="760" height="1097" loading="lazy" decoding="async" alt="Письмо о привязке банковской карты к Единому кошельку"></a>
-    <a href="<?php echo esc_url( $w1_base . 'webinar.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . 'webinar.webp' ); ?>" width="760" height="1198" loading="lazy" decoding="async" alt="Приглашение на онлайн-тренинг по продажам в интернете"></a>
-   </div>
-  </div>
- </section>
-
- <div class="wrap">
-  <section class="w1-section" aria-labelledby="w1-deck">
-   <div class="w1-intro">
-    <h2 id="w1-deck">«Единая касса»<br> на слайдах</h2>
-    <p>На первом слайде я собрала единицу из&nbsp;маленьких знаков. Вблизи видны логотипы платёжных систем и&nbsp;магазинов. Издалека — часть знака Wallet&nbsp;One.</p>
-   </div>
-   <div class="w1-slides" data-gallery="Презентация">
-    <?php foreach ( $w1_slides as $w1_index => $w1_alt ) : ?>
-     <a href="<?php echo esc_url( $w1_base . 'slide-' . $w1_index . '.webp' ); ?>"><img src="<?php echo esc_url( $w1_base . 'slide-' . $w1_index . '.webp' ); ?>" width="1440" height="810" loading="lazy" decoding="async" alt="<?php echo esc_attr( $w1_alt ); ?>"></a>
-    <?php endforeach; ?>
-   </div>
-  </section>
   <?php get_template_part( 'template-parts/case-review', null, array( 'post_id' => $case_id ) ); ?>
   <article class="specialty case-specialty" aria-labelledby="specialty-title">
-   <div class="specialty-heading"><h3 id="specialty-title">Готовитесь<br> к выставке?</h3></div>
-   <div class="specialty-copy"><p>Что посетитель заметит издалека, что возьмёт с&nbsp;собой и&nbsp;куда перейдёт после встречи? Давайте вместе продумаем стенд, буклет и&nbsp;страницу продукта.</p></div>
-   <a class="pill" href="#contacts">Обсудить проект <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   <div class="specialty-heading"><h3 id="specialty-title">Нужен сайт<br> или лендинг?</h3></div>
+   <div class="specialty-copy"><p>Расскажите, что вы предлагаете и&nbsp;для кого. Я помогу выбрать формат сайта, продумаю структуру и&nbsp;доведу проект до&nbsp;запуска.</p></div>
+   <a class="pill" href="#contacts">Обсудить сайт <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
   </article>
  </div>
 
